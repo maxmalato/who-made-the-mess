@@ -100,6 +100,8 @@ export function eventText(tx: Text, view: PublicView, e: GameEvent): string | nu
         : tx.tf('event.scareSomeone', { victim: nameOf(view, p.victim) })
     case 'task-done':
       return tx.tf('event.taskDone', { n: p.points })
+    case 'hint-ready':
+      return tx.t('event.hintReady')
     case 'prank-started':
       return tx.tf('notice.prankStarted', { prank: tx.prank(p.prank) })
     case 'prank-ended':

@@ -9,6 +9,7 @@ import {
   type BotMemory,
   type BotSkill,
 } from '@who-made-the-mess/bots'
+import { wordList } from '@who-made-the-mess/content'
 import {
   advance,
   eventsFor,
@@ -24,6 +25,7 @@ import {
   type GameEvent,
   type GameState,
   type Level,
+  type PuzzleRegistry,
   type RejectReason,
   type RngState,
   type SeatId,
@@ -31,6 +33,7 @@ import {
   type TableView,
   type Viewer,
 } from '@who-made-the-mess/engine'
+import { createPuzzleRegistry } from '@who-made-the-mess/puzzles'
 
 /** Nomes fictícios para os assentos do sandbox (CLAUDE.md, dados de exemplo). */
 export const SANDBOX_NAMES = [
@@ -161,6 +164,8 @@ export class SandboxHost {
   private listeners = new Set<Listener>()
   private rng: RngState = seedRng(1)
   private bots = new Map<SeatId, BotSlot>()
+  /** Os 8 tipos de puzzle (injetados no motor). */
+  private readonly puzzles: PuzzleRegistry = createPuzzleRegistry({ words: wordList })
   options: SandboxOptions
   state: GameState | null = null
 
@@ -255,7 +260,7 @@ export class SandboxHost {
   act(seat: SeatId, action: Action): { ok: true } | { ok: false; reason: RejectReason } {
     if (!this.state) return { ok: false, reason: 'wrong-phase' }
     if (this.clock.paused) return { ok: false, reason: 'wrong-phase' }
-    const r = transition(this.state, seat, action, { now: this.clock.now() })
+    const r = transition(this.state, seat, action, { now: this.clock.now(), puzzles: this.puzzles })
     if (!r.ok) return r
     this.state = r.state
     this.emit(r.events)
@@ -289,7 +294,7 @@ export class SandboxHost {
       slot.memory = out.memory
       slot.nextThinkAt = now + this.jitter()
       if (!out.action) continue
-      const r = transition(this.state, seat, out.action, { now })
+      const r = transition(this.state, seat, out.action, { now, puzzles: this.puzzles })
       if (r.ok) {
         this.state = r.state
         events.push(...r.events)

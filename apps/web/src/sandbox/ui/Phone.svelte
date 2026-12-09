@@ -3,12 +3,11 @@
   // Nunca calcula regra; quem decide é o motor (recusas aparecem como aviso).
   import { ROOM_IDS, gameData } from '@who-made-the-mess/content'
   import type { PrankType, SeatView, StationView } from '@who-made-the-mess/engine'
-  import { untrack } from 'svelte'
   import { ticker, type Connection } from '../connection.svelte.ts'
-  import { FakePuzzles } from '../fake-puzzle.ts'
   import { eventText, nameOf, noticeText, secondsLeft, type Text } from '../text.ts'
   import Badge from './Badge.svelte'
   import Meeting from './Meeting.svelte'
+  import PuzzlePanel from './PuzzlePanel.svelte'
   import Result from './Result.svelte'
   import Status from './Status.svelte'
 
@@ -26,24 +25,6 @@
   let showRole = $state(false)
   let doorIndex = $state(0)
   let peekRoom = $state(ROOM_IDS[0])
-  let hintNote = $state<string | null>(null)
-
-  const puzzles = new FakePuzzles(gameData.rules.hints.waitMs, gameData.rules.hints.freeCount)
-  const openStation = $derived(
-    view?.me.activity?.kind === 'puzzle' ? view.me.activity.station : null,
-  )
-  $effect(() => {
-    const station = openStation
-    untrack(() => {
-      puzzles.sync(station, conn.now())
-      hintNote = null
-    })
-  })
-
-  const openTask = $derived(view?.tasks.find((t) => t.station === openStation && !t.decoy) ?? null)
-  const need = $derived(openTask && update ? update.options.solveMs[openTask.level] : 0)
-  const progress = $derived(openStation ? puzzles.progress(now) : 0)
-  const hintWait = $derived(openStation ? puzzles.waitingUntil(now) : null)
   const rejectText = $derived(
     conn.reject && ticker.real - conn.reject.real < 3000
       ? tx.tf('ui.rejected', { reason: tx.reject(conn.reject.reason) })
@@ -62,11 +43,6 @@
 
   function cd(until: number | null | undefined): number {
     return until === null || until === undefined ? 0 : secondsLeft(until, now)
-  }
-
-  function hint(): void {
-    const until = puzzles.hint(now)
-    hintNote = until === null ? tx.t('ui.hintFake') : null
   }
 
   function alarmOn(prank: PrankType): boolean {
@@ -139,39 +115,14 @@
             </small>
           </h3>
 
-          {#if openTask}
-            <section class="puzzle">
-              <strong>{tx.station(openTask.station)} · {tx.puzzle(openTask.puzzleType)}</strong>
-              <p class="note">{tx.t('ui.fakePuzzle')}</p>
-              <div class="bar">
-                <div
-                  class="fill"
-                  style:width="{Math.min(100, (100 * progress) / Math.max(1, need))}%"
-                ></div>
-              </div>
-              <div class="buttons">
-                <button
-                  class="primary"
-                  disabled={progress < need}
-                  onclick={() =>
-                    conn.act({
-                      type: 'puzzle-submit',
-                      station: openTask.station,
-                      finalState: 'solved',
-                    })}
-                >
-                  {tx.t('ui.finish')}
-                </button>
-                <button disabled={hintWait !== null} onclick={hint}>{tx.t('ui.hint')}</button>
-                <button onclick={() => conn.act({ type: 'leave-station' })}>
-                  {tx.t('ui.leave')}
-                </button>
-              </div>
-              {#if hintWait !== null}<p class="note">
-                  {tx.tf('ui.hintWait', { s: secondsLeft(hintWait, now) })}
-                </p>{/if}
-              {#if hintNote}<p class="note">{hintNote}</p>{/if}
-            </section>
+          {#if view.puzzle}
+            <PuzzlePanel
+              {conn}
+              {tx}
+              {now}
+              puzzle={view.puzzle}
+              title="{tx.station(view.puzzle.station)} · {tx.puzzle(view.puzzle.type)}"
+            />
           {/if}
 
           {#if view.room.finding && view.me.alive}
@@ -250,7 +201,7 @@
                   {#if task && !task.decoy}
                     {#if task.done}
                       <em>✓ {tx.t('ui.done')}</em>
-                    {:else if openStation !== st.id}
+                    {:else if view.puzzle?.station !== st.id}
                       <button
                         class="primary"
                         onclick={() => conn.act({ type: 'open-station', station: st.id })}
@@ -509,7 +460,6 @@
   .buttons > * {
     margin: 0 6px 6px 0;
   }
-  .puzzle,
   .board,
   .finding {
     border: 2px solid #5ec8ff;
@@ -519,17 +469,6 @@
   }
   .finding {
     border-color: #ff6b9a;
-  }
-  .bar {
-    height: 14px;
-    background: #2a2f55;
-    border-radius: 7px;
-    overflow: hidden;
-    margin: 6px 0;
-  }
-  .fill {
-    height: 100%;
-    background: #5ec8ff;
   }
   .note {
     color: #b9c0ee;
