@@ -6,7 +6,7 @@
 
 A **real-time social deduction game** for the web browser, themed **The Mansion**. 5 to 12 seats (people or bots), for all ages (8+).
 
-> **Status:** Stage 2 (feel prototype) done and approved: you can play with the real rules in the development sandbox, alone or with people on the same Wi-Fi (see [`docs/feel-prototype.md`](docs/feel-prototype.md), in Portuguese). Next step: the puzzles (Stage 3); final screens and the server come later (see the [roadmap](docs/ROADMAP.md)). The public name is **provisional** and depends on a trademark search (INPI) and a legal review. The documents in `docs/` are written in Brazilian Portuguese.
+> **Status:** Stage 3 (puzzles) done: the 8 puzzle types in 3 levels are ready, with tailored hints, and you can already play them in the development sandbox, alone or with people on the same Wi-Fi (see [`docs/feel-prototype.md`](docs/feel-prototype.md), in Portuguese). Difficulty report in [`docs/puzzle-report.md`](docs/puzzle-report.md). Next step: bots and simulation (Stage 4); final screens and the server come later (see the [roadmap](docs/ROADMAP.md)). The public name is **provisional** and depends on a trademark search (INPI) and a legal review. The documents in `docs/` are written in Brazilian Portuguese.
 
 ## How the game works
 
@@ -63,6 +63,7 @@ pnpm test
 pnpm build
 pnpm e2e
 pnpm --filter @who-made-the-mess/web dev
+pnpm --filter @who-made-the-mess/sim puzzle:report   # difficulty report (not part of pnpm test)
 ```
 
 Feel prototype (development only):

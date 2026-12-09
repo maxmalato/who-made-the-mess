@@ -127,10 +127,10 @@ type Action =
   | { type: 'move'; to: RoomId }                              // andar por uma porta
   | { type: 'secret-passage'; to: RoomId }                    // Traquinas
   | { type: 'open-station'; station: StationId }
-  | { type: 'puzzle-move'; station: StationId; move: PuzzleMove }   // só tipos "segredo no servidor" (vault, words) ou para conferir
-  | { type: 'puzzle-submit'; station: StationId; finalState: PuzzleState }  // tipos conferíveis no cliente
-  | { type: 'leave-station' }
-  | { type: 'ask-hint'; station: StationId; progress: PuzzleTelemetry }
+  | { type: 'puzzle-move'; station: StationId; move: unknown }        // só tipos "segredo no servidor" (vault, words)
+  | { type: 'puzzle-submit'; station: StationId; finalState: unknown } // tipos conferíveis no cliente
+  | { type: 'leave-station'; state?: unknown }                         // guarda o progresso (tipos do cliente)
+  | { type: 'ask-hint'; station: StationId; telemetry: PuzzleTelemetry; state?: unknown }
   | { type: 'swap-puzzle'; station: StationId }
   | { type: 'fake-task'; station: StationId }                 // Traquinas
   | { type: 'scare'; target: SeatId }                         // Traquinas
@@ -146,7 +146,7 @@ type Action =
   | { type: 'mute'; seat: SeatId }                            // anfitrião
 ```
 
-**Eventos** são sempre públicos ou **dirigidos** (cada evento declara quem pode vê-lo): `moved` (só para quem estava nas duas salas), `scare-witnessed` (só para quem estava na sala), `task-done`, `house-progress`, `prank-started`, `prank-ended`, `meeting-started`, `chat-message`, `vote-cast` (só a contagem), `meeting-result`, `player-eliminated`, `game-finished`. O servidor filtra eventos por destinatário usando a mesma função de visibilidade de `viewFor`.
+**Eventos** são sempre públicos ou **dirigidos** (cada evento declara quem pode vê-lo): `moved` (só para quem estava nas duas salas), `scare-witnessed` (só para quem estava na sala), `task-done`, `hint-ready` (só para quem pediu), `house-progress`, `prank-started`, `prank-ended`, `meeting-started`, `chat-message`, `vote-cast` (só a contagem), `meeting-result`, `player-eliminated`, `game-finished`. O servidor filtra eventos por destinatário usando a mesma função de visibilidade de `viewFor`.
 
 ### 4.1 Visões
 
@@ -167,7 +167,7 @@ interface SeatView extends PublicView {
   me: { seat: SeatId; side: Side; special: SpecialRole | null; partners: SeatId[] /* só Traquinas */; alive: boolean }
   room: { id: RoomId; level: Level; people: PersonInRoom[] /* nomes ou 'someone' no Apagão */; doors: DoorView[]; stations: StationView[]; finding: { victim: SeatId } | null }
   tasks: TaskView[]                          // só as minhas
-  puzzle: PuzzleView | null                  // sem solução
+  puzzle: PuzzleView | null                  // só o puzzle aberto: parte pública, estado guardado, pausa e dica (sem solução nem segredo)
   abilities: AbilityView[]                   // descansos próprios
   pranks: PrankView[] | null                 // só Traquinas
   chat: ChatMessage[] | null                 // só durante a reunião
@@ -187,42 +187,51 @@ Todas puras, sem I/O, sem `Date`, sem `Math.random`. Aleatoriedade só pelo PRNG
 - `visiblePeople(state, viewer)`: quem o assento enxerga na própria sala; "alguém" para Moradores durante o Apagão; sombra enxerga como um vivo.
 - `checkWin(state)`: Moradores com `earned === total` ou todos os Traquinas eliminados; Traquinas com `tricksterAlive >= residentAlive`, Pane vencida ou relógio zerado. Ordem de precedência dos testes documentada e testada (regras, seção 10: todos os Traquinas eliminados, casa 100%, igualdade, Pane, relógio; prazos antes de ações no mesmo ms).
 - `tallyVotes(votes)`: mais votado, com Pular contando como candidato; Pular mais votado ou empate no topo = ninguém.
-- `applyHintCost(task)`, `chooseHintKind(telemetry, puzzleState)` (tabela da seção 6.4 das regras).
+- `chooseHintKind(telemetry, progress, rules)` (tabela da seção 6.4 das regras; implementado na Etapa 3) e `sanitizeTelemetry(raw)`. O custo da dica é aplicado na transição `ask-hint` (1ª grátis; depois espera de `hints.waitMs`, que `advance` encerra).
 
 **`newGame(config, data, seed, now)`:** (`data` = `{ rules, map }`, já validados pelo `content`) valida o número de pessoas; calcula `tricksterCount`; sorteia papéis, especiais e tarefas; sorteia os tipos de puzzle por estação; todos no Hall; define `protectedUntil` e `partyEndsAt`; devolve estado e evento de início.
 
-**`transition(state, seat, action, ctx)`:** (implementado assim na Etapa 1: o assento que age é um parâmetro; o `kit` adapta à `GameDefinition`.) devolve `{ ok: true, state, events } | { ok: false, reason }` e **nunca muta a entrada**. Antes de aplicar, chama `advance(state, ctx.now)`. Razões incluem: `wrong-phase`, `not-alive`, `not-trickster`, `cooldown`, `protected-start`, `not-in-same-room`, `door-locked`, `already-moving`, `station-not-here`, `puzzle-invalid`, `rate-limited`, `muted`, `chat-off`, `bell-used`.
+**`transition(state, seat, action, ctx)`:** (implementado assim na Etapa 1: o assento que age é um parâmetro; o `kit` adapta à `GameDefinition`.) devolve `{ ok: true, state, events } | { ok: false, reason }` e **nunca muta a entrada**. Antes de aplicar, chama `advance(state, ctx.now)`. Razões incluem: `wrong-phase`, `not-alive`, `not-trickster`, `cooldown`, `protected-start`, `not-in-same-room`, `door-locked`, `already-moving`, `station-not-here`, `puzzle-invalid`, `puzzle-paused`, `hint-pending`, `rate-limited`, `muted`, `chat-off`, `bell-used`.
 
-**`advance(state, now)`:** aplica, em ordem de prazo e sem lacunas, tudo que venceu: chegadas de caminhada, fim de Apagão e Porta trancada, falha da Pane, fim do relógio da festa, mudança de fase da reunião, conclusão de consertos mantidos. Reunião **desloca** (`+duração`) o relógio da festa e todos os `readyAt` e `expiresAt` pendentes. `nextDeadline(state)` devolve o menor prazo pendente.
+**`advance(state, now)`:** aplica, em ordem de prazo e sem lacunas, tudo que venceu: chegadas de caminhada, fim de Apagão e Porta trancada, falha da Pane, fim do relógio da festa, mudança de fase da reunião, conclusão de consertos mantidos, fim da espera da dica e da troca de puzzle. Reunião **desloca** (`+duração`) o relógio da festa e todos os `readyAt` e `expiresAt` pendentes. `nextDeadline(state)` devolve o menor prazo pendente.
 
 Casos de borda a testar: ação no mesmo ms de um prazo; vários prazos vencidos de uma vez (servidor "dormiu"); reunião aberta no mesmo instante de um susto; sombra achada depois de a partida acabar por igualdade; Traquinas que sai e volta durante Pane.
 
 ## 6. Puzzles (`packages/puzzles`)
 
-Cada tipo é um módulo **puro, com semente**, com a mesma interface:
+Cada tipo é um módulo **puro, com semente**, com a mesma interface (implementada na Etapa 3, `packages/puzzles/src/core.ts`):
 
 ```ts
-interface PuzzleDef<Inst, St, Move> {
+interface PuzzleDef<Inst, View, St, Move> {
   type: PuzzleType
   kind: 'client-verifiable' | 'server-secret'
-  generate(level: Level, seed: number, params: PuzzleParams): Inst   // sempre resolvível por construção
-  initial(inst: Inst): St                                            // estado inicial que vai para o cliente
-  apply(inst: Inst, st: St, move: Move): St                          // pura
-  isSolved(inst: Inst, st: St): boolean
-  verify(inst: Inst, finalState: St): boolean                         // o servidor confere o estado final
-  hint(inst: Inst, st: St, kind: HintKind): Hint                      // sempre do solucionador
-  progress(inst: Inst, st: St): number                                // 0..1, para "perto de resolver"
-  isMistake(inst: Inst, before: St, move: Move): boolean
+  generate(level, seed, params, deps): Inst    // sempre resolvível por construção; `deps.words` = lista curada
+  view(inst): View                            // parte pública (o que o celular recebe); nunca o segredo
+  initial(inst): St
+  parseState(inst, raw): St | null            // estado vindo do cliente, conferido
+  parseMove(raw): Move | null
+  apply(inst, st, move): St | null            // pura; `null` = jogada não vale
+  isSolved(inst, st): boolean
+  progress(inst, st): number                  // 0..1, para "falta pouco"
+  isMistake(inst, before, move): boolean
+  solve(view, st): Move[] | null              // SOLUCIONADOR PÚBLICO: só com a parte pública (bots e testes)
+  reveal(inst, st): { data, state }           // ajuda "revela um acerto"
+  region(inst, st): number[]                  // ajuda "lembra a regra" (casas a destacar)
+  restart(inst, st): St                       // ajuda "recomeçar de um ponto bom"
+  local: { apply(view, st, move); isSolved(view, st) } | null   // jogar no celular só com a parte pública
 }
 ```
 
-- **Geração:** a partir da solução (Luzes: embaralhar por toques a partir do estado resolvido; Deslizante: embaralhar por movimentos válidos; Fios e Encanamento: construir a solução e embaralhar; Sudoku mini: gerar grade completa e remover dados mantendo solução **única**; Sequência: sequência aleatória; Cofre e Palavras: segredo sorteado). Nunca há puzzle impossível.
-- **`client-verifiable`:** o cliente recebe `initial`, joga localmente e envia `puzzle-submit` com o estado final; o servidor roda `verify`. Poucas mensagens por tarefa.
-- **`server-secret`** (Cofre, Palavras): o segredo **nunca** sai do servidor; cada tentativa é uma mensagem `puzzle-move` e a resposta traz só o resultado daquela tentativa.
-- **Dica:** `chooseHintKind(telemetry)` (telemetria enviada pelo cliente: erros, tempo parado, repetições) escolhe entre lembrete, acerto de posição, "falta um passo" e "recomeçar". O servidor aplica o custo (primeira grátis; depois espera de 10 s, sem tirar pontos). A telemetria só afeta a ajuda: um cliente que minta apenas recebe dica menos útil.
-- **Parâmetros por nível** (tamanhos, quantidades) vivem em dados (`PuzzleParams`).
-- **Palavras:** lista PT-BR curada e adequada a crianças em `packages/content`, com revisão manual; sem palavras ofensivas. **(a testar)**
-- **Relatório de dificuldade:** `packages/sim` roda o solucionador em lote e mede passos mínimos e tempo estimado por tipo e nível, base para calibrar os pontos.
+- **Motor sem dependência de puzzles:** o motor define só o contrato opaco `PuzzleEngine` / `PuzzleRegistry` (`packages/engine/src/puzzle.ts`) e recebe o registro em `ctx.puzzles` (`transition(state, seat, action, { now, puzzles })`). Quem monta a partida (servidor, sandbox, simulação) chama `createPuzzleRegistry({ words })`. `advance` e `viewFor` não precisam do registro: a parte pública é guardada junto com a instância.
+- **Geração:** a partir da solução (Luzes: toques distintos a partir do apagado; Deslizante: passeio aleatório a partir do resolvido; Fios: cores embaralhadas, nunca já alinhadas; Encanamento: caminho aleatório com retas e curvas, peças em volta e giros aleatórios, e só vale desenho que o solucionador público resolve com pouca busca; Sudoku mini: grade completa e remoção de dados mantendo solução **única**; Sequência: botões aleatórios sem repetir o anterior; Cofre e Palavras: segredo sorteado). Nunca há puzzle impossível.
+- **Instância:** criada ao abrir a estação pela primeira vez, com semente `deriveSeed(semente da partida, estação, assento, troca)`. Fica em `Task.puzzle` (instância, parte pública, estado guardado, erros seguidos, dica pendente, fim da troca) e **nunca sai do servidor**; `viewFor` manda só `PuzzleView` (parte pública, estado, pausa, dica quando chega) e só para quem está jogando. Ao concluir, a instância é apagada.
+- **`client-verifiable`:** o celular joga localmente com `localPuzzle(type)` e envia `puzzle-submit` com o estado final; o servidor roda `verify` (que confere a forma do estado e `isSolved`). Ao sair, `leave-station` leva o estado, que o servidor confere e guarda. Poucas mensagens por tarefa.
+- **`server-secret`** (Cofre, Palavras): o segredo **nunca** sai do servidor; cada tentativa é uma mensagem `puzzle-move`, e o estado devolvido traz só as respostas de cada tentativa. Cofre: por dígito, certo, maior ou menor **(a testar)**. Palavras: tentativa com as mesmas letras em outra ordem; por posição, certa ou não **(a testar)**.
+- **Dica:** `ask-hint` leva a telemetria do cliente (tempo parado, erros, repetições), conferida por `sanitizeTelemetry`; nos tipos com segredo, os erros são os contados no servidor. `chooseHintKind` escolhe, nesta ordem **(a testar)**: repetição em laço → recomeçar; erros seguidos → revela um acerto; progresso acima de `hints.almostProgress` → "falta pouco"; parada acima de `hints.idleMs` → lembra a regra; sem sinal → revela um acerto. O custo: 1ª grátis e na hora; depois o puzzle para por `hints.waitMs` e a dica só aparece quando a espera acaba (sem tirar pontos). A telemetria só afeta a ajuda: um cliente que minta apenas recebe dica menos útil.
+- **Trocar puzzle:** nova instância do mesmo tipo e nível, dicas voltam a zero, puzzle parado por `swapPuzzleWaitMs`.
+- **Parâmetros por nível** (tamanhos, quantidades) vivem em dados (`rules.puzzleParams`, validados por `puzzleParamsSchema`).
+- **Palavras:** lista PT-BR curada em `packages/content/src/data/words.json` (4, 5 e 6 letras, só A a Z, sem acento nem cedilha, sem duas palavras anagramas), validada por `wordListSchema`; revisão manual do dono do projeto pendente. **(a testar)**
+- **Relatório de dificuldade:** `pnpm --filter @who-made-the-mess/sim puzzle:report [sementes]` roda o gerador e o solucionador público em lote e grava `docs/puzzle-report.md` e `.json`: falhas (precisa ser 0), passos, tempo estimado (hipótese) e CPU de gerar e resolver.
 
 ## 7. Dados de configuração
 
@@ -239,7 +248,8 @@ interface RulesData {
   meeting: { openingMs: 3000; chatMs: 90000; voteMs: 30000; resultMs: 10000; cancelsEffects: true; endVoteWhenAllVoted: true }
   tasks: { perResident: { easy: 2; medium: 2; hard: 2 }; decoyPerTrickster: 6; decoyMs: 3000 }
   points: { easy: 1; medium: 2; hard: 3 }
-  hints: { freeCount: 1; waitMs: 10000; pointPenalty: 0; minPoints: 1; offerAfterMistakes: 3; idleMs: 20000 }
+  hints: { freeCount: 1; waitMs: 10000; pointPenalty: 0; minPoints: 1; offerAfterMistakes: 3; idleMs: 20000; almostProgress: 0.8; loopRepeats: 3 }
+  puzzleParams: Record<PuzzleType, Record<Level, Record<string, number>>>   // ex.: wires.easy = { pairs: 3 }
   swapPuzzleWaitMs: 15000
   pranks: {
     blackout: { durationMs: 30000; cooldownMs: 45000 }

@@ -19,7 +19,7 @@ Os números abertos (pontos por nível, custo da dica, número de Traquinas, dur
 | 0 – Fundação | Concluída (09/12/2026) | `v0.1-foundation` |
 | 1 – Motor, mapa e relógio | Concluída (09/12/2026) | `v0.2-engine` |
 | 2 – Protótipo de sensação (portão do dono) | Concluída (09/12/2026; aprovada pelo dono, sem ajustes de valores) | `v0.3-feel-prototype` |
-| 3 – Puzzles | Não iniciada | `v0.4-puzzles` |
+| 3 – Puzzles | Concluída (09/12/2026; escolhas a testar no ponto em aberto 25 das regras) | `v0.4-puzzles` |
 | 4 – Bots e simulação | Não iniciada | `v0.5-sim` |
 | 5 – Telas (mesa e celular, em sandbox) | Não iniciada | `v0.6-ui` |
 | 6 – Servidor e salas | Não iniciada | `v0.7-server` |
@@ -79,6 +79,8 @@ Como jogar e o que avaliar: [`docs/feel-prototype.md`](feel-prototype.md). Além
 - Relatório de dificuldade (passos mínimos e tempo estimado por tipo e nível), base para calibrar pontos.
 
 **Pronto quando:** todos os tipos e níveis passam nos testes de propriedades para milhares de sementes; relatório de dificuldade existe; o motor usa os puzzles reais no lugar do falso.
+
+**Feito (09/12/2026):** os 8 tipos × 3 níveis com solucionador público, dicas e testes de propriedades; ligação com o motor (abrir, guardar ao sair, conferir, tentativas com segredo, dica com espera, trocar); bots resolvendo de verdade; sandbox com interface mínima dos 8 tipos; relatório `docs/puzzle-report.md` com 2.000 sementes por tipo e nível, sem falhas (`pnpm --filter @who-made-the-mess/sim puzzle:report`).
 
 ## Etapa 4 – Bots e simulação
 

@@ -43,7 +43,7 @@
     <label><input type="checkbox" bind:checked={options.specialsOn} /> papéis especiais</label>
   </div>
   <div class="row">
-    <span>Puzzle falso (s):</span>
+    <span>Tempo dos bots no puzzle (s):</span>
     <label>
       fácil <input
         type="number"

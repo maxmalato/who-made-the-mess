@@ -20,7 +20,7 @@ pnpm install
 pnpm --filter @who-made-the-mess/web dev
 ```
 
-Abra `http://localhost:5173/#/sandbox`. A página mostra a mesa e **todos os celulares lado a lado**, ligados ao mesmo motor. Você controla o assento 1; os outros são bots (marque ou desmarque "bot joga este assento" em cada celular). Os controles permitem pausar, acelerar (até 8×), mudar a semente, o número de assentos, a duração da festa, o modo do chat e o tempo do puzzle falso.
+Abra `http://localhost:5173/#/sandbox`. A página mostra a mesa e **todos os celulares lado a lado**, ligados ao mesmo motor. Você controla o assento 1; os outros são bots (marque ou desmarque "bot joga este assento" em cada celular). Os controles permitem pausar, acelerar (até 8×), mudar a semente, o número de assentos, a duração da festa, o modo do chat e o tempo que os bots levam em cada puzzle.
 
 Como você vê todos os celulares, a informação escondida não vale aqui. Serve para conferir fluxos e regras.
 
@@ -62,7 +62,7 @@ Itens marcados "a testar" nas regras (ponto em aberto 24):
 6. **Travessuras:** uma de cada tipo por vez, descanso de cada Traquinas, Traquinas segurando válvulas para fingir que ajuda.
 7. **Pane:** 45 s para duas pessoas segurarem as válvulas é justo?
 8. **Votação:** voto definitivo, votação que acaba quando todos votam, voto em qualquer pessoa "na partida".
-9. **Puzzle falso:** com 20 / 40 / 60 s por nível (metas das regras, seção 6.1), as tarefas parecem longas ou curtas?
+9. **Puzzles (Etapa 3):** os 8 tipos são reais. As tarefas parecem longas ou curtas para cada nível (metas de 20 / 40 / 60 s, regras, seção 6.1)? A dica ajuda? Itens a testar no ponto em aberto 25 das regras (Cofre, Palavras, Sequência, escolha da ajuda).
 
 E a pergunta principal (regras, ponto em aberto 1): **o modelo em salas é divertido, ou parece morno?** Se parecer morno, o plano B (rodadas simultâneas) é discutido antes da Etapa 3.
 

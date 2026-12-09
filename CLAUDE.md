@@ -74,7 +74,7 @@ pnpm --filter @who-made-the-mess/web dev:lan  # protótipo em rede local: mesa e
 pnpm --filter @who-made-the-mess/server dev   # Worker local (wrangler dev)
 ```
 
-Pacotes: `@who-made-the-mess/engine`, `puzzles`, `content`, `protocol`, `kit`, `bots`, `sim`, `web` e `server`. Os scripts da simulação (`pnpm --filter @who-made-the-mess/sim simulate` e `puzzle:report`) entram na Etapa 4, fora do `pnpm test`.
+Pacotes: `@who-made-the-mess/engine`, `puzzles`, `content`, `protocol`, `kit`, `bots`, `sim`, `web` e `server`. Scripts da simulação, fora do `pnpm test`: `pnpm --filter @who-made-the-mess/sim puzzle:report [sementes]` (relatório de dificuldade dos puzzles, grava `docs/puzzle-report.md`; Etapa 3) e `simulate` (Etapa 4).
 
 E2E local: se o ambiente já tiver um Chromium e não puder baixar navegadores, defina `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` (veja `.env.example`). No CI, o Playwright baixa o próprio Chromium.
 
@@ -99,7 +99,8 @@ Convenções do código:
 - O ESLint proíbe `Date`, `Math.random`, `performance.now`, temporizadores, `fetch` e APIs de navegador em `engine`, `puzzles`, `bots` e `content`.
 - O nome público vem só de `appName` (`packages/content/src/i18n/app-name.ts`); o `index.html` e o manifesto do PWA o recebem no build.
 - Dados do jogo em `packages/content/src/data/*.json`, validados por `rulesDataSchema` e `mansionMapSchema`. Os testes do motor leem os mesmos JSON por caminho relativo (sem dependência entre os pacotes).
-- O motor expõe `newGame`, `transition(state, seat, action, ctx)`, `advance`, `nextDeadline`, `viewFor` e `eventsFor`; o estado guarda `now` e o puzzle desta etapa é falso (`FAKE_PUZZLE_SOLVED`).
+- O motor expõe `newGame`, `transition(state, seat, action, ctx)`, `advance`, `nextDeadline`, `viewFor` e `eventsFor`; o estado guarda `now`. O motor **não depende** de `puzzles`: recebe os 8 tipos em `ctx.puzzles` (`createPuzzleRegistry({ words: wordList })`). Os testes do motor usam puzzles de teste (`test/support/puzzles.ts`).
+- Cada tipo de puzzle tem um **solucionador público** (`solve(view, state)`, só com o que o celular vê), usado pelos bots, e `local` para jogar no celular sem a instância. A instância (com o segredo do Cofre e das Palavras) só existe no servidor.
 - Ações do GitHub fixadas por hash de commit; o CI tem permissão só de leitura e não publica.
 
 ## Regras de trabalho
