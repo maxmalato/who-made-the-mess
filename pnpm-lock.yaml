@@ -195,6 +195,9 @@ importers:
 
   packages/sim:
     dependencies:
+      '@who-made-the-mess/bots':
+        specifier: workspace:*
+        version: link:../bots
       '@who-made-the-mess/content':
         specifier: workspace:*
         version: link:../content

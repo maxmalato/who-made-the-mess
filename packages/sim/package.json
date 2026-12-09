@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "license": "UNLICENSED",
-  "description": "Simulação em lote e relatório de dificuldade dos puzzles.",
+  "description": "Simulação em lote (Etapa 4) e relatório de dificuldade dos puzzles (Etapa 3).",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
@@ -11,9 +11,13 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "puzzle:report": "node src/puzzle-report-cli.mjs"
+    "puzzle:report": "node src/puzzle-report-cli.mjs",
+    "simulate": "node src/simulate-cli.mjs",
+    "simulate:check": "node src/simulate-check.mjs",
+    "calibration": "node src/calibration-cli.mjs"
   },
   "dependencies": {
+    "@who-made-the-mess/bots": "workspace:*",
     "@who-made-the-mess/content": "workspace:*",
     "@who-made-the-mess/engine": "workspace:*",
     "@who-made-the-mess/puzzles": "workspace:*"
