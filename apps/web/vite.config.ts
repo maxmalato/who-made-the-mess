@@ -1,0 +1,46 @@
+/// <reference types="vitest/config" />
+import { svelte } from '@sveltejs/vite-plugin-svelte'
+import { appName } from '@who-made-the-mess/content'
+import { defineConfig, type Plugin } from 'vite'
+import { VitePWA } from 'vite-plugin-pwa'
+
+// O nome público é provisório e vive só na constante appName (CLAUDE.md, Idioma).
+const injectAppName: Plugin = {
+  name: 'who-made-the-mess:app-name',
+  transformIndexHtml: (html) => html.replaceAll('%APP_NAME%', appName),
+}
+
+export default defineConfig({
+  build: {
+    // Alvo conservador por causa dos navegadores de Smart TV (spec, seção 2). A TV mínima
+    // suportada ainda será definida; o teste em TV real acontece na Etapa 7.
+    target: 'es2017',
+  },
+  plugins: [
+    injectAppName,
+    svelte(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['favicon.svg', 'favicon.ico', 'icons/icon-180-apple-touch.png'],
+      manifest: {
+        name: appName,
+        short_name: appName,
+        description: 'Jogo de dedução social em tempo real.',
+        lang: 'pt-BR',
+        start_url: '/',
+        display: 'standalone',
+        background_color: '#161A33',
+        theme_color: '#161A33',
+        icons: [
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icons/symbol-512.png', sizes: '512x512', type: 'image/png' },
+          // O ícone "maskable" fica para a Etapa 8 (docs/brand/LEIA-ME.md).
+        ],
+      },
+    }),
+  ],
+  test: {
+    include: ['test/**/*.test.ts'],
+    environment: 'node',
+  },
+})
