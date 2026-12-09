@@ -16,6 +16,18 @@ export function t(locale: Locale, key: MessageKey): string {
   return messages[locale][key]
 }
 
+/** Devolve o texto com os marcadores ({name}, {room}...) trocados pelos valores. */
+export function tf(locale: Locale, key: MessageKey, vars: Record<string, string | number>): string {
+  return t(locale, key).replace(/\{(\w+)\}/g, (mark: string, name: string) =>
+    name in vars ? String(vars[name]) : mark,
+  )
+}
+
+/** Marcadores usados por um texto (para conferir que os idiomas usam os mesmos). */
+export function placeholders(text: string): string[] {
+  return [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1] as string).sort()
+}
+
 /** Escolhe o idioma a partir das preferências do navegador (ex.: navigator.languages). */
 export function pickLocale(preferred: readonly string[]): Locale {
   for (const tag of preferred) {
