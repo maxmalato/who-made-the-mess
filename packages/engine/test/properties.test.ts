@@ -5,7 +5,6 @@ import {
   advance,
   doorNeighbors,
   eventsFor,
-  FAKE_PUZZLE_SOLVED,
   nextDeadline,
   occupants,
   transition,
@@ -19,7 +18,7 @@ import {
   type Viewer,
 } from '../src/index.ts'
 import { deepFreeze } from './support/deep-freeze.ts'
-import { start } from './support/fixtures.ts'
+import { solvingAction, start, testPuzzles } from './support/fixtures.ts'
 import { assertNoLeak } from './support/leak.ts'
 
 const ROOMS: RoomId[] = [
@@ -46,7 +45,7 @@ interface Step {
 
 const stepArb: fc.Arbitrary<Step> = fc.record({
   seat: fc.nat(11),
-  kind: fc.nat(19),
+  kind: fc.nat(23),
   a: fc.nat(20),
   b: fc.nat(20),
   dt: fc.oneof(fc.constant(0), fc.nat(3000), fc.nat(60_000)),
@@ -71,12 +70,12 @@ function toAction(s: GameState, seat: SeatId, st: Step): Action | 'tick' {
       return { type: 'secret-passage', to: pick(ROOMS, st.a) ?? 'attic' }
     case 4:
       return { type: 'open-station', station: pick(p.tasks, st.a)?.station ?? 'x' }
-    case 5:
-      return {
-        type: 'puzzle-submit',
-        station: p.activity?.kind === 'puzzle' ? p.activity.station : 'x',
-        finalState: st.b % 5 === 0 ? 'wrong' : FAKE_PUZZLE_SOLVED,
-      }
+    case 5: {
+      const station = p.activity?.kind === 'puzzle' ? p.activity.station : 'x'
+      const task = p.tasks.find((t) => t.station === station && !t.decoy)
+      if (task?.puzzle && st.b % 5 !== 0) return solvingAction(s, seat, station)
+      return { type: 'puzzle-submit', station, finalState: { n: st.a } }
+    }
     case 6:
       return { type: 'fake-task', station: pick(p.tasks, st.a)?.station ?? 'x' }
     case 7:
@@ -116,6 +115,29 @@ function toAction(s: GameState, seat: SeatId, st: Step): Action | 'tick' {
       return { type: 'vote', target: st.b % 4 === 0 ? 'skip' : (pick(s.seatOrder, st.a) ?? 'skip') }
     case 18:
       return { type: 'leave-station' }
+    case 19:
+    case 20: {
+      const station = p.activity?.kind === 'puzzle' ? p.activity.station : 'x'
+      return {
+        type: 'ask-hint',
+        station,
+        telemetry: { idleMs: st.a * 2000, mistakes: st.b % 5, repeats: st.a % 4 },
+        state: { n: st.b % 3 },
+      }
+    }
+    case 21:
+      return {
+        type: 'swap-puzzle',
+        station: p.activity?.kind === 'puzzle' ? p.activity.station : 'x',
+      }
+    case 22:
+      return {
+        type: 'puzzle-move',
+        station: p.activity?.kind === 'puzzle' ? p.activity.station : 'x',
+        move: { guess: st.a % 10 },
+      }
+    case 23:
+      return { type: 'leave-station', state: { n: st.b % 3 } }
     default:
       return 'tick'
   }
@@ -139,7 +161,10 @@ function run(n: number, seed: number, steps: Step[], check: boolean): Run {
     const action = toAction(state, seat, st)
     const before = check ? deepFreeze(state) : state
     // Entrada congelada: qualquer mutação lança erro (transition e advance nunca mutam).
-    const r = action === 'tick' ? advance(before, now) : transition(before, seat, action, { now })
+    const r =
+      action === 'tick'
+        ? advance(before, now)
+        : transition(before, seat, action, { now, puzzles: testPuzzles })
     if (!r.ok) continue
     const previous = state
     state = r.state

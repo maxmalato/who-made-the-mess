@@ -3,7 +3,6 @@ import {
   advance,
   checkWin,
   eventsFor,
-  FAKE_PUZZLE_SOLVED,
   nextDeadline,
   pointsFor,
   sanitizeChatText,
@@ -14,7 +13,16 @@ import {
   type Player,
   type SeatId,
 } from '../src/index.ts'
-import { act, data, reject, sideOf, start, walkTo } from './support/fixtures.ts'
+import {
+  act,
+  data,
+  reject,
+  sideOf,
+  solveTask,
+  solvingAction,
+  start,
+  walkTo,
+} from './support/fixtures.ts'
 
 const R = data.rules
 const AFTER_PROTECTION = R.startProtectionMs + 1000
@@ -555,7 +563,7 @@ describe('tarefas e pontos', () => {
     throw new Error('sem semente adequada')
   }
 
-  it('abrir, errar e concluir o puzzle falso soma os pontos na casa', () => {
+  it('abrir, errar e concluir o puzzle soma os pontos na casa', () => {
     const { s, m } = residentWithHallTask()
     let state = act(s, m, { type: 'open-station', station: 'hall-coat-rack' }, 0).state
     expect(state.players[m]?.activity).toEqual({ kind: 'puzzle', station: 'hall-coat-rack' })
@@ -567,12 +575,7 @@ describe('tarefas e pontos', () => {
         100,
       ),
     ).toBe('puzzle-invalid')
-    const r = act(
-      state,
-      m,
-      { type: 'puzzle-submit', station: 'hall-coat-rack', finalState: FAKE_PUZZLE_SOLVED },
-      100,
-    )
+    const r = act(state, m, solvingAction(state, m, 'hall-coat-rack'), 100)
     state = r.state
     expect(state.houseProgress.earned).toBe(R.points.easy)
     expect(eventsFor(r.events, 'table').map((e) => e.payload)).toEqual([
@@ -610,13 +613,7 @@ describe('tarefas e pontos', () => {
           r.stations.some((st) => st.id === task.station),
         )?.id
         ;({ state, now } = walkTo(state, m, room ?? 'hall', now))
-        state = act(state, m, { type: 'open-station', station: task.station }, now).state
-        state = act(
-          state,
-          m,
-          { type: 'puzzle-submit', station: task.station, finalState: FAKE_PUZZLE_SOLVED },
-          now,
-        ).state
+        state = solveTask(state, m, task.station, now).state
         if (state.result) break
       }
     }

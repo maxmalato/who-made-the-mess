@@ -3,7 +3,7 @@
 import type { GameEvent } from './api.ts'
 import { allStations } from './map.ts'
 import { Draft } from './ops.ts'
-import type { GameState, Player } from './types.ts'
+import type { GameState, Player, PuzzleRecord } from './types.ts'
 import { clone } from './util.ts'
 
 interface Due {
@@ -69,6 +69,30 @@ function dueItems(s: GameState): Due[] {
     }
     if (p.peek)
       items.push({ at: p.peek.until, rank: 2, apply: (d) => (d.player(seat).peek = null) })
+    // Puzzle parado: troca de puzzle e espera da dica (regras, 6.3 e 6.4).
+    for (const task of p.tasks) {
+      const rec = task.puzzle
+      if (rec?.swapReadyAt != null) {
+        items.push({
+          at: rec.swapReadyAt,
+          rank: 1,
+          apply: (d) => (puzzleOf(d, seat, task.station).swapReadyAt = null),
+        })
+      }
+      if (rec?.hint && !rec.hint.ready) {
+        items.push({
+          at: rec.hint.readyAt,
+          rank: 1,
+          apply: (d) => {
+            const r = puzzleOf(d, seat, task.station)
+            if (!r.hint) return
+            r.hint.ready = true
+            r.state = r.hint.nextState
+            d.toSeats([seat], { type: 'hint-ready', station: task.station })
+          },
+        })
+      }
+    }
   }
   const valves = allStations(s.map).filter((st) => st.kind === 'valve')
   for (const effect of s.effects) {
@@ -89,6 +113,12 @@ function dueItems(s: GameState): Due[] {
   }
   items.push({ at: s.partyEndsAt, rank: 6, apply: () => undefined })
   return items
+}
+
+function puzzleOf(d: Draft, seat: string, station: string): PuzzleRecord {
+  const rec = d.player(seat).tasks.find((t) => t.station === station && !t.decoy)?.puzzle
+  if (!rec) throw new Error('Puzzle sumiu antes do prazo.')
+  return rec
 }
 
 function stationKindOf(s: GameState, station: string): string | null {

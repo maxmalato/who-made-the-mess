@@ -1,7 +1,8 @@
 // `transition`: aplica a ação de um assento (spec, seção 5). Pura: nunca muta a entrada.
 // Antes da ação, aplica os prazos vencidos até `ctx.now` (prazo antes de ação no mesmo ms).
 import { runDue } from './advance.ts'
-import { FAKE_PUZZLE_SOLVED, type Action, type Ctx, type RejectReason, type Result } from './api.ts'
+import type { Action, Ctx, RejectReason, Result } from './api.ts'
+import { chooseHintKind, sanitizeTelemetry } from './hints.ts'
 import {
   door,
   hasDoor,
@@ -12,8 +13,19 @@ import {
   stationDef,
 } from './map.ts'
 import { Draft } from './ops.ts'
+import type { PuzzleEngine } from './puzzle.ts'
+import { deriveSeed } from './rng.ts'
 import { canScare, hasBreakdown, pointsFor } from './rules.ts'
-import type { GameState, Player, RoomId, SeatId, StationDef, StationKind } from './types.ts'
+import type {
+  GameState,
+  Player,
+  PuzzleRecord,
+  RoomId,
+  SeatId,
+  StationDef,
+  StationKind,
+  Task,
+} from './types.ts'
 import { clone } from './util.ts'
 
 const ROOM_IDS: readonly RoomId[] = [
@@ -55,7 +67,7 @@ export function transition(state: GameState, seat: SeatId, action: Action, ctx: 
   runDue(d, ctx.now)
   try {
     need(d.s.phase !== 'finished', 'game-finished')
-    apply(d, d.player(seat), action)
+    apply(d, d.player(seat), action, ctx)
   } catch (error) {
     if (error instanceof Reject) return { ok: false, reason: error.reason }
     throw error
@@ -64,7 +76,7 @@ export function transition(state: GameState, seat: SeatId, action: Action, ctx: 
   return { ok: true, state: d.s, events: d.events }
 }
 
-function apply(d: Draft, me: Player, action: Action): void {
+function apply(d: Draft, me: Player, action: Action, ctx: Ctx): void {
   switch (action.type) {
     case 'chat':
     case 'quick-phrase':
@@ -73,7 +85,7 @@ function apply(d: Draft, me: Player, action: Action): void {
       return applyMeetingAction(d, me, action)
     default:
       need(d.s.phase === 'playing', 'wrong-phase')
-      return applyPlayAction(d, me, action)
+      return applyPlayAction(d, me, action, ctx)
   }
 }
 
@@ -104,7 +116,7 @@ function dropActivity(d: Draft, me: Player): void {
   }
 }
 
-function applyPlayAction(d: Draft, me: Player, action: Action): void {
+function applyPlayAction(d: Draft, me: Player, action: Action, ctx: Ctx): void {
   const s = d.s
   const now = s.now
   switch (action.type) {
@@ -138,33 +150,76 @@ function applyPlayAction(d: Draft, me: Player, action: Action): void {
       need(task, 'no-task-here')
       need(!task.done, 'task-done')
       dropActivity(d, me)
+      task.puzzle ??= newPuzzle(s, ctx, me, task, 0)
       me.activity = { kind: 'puzzle', station: action.station }
       return
     }
     case 'leave-station': {
       need(me.activity?.kind === 'puzzle', 'not-at-station')
+      const station = me.activity.station
+      const task = me.tasks.find((t) => t.station === station && !t.decoy)
+      const rec = task?.puzzle
+      // Guarda o progresso de um puzzle jogado no cliente (estado inválido é ignorado).
+      if (task && rec && rec.kind === 'client-verifiable' && action.state !== undefined) {
+        if (!isPaused(rec)) {
+          const parsed = engineOf(ctx, task).parseState(rec.inst, action.state)
+          if (parsed !== null) rec.state = parsed
+        }
+      }
       me.activity = null
       return
     }
     case 'puzzle-submit': {
-      need(
-        me.activity?.kind === 'puzzle' && me.activity.station === action.station,
-        'not-at-station',
-      )
-      // Puzzle falso da Etapa 1. Na Etapa 3, `verify` do tipo de puzzle confere o estado final.
-      need(action.finalState === FAKE_PUZZLE_SOLVED, 'puzzle-invalid')
-      const task = me.tasks.find((t) => t.station === action.station && !t.decoy)
-      need(task && !task.done, 'task-done')
-      task.done = true
-      task.earned = pointsFor(task, s.rules)
-      s.houseProgress.earned += task.earned
-      me.activity = null
-      d.toSeats([me.seat], { type: 'task-done', station: task.station, points: task.earned })
-      d.toAll({
-        type: 'house-progress',
-        earned: s.houseProgress.earned,
-        total: s.houseProgress.total,
-      })
+      const { task, rec, engine } = openPuzzle(ctx, me, action.station)
+      need(rec.kind === 'client-verifiable', 'puzzle-invalid')
+      need(engine.verify(rec.inst, action.finalState), 'puzzle-invalid')
+      completeTask(d, me, task)
+      return
+    }
+    case 'puzzle-move': {
+      const { task, rec, engine } = openPuzzle(ctx, me, action.station)
+      need(rec.kind === 'server-secret', 'puzzle-invalid')
+      const next = engine.move(rec.inst, rec.state, action.move)
+      need(next !== null, 'puzzle-invalid')
+      rec.mistakes = engine.isMistake(rec.inst, rec.state, action.move) ? rec.mistakes + 1 : 0
+      rec.state = next
+      if (engine.isSolved(rec.inst, next)) completeTask(d, me, task)
+      return
+    }
+    case 'ask-hint': {
+      const { task, rec, engine } = openPuzzle(ctx, me, action.station, true)
+      need(rec.hint === null || rec.hint.ready, 'hint-pending')
+      if (rec.kind === 'client-verifiable' && action.state !== undefined) {
+        const parsed = engine.parseState(rec.inst, action.state)
+        if (parsed !== null) rec.state = parsed
+      }
+      const telemetry = sanitizeTelemetry(action.telemetry)
+      // Nos puzzles com segredo, os erros são os contados aqui (o servidor sabe).
+      if (rec.kind === 'server-secret') telemetry.mistakes = rec.mistakes
+      const kind = chooseHintKind(telemetry, engine.progress(rec.inst, rec.state), s.rules)
+      const { hint, state } = engine.hint(rec.inst, rec.state, kind)
+      task.hintsUsed += 1
+      const free = task.hintsUsed <= s.rules.hints.freeCount
+      rec.hint = {
+        kind,
+        data: hint.data,
+        readyAt: free ? now : now + s.rules.hints.waitMs,
+        ready: free,
+        nextState: state,
+      }
+      if (free) {
+        rec.state = state
+        d.toSeats([me.seat], { type: 'hint-ready', station: task.station })
+      }
+      return
+    }
+    case 'swap-puzzle': {
+      const { task, rec } = openPuzzle(ctx, me, action.station)
+      const next = newPuzzle(s, ctx, me, task, rec.generation + 1)
+      next.swapReadyAt = now + s.rules.swapPuzzleWaitMs
+      task.puzzle = next
+      // Regras, 6.3: as dicas usadas voltam a zero.
+      task.hintsUsed = 0
       return
     }
     case 'fake-task': {
@@ -384,5 +439,75 @@ function applyMeetingAction(d: Draft, me: Player, action: Action): void {
   d.toAll({
     type: 'chat-message',
     message: m.chat[m.chat.length - 1] as NonNullable<(typeof m.chat)[number]>,
+  })
+}
+
+// ---------- Puzzles (regras, seção 6) ----------
+
+function engineOf(ctx: Ctx, task: Task): PuzzleEngine {
+  return ctx.puzzles[task.puzzleType]
+}
+
+/** Puzzle parado: troca em andamento ou dica esperando. */
+function isPaused(rec: PuzzleRecord): boolean {
+  return rec.swapReadyAt !== null || (rec.hint !== null && !rec.hint.ready)
+}
+
+/** Nova instância. A semente vem de (partida, estação, assento, troca): regras, 6.2. */
+function newPuzzle(
+  s: GameState,
+  ctx: Ctx,
+  me: Player,
+  task: Task,
+  generation: number,
+): PuzzleRecord {
+  const engine = engineOf(ctx, task)
+  const stationIndex = s.map.rooms
+    .flatMap((r) => r.stations)
+    .findIndex((st) => st.id === task.station)
+  const seed = deriveSeed(s.seed, stationIndex, s.seatOrder.indexOf(me.seat), generation)
+  const inst = engine.generate(task.level, seed, s.rules.puzzleParams[task.puzzleType][task.level])
+  return {
+    generation,
+    kind: engine.kind,
+    inst,
+    view: engine.publicView(inst),
+    state: engine.initial(inst),
+    mistakes: 0,
+    hint: null,
+    swapReadyAt: null,
+  }
+}
+
+/** O puzzle que a pessoa está jogando nesta estação. `whilePaused` libera o pedido de ajuda. */
+function openPuzzle(
+  ctx: Ctx,
+  me: Player,
+  station: string,
+  whileHintPending = false,
+): { task: Task; rec: PuzzleRecord; engine: PuzzleEngine } {
+  need(me.activity?.kind === 'puzzle' && me.activity.station === station, 'not-at-station')
+  const task = me.tasks.find((t) => t.station === station && !t.decoy)
+  need(task && !task.done, 'task-done')
+  const rec = task.puzzle
+  need(rec, 'not-at-station')
+  need(rec.swapReadyAt === null, 'puzzle-paused')
+  if (!whileHintPending) need(rec.hint === null || rec.hint.ready, 'puzzle-paused')
+  return { task, rec, engine: engineOf(ctx, task) }
+}
+
+function completeTask(d: Draft, me: Player, task: Task): void {
+  const s = d.s
+  task.done = true
+  task.earned = pointsFor(task, s.rules)
+  // A instância (com segredo) não precisa mais ficar guardada.
+  task.puzzle = null
+  s.houseProgress.earned += task.earned
+  me.activity = null
+  d.toSeats([me.seat], { type: 'task-done', station: task.station, points: task.earned })
+  d.toAll({
+    type: 'house-progress',
+    earned: s.houseProgress.earned,
+    total: s.houseProgress.total,
   })
 }

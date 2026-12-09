@@ -18,6 +18,9 @@ import {
   type SeatId,
 } from '../../src/index.ts'
 import { neighbors } from '../../src/map.ts'
+import { testPuzzles } from './puzzles.ts'
+
+export { testPuzzles }
 
 export const data: GameData = {
   rules: rulesJson as RulesData,
@@ -71,14 +74,14 @@ export function act(
   action: Action,
   now: number,
 ): { state: GameState; events: GameEvent[] } {
-  const r = transition(s, seat, action, { now })
+  const r = transition(s, seat, action, { now, puzzles: testPuzzles })
   if (!r.ok) throw new Error(`Ação recusada (${action.type}): ${r.reason}`)
   return { state: r.state, events: r.events }
 }
 
 /** Aplica uma ação que deve ser recusada e devolve o motivo. */
 export function reject(s: GameState, seat: SeatId, action: Action, now: number): RejectReason {
-  const r = transition(s, seat, action, { now })
+  const r = transition(s, seat, action, { now, puzzles: testPuzzles })
   expect(r.ok).toBe(false)
   return r.ok ? ('ok' as never) : r.reason
 }
@@ -116,4 +119,29 @@ export function walkTo(
     t += data.rules.walkMs
   }
   return { state, now: t }
+}
+
+/** Ação que resolve o puzzle aberto (lê a instância do estado: só nos testes). */
+export function solvingAction(s: GameState, seat: SeatId, station: string): Action {
+  const rec = s.players[seat]?.tasks.find((t) => t.station === station && !t.decoy)?.puzzle
+  if (!rec) throw new Error('Puzzle não aberto.')
+  const inst = rec.inst as { target?: number; code?: number }
+  return rec.kind === 'client-verifiable'
+    ? { type: 'puzzle-submit', station, finalState: { n: inst.target } }
+    : { type: 'puzzle-move', station, move: { guess: inst.code } }
+}
+
+/** Abre a estação (se preciso) e resolve o puzzle. */
+export function solveTask(
+  s: GameState,
+  seat: SeatId,
+  station: string,
+  now: number,
+): { state: GameState; events: GameEvent[] } {
+  const p = s.players[seat]
+  const open =
+    p?.activity?.kind === 'puzzle' && p.activity.station === station
+      ? s
+      : act(s, seat, { type: 'open-station', station }, now).state
+  return act(open, seat, solvingAction(open, seat, station), now)
 }

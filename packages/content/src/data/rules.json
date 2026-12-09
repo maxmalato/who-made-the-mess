@@ -164,7 +164,9 @@
     "pointPenalty": 0,
     "minPoints": 1,
     "offerAfterMistakes": 3,
-    "idleMs": 20000
+    "idleMs": 20000,
+    "almostProgress": 0.8,
+    "loopRepeats": 3
   },
   "swapPuzzleWaitMs": 15000,
   "pranks": {

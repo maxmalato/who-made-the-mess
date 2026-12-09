@@ -195,6 +195,7 @@ export function assignTasks(
         hintsUsed: 0,
         earned: 0,
         decoy,
+        puzzle: null,
       }
     })
   }
@@ -289,6 +290,7 @@ export function newGame(
     seatOrder: seats,
     players,
     stationPuzzleType: types,
+    seed: seed >>> 0,
     effects: [],
     findings: [],
     meeting: null,

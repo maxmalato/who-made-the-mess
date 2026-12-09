@@ -4,6 +4,7 @@ import type {
   GameEvent,
   PersonInRoom,
   PublicView,
+  PuzzleView,
   SeatView,
   TableView,
   TaskView,
@@ -105,6 +106,7 @@ function seatView(s: GameState, me: Player): SeatView {
     done: t.done,
     decoy: t.decoy,
   }))
+  const puzzle = puzzleView(s, me)
   const counts = {} as Record<RoomId, number>
   if (me.activity?.kind === 'presenceBoard') {
     for (const r of s.map.rooms) counts[r.id] = occupants(s, r.id).length
@@ -158,9 +160,45 @@ function seatView(s: GameState, me: Player): SeatView {
     },
     presenceBoard:
       me.activity?.kind === 'presenceBoard' ? { until: me.activity.until, counts } : null,
+    puzzle,
     peek: me.peek
       ? { room: me.peek.room, until: me.peek.until, people: visiblePeople(s, me, me.peek.room) }
       : null,
+  }
+}
+
+/**
+ * O puzzle aberto, só para quem joga: parte pública, estado guardado e a dica quando chega.
+ * Nunca a instância inteira (o segredo do Cofre e das Palavras fica no servidor).
+ */
+function puzzleView(s: GameState, me: Player): PuzzleView | null {
+  const act = me.activity
+  if (act?.kind !== 'puzzle') return null
+  const task = me.tasks.find((t) => t.station === act.station && !t.decoy)
+  const rec = task?.puzzle
+  if (!task || !rec) return null
+  const hint = rec.hint
+  const pausedUntil = rec.swapReadyAt ?? (hint && !hint.ready ? hint.readyAt : null)
+  return {
+    station: task.station,
+    type: task.puzzleType,
+    level: task.level,
+    kind: rec.kind,
+    generation: rec.generation,
+    view: rec.swapReadyAt === null ? rec.view : null,
+    state: rec.state,
+    pausedUntil,
+    hintsUsed: task.hintsUsed,
+    nextHintFree: task.hintsUsed < s.rules.hints.freeCount,
+    hint: hint
+      ? {
+          kind: hint.kind,
+          data: hint.ready ? hint.data : null,
+          ready: hint.ready,
+          readyAt: hint.readyAt,
+        }
+      : null,
+    mistakes: rec.mistakes,
   }
 }
 

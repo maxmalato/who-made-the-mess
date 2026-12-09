@@ -138,6 +138,8 @@ export const rulesDataSchema: z.ZodType<RulesData> = z
       minPoints: z.number().int().positive(),
       offerAfterMistakes: count,
       idleMs: ms,
+      almostProgress: z.number().gt(0).lte(1),
+      loopRepeats: z.number().int().positive(),
     }),
     swapPuzzleWaitMs: ms,
     pranks: z.object({

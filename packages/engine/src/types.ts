@@ -1,5 +1,6 @@
 // Tipos do domínio (spec, seção 4). O estado é só dado simples (sem classes, sem funções),
 // para poder ser copiado, comparado, serializado e gravado pelo servidor.
+import type { HintKind } from './puzzle.ts'
 
 export type SeatId = string
 export type RoomId =
@@ -83,6 +84,10 @@ export interface RulesData {
     minPoints: number
     offerAfterMistakes: number
     idleMs: number
+    /** A partir deste progresso (0 a 1), a ajuda é "falta pouco". */
+    almostProgress: number
+    /** Jogadas repetidas em laço a partir das quais a ajuda sugere recomeçar. */
+    loopRepeats: number
   }
   swapPuzzleWaitMs: number
   pranks: {
@@ -147,6 +152,38 @@ export interface Task {
   hintsUsed: number
   earned: number
   decoy: boolean
+  /** Puzzle desta tarefa (só Moradores), criado ao abrir a estação pela primeira vez. */
+  puzzle: PuzzleRecord | null
+}
+
+/** Ajuda pedida: fica guardada até a espera acabar (a 1ª é grátis e chega na hora). */
+export interface PendingHint {
+  kind: HintKind
+  data: unknown
+  readyAt: number
+  ready: boolean
+  /** Estado do puzzle depois da ajuda (ex.: dígito revelado do Cofre), aplicado quando chega. */
+  nextState: unknown
+}
+
+/**
+ * Puzzle de uma tarefa. A instância pode ter segredo (Cofre, Palavras) e NUNCA sai do servidor;
+ * as visões só levam a parte pública.
+ */
+export interface PuzzleRecord {
+  /** Quantas vezes a pessoa trocou de puzzle nesta estação (entra na semente). */
+  generation: number
+  kind: 'client-verifiable' | 'server-secret'
+  inst: unknown
+  /** Parte pública da instância (vai para a visão de quem joga). */
+  view: unknown
+  /** Último estado conhecido pelo servidor (guardado ao sair ou a cada tentativa com segredo). */
+  state: unknown
+  /** Erros seguidos contados pelo servidor (tipos com segredo). */
+  mistakes: number
+  hint: PendingHint | null
+  /** Troca de puzzle: o novo só pode ser jogado depois da espera. */
+  swapReadyAt: number | null
 }
 
 /** O que a pessoa está fazendo e que quem está na sala enxerga. */
@@ -252,6 +289,8 @@ export interface GameState {
   seatOrder: SeatId[]
   players: Record<SeatId, Player>
   stationPuzzleType: Record<StationId, PuzzleType>
+  /** Semente da partida (instâncias de puzzle por estação e assento). Nunca sai do servidor. */
+  seed: number
   effects: Effect[]
   findings: Finding[]
   meeting: Meeting | null

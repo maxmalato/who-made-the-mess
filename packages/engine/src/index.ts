@@ -4,7 +4,8 @@ export * from './puzzle.ts'
 export * from './types.ts'
 export { advance, nextDeadline } from './advance.ts'
 export { door, doorNeighbors, neighbors, roomDef, secretPassageFrom, stationDef } from './map.ts'
-export { nextInt, nextUint32, seedRng, shuffle } from './rng.ts'
+export { chooseHintKind, sanitizeTelemetry } from './hints.ts'
+export { deriveSeed, nextInt, nextUint32, seedRng, shuffle } from './rng.ts'
 export {
   alivePlayers,
   allRealTasksDone,

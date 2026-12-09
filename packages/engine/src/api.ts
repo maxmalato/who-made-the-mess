@@ -1,4 +1,5 @@
 // Ações, eventos, visões e resultado das funções do motor (spec, seções 3, 4 e 4.1).
+import type { HintKind, PuzzleRegistry, PuzzleTelemetry } from './puzzle.ts'
 import type {
   ChatMessage,
   Door,
@@ -18,18 +19,20 @@ import type {
   WinReason,
 } from './types.ts'
 
-/**
- * Estado final do puzzle falso desta etapa. Na Etapa 3, `puzzle-submit` passa a levar o
- * estado real do puzzle, conferido por `verify`.
- */
-export const FAKE_PUZZLE_SOLVED = 'solved'
-
 export type Action =
   | { type: 'move'; to: RoomId }
   | { type: 'secret-passage'; to: RoomId }
   | { type: 'open-station'; station: StationId }
-  | { type: 'leave-station' }
+  /** Sair do puzzle. `state` (tipos jogados no cliente) guarda o progresso no servidor. */
+  | { type: 'leave-station'; state?: unknown }
+  /** Estado final de um puzzle jogado no cliente; o servidor confere com `verify`. */
   | { type: 'puzzle-submit'; station: StationId; finalState: unknown }
+  /** Uma tentativa num puzzle com segredo (Cofre, Palavras), conferida no servidor. */
+  | { type: 'puzzle-move'; station: StationId; move: unknown }
+  /** "Preciso de ajuda". `state` é o estado atual (tipos jogados no cliente). */
+  | { type: 'ask-hint'; station: StationId; telemetry: PuzzleTelemetry; state?: unknown }
+  /** Troca por outro puzzle do mesmo nível, depois de uma espera. */
+  | { type: 'swap-puzzle'; station: StationId }
   | { type: 'fake-task'; station: StationId }
   | { type: 'scare'; target: SeatId }
   | { type: 'prank'; prank: PrankType; door?: Door }
@@ -49,6 +52,8 @@ export type ActionType = Action['type']
 export interface Ctx {
   /** Instante atual em ms, vindo do servidor ou de um relógio falso nos testes. */
   readonly now: number
+  /** Tipos de puzzle (injetados: o motor não depende do pacote `puzzles`). */
+  readonly puzzles: PuzzleRegistry
 }
 
 export type RejectReason =
@@ -71,6 +76,8 @@ export type RejectReason =
   | 'no-task-here'
   | 'task-done'
   | 'puzzle-invalid'
+  | 'puzzle-paused'
+  | 'hint-pending'
   | 'not-at-station'
   | 'invalid-target'
   | 'prank-active'
@@ -97,6 +104,7 @@ export type EventPayload =
   | { type: 'person-arrived'; seat: SeatId | null; room: RoomId; viaPassage: boolean }
   | { type: 'scare-witnessed'; actor: SeatId | null; victim: SeatId; room: RoomId }
   | { type: 'task-done'; station: StationId; points: number }
+  | { type: 'hint-ready'; station: StationId }
   | { type: 'house-progress'; earned: number; total: number }
   | { type: 'prank-started'; prank: PrankType }
   | { type: 'prank-ended'; prank: PrankType; repaired: boolean }
@@ -235,7 +243,30 @@ export interface SeatView extends PublicView {
     prank: Record<PrankType, number> | null
   }
   presenceBoard: { until: number; counts: Record<RoomId, number> } | null
+  puzzle: PuzzleView | null
   peek: { room: RoomId; until: number; people: PersonInRoom[] } | null
+}
+
+/** O puzzle aberto, só para quem está jogando. Nunca leva a instância inteira. */
+export interface PuzzleView {
+  station: StationId
+  type: PuzzleType
+  level: Level
+  kind: 'client-verifiable' | 'server-secret'
+  /** Muda a cada troca: o cliente descarta o estado local antigo. */
+  generation: number
+  /** Parte pública da instância; `null` enquanto a troca não termina. */
+  view: unknown
+  /** Último estado guardado no servidor (o cliente joga a partir dele). */
+  state: unknown
+  /** Até quando o puzzle fica parado (troca ou espera da dica). */
+  pausedUntil: number | null
+  hintsUsed: number
+  /** A próxima ajuda chega na hora (ainda é grátis)? */
+  nextHintFree: boolean
+  hint: { kind: HintKind; data: unknown; ready: boolean; readyAt: number } | null
+  /** Erros seguidos contados no servidor (Cofre, Palavras); o botão de ajuda pisca. */
+  mistakes: number
 }
 
 export type Viewer = SeatId | 'table'

@@ -21,6 +21,12 @@ const FORBIDDEN_KEYS = new Set([
   'stationPuzzleType',
   'rules',
   'map',
+  // Puzzle: a instância (com o segredo do Cofre e das Palavras) e a dica ainda não liberada.
+  'inst',
+  'nextState',
+  'code',
+  'word',
+  'solution',
 ])
 /** Chaves que só existem na visão de um assento. */
 const SEAT_ONLY_KEYS = new Set([
@@ -31,6 +37,7 @@ const SEAT_ONLY_KEYS = new Set([
   'presenceBoard',
   'peek',
   'people',
+  'puzzle',
 ])
 
 type Visit = (path: string[], key: string | null, value: unknown) => void
@@ -96,6 +103,11 @@ export function assertNoLeak(state: GameState, viewer: Viewer, view: SeatView | 
     expect(
       state.findings.some((f) => f.room === me.room && f.victim === view.room.finding?.victim),
     ).toBe(true)
+  }
+  // Puzzle só o próprio, aberto agora; dica só depois da espera.
+  if (view.puzzle) {
+    expect(me.activity).toEqual({ kind: 'puzzle', station: view.puzzle.station })
+    if (view.puzzle.hint && !view.puzzle.hint.ready) expect(view.puzzle.hint.data).toBeNull()
   }
   // Espiar só para o Vigia; descansos de Traquinas só para Traquinas.
   if (view.peek) expect(me.special).toBe('watcher')

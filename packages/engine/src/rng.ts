@@ -56,3 +56,20 @@ export function shuffle<T>(rng: RngState, items: readonly T[]): [T[], RngState] 
   }
   return [out, state]
 }
+
+/**
+ * Semente derivada de várias partes (ex.: partida, estação, assento, troca). Mistura com o
+ * finalizador do murmur3: partes diferentes dão sementes bem diferentes.
+ */
+export function deriveSeed(...parts: number[]): number {
+  let h = 0x811c9dc5
+  for (const part of parts) {
+    h = Math.imul(h ^ (part >>> 0), 0x01000193) >>> 0
+    h ^= h >>> 16
+    h = Math.imul(h, 0x85ebca6b) >>> 0
+    h ^= h >>> 13
+    h = Math.imul(h, 0xc2b2ae35) >>> 0
+    h ^= h >>> 16
+  }
+  return h >>> 0
+}
