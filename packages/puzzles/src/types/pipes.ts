@@ -92,11 +92,38 @@ const turnsWith = (shape: number, need: number): number[] =>
 /** Cliques (no sentido horário) para ir do giro atual a um giro alvo. */
 const clicks = (from: number, to: number): number => (((to - from) % 4) + 4) % 4
 
+/** Ordem das saídas: primeiro para a coluna da saída (leste), depois norte/sul, oeste por último. */
+const EXIT_ORDER = [E, N, S, W] as const
+
+/** A saída ainda é alcançável a partir de `from` sem passar por casas já usadas? */
+function canReach(size: number, from: number, goal: number, used: ReadonlySet<number>): boolean {
+  const seen = new Set([from])
+  const queue = [from]
+  while (queue.length > 0) {
+    const cell = queue.pop() as number
+    if (cell === goal) return true
+    for (const dir of DIRS) {
+      const next = step(size, cell, dir)
+      if (next !== null && !used.has(next) && !seen.has(next)) {
+        seen.add(next)
+        queue.push(next)
+      }
+    }
+  }
+  return false
+}
+
 /**
  * Solucionador só com a parte pública: busca o caminho com menos cliques (profundidade com
- * poda). `null` se passar do limite.
+ * poda: custo e "a saída ainda é alcançável"). Tenta primeiro ir para leste e girar menos,
+ * então acha logo uma solução e depois só melhora. `null` se nenhuma couber no limite.
  */
-export function solvePipes(view: PipesView, st: PipesState, budget = 200_000): PipesMove[] | null {
+export function solvePipes(
+  view: PipesView,
+  st: PipesState,
+  budget = 200_000,
+  firstFound = false,
+): PipesMove[] | null {
   const { size } = view
   const start = view.source * size
   const goal = view.sink * size + size - 1
@@ -105,17 +132,21 @@ export function solvePipes(view: PipesView, st: PipesState, budget = 200_000): P
   const visited = new Set<number>()
   const plan: [number, number][] = []
   const dfs = (cell: number, entry: number, cost: number): void => {
-    if (++nodes > budget) return
+    if (++nodes > budget || (firstFound && best)) return
     if (best && cost >= best.cost) return
     const shape = view.shapes[cell] as number
     const current = st.rot[cell] as number
     visited.add(cell)
-    for (const exit of DIRS) {
+    for (const exit of EXIT_ORDER) {
       if (exit === entry) continue
       const atGoal = cell === goal && exit === E
       const next = atGoal ? null : step(size, cell, exit)
       if (!atGoal && (next === null || visited.has(next))) continue
-      for (const t of turnsWith(shape, entry | exit)) {
+      if (next !== null && !canReach(size, next, goal, visited)) continue
+      const turns = turnsWith(shape, entry | exit).sort(
+        (a, b) => clicks(current, a) - clicks(current, b),
+      )
+      for (const t of turns) {
         const c = cost + clicks(current, t)
         if (best && c >= best.cost) continue
         plan.push([cell, t])
@@ -127,7 +158,6 @@ export function solvePipes(view: PipesView, st: PipesState, budget = 200_000): P
     visited.delete(cell)
   }
   dfs(start, W, 0)
-  if (nodes > budget && !best) return null
   if (!best) return null
   const found: { cost: number; plan: [number, number][] } = best
   return found.plan.flatMap(([cell, t]) =>
@@ -156,35 +186,19 @@ function randomPath(rand: Rand, size: number, source: number): number[] {
   return path
 }
 
+/** Busca máxima aceita na geração: acima disso o desenho é descartado (custo de CPU limitado). */
+export const PIPES_GENERATE_BUDGET = 20_000
+
 export const pipes: PuzzleDef<PipesInst, PipesView, PipesState, PipesMove> = {
   type: 'pipes',
   kind: 'client-verifiable',
   generate(_level, seed, params) {
     const size = param(params, 'size')
     const rand = new Rand(seed)
-    const source = rand.int(size)
-    const path = randomPath(rand, size, source)
-    const last = path[path.length - 1] as number
-    const sink = Math.floor(last / size)
-    const shapes: number[] = []
-    const turns: number[] = []
-    for (let cell = 0; cell < size * size; cell++) {
-      shapes.push(rand.pick([SHAPES.straight, SHAPES.elbow, SHAPES.tee]))
-    }
-    path.forEach((cell, i) => {
-      const prev = path[i - 1]
-      const next = path[i + 1]
-      const dirTo = (to: number): number => DIRS.find((d) => step(size, cell, d) === to) as number
-      const entry = prev === undefined ? W : dirTo(prev)
-      const exit = next === undefined ? E : dirTo(next)
-      const shape = entry === OPPOSITE[exit] ? SHAPES.straight : SHAPES.elbow
-      shapes[cell] = shape
-      turns.push(turnsWith(shape, entry | exit)[0] as number)
-    })
     for (;;) {
-      const start = shapes.map(() => rand.int(4))
-      const inst: PipesInst = { size, shapes, source, sink, start, path, turns }
-      if (!connected(inst, { rot: start })) return inst
+      const inst = drawPipes(rand, size)
+      // Só vale desenho que o solucionador público resolve com pouca busca (bots e CPU).
+      if (solvePipes(inst, { rot: inst.start }, PIPES_GENERATE_BUDGET, true) !== null) return inst
     }
   },
   view: (inst) => ({
@@ -224,6 +238,34 @@ export const pipes: PuzzleDef<PipesInst, PipesView, PipesState, PipesMove> = {
   region: (inst) => [inst.source * inst.size, inst.sink * inst.size + inst.size - 1],
   restart: (inst) => ({ rot: [...inst.start] }),
   local: { apply: turnCell, isSolved: connected },
+}
+
+/** Um desenho: caminho aleatório, formas em volta e giros iniciais que não ligam a água. */
+function drawPipes(rand: Rand, size: number): PipesInst {
+  const source = rand.int(size)
+  const path = randomPath(rand, size, source)
+  const last = path[path.length - 1] as number
+  const sink = Math.floor(last / size)
+  const shapes: number[] = []
+  const turns: number[] = []
+  for (let cell = 0; cell < size * size; cell++) {
+    shapes.push(rand.pick([SHAPES.straight, SHAPES.elbow, SHAPES.tee]))
+  }
+  path.forEach((cell, i) => {
+    const prev = path[i - 1]
+    const next = path[i + 1]
+    const dirTo = (to: number): number => DIRS.find((d) => step(size, cell, d) === to) as number
+    const entry = prev === undefined ? W : dirTo(prev)
+    const exit = next === undefined ? E : dirTo(next)
+    const shape = entry === OPPOSITE[exit] ? SHAPES.straight : SHAPES.elbow
+    shapes[cell] = shape
+    turns.push(turnsWith(shape, entry | exit)[0] as number)
+  })
+  for (;;) {
+    const start = shapes.map(() => rand.int(4))
+    const inst: PipesInst = { size, shapes, source, sink, start, path, turns }
+    if (!connected(inst, { rot: start })) return inst
+  }
 }
 
 /** A casa `cell` (posição `i` do caminho gerado) já tem as aberturas certas? */
