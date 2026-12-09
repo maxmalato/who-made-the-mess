@@ -267,7 +267,7 @@ export function newGame(
         peek: now,
         presenceBoard: now,
         secretPassage: now,
-        prank: { blackout: now, doorLock: now, breakdown: protectedUntil },
+        prank: { blackout: now, doorLock: now, breakdown: now },
       },
       bellUses: 0,
       activity: null,

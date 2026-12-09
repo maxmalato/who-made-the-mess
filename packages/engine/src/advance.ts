@@ -1,6 +1,6 @@
 // Prazos do tempo real (spec, seção 5): `advance` aplica, em ordem e um de cada vez, tudo
 // o que venceu até `now`; `nextDeadline` diz quando o servidor deve acordar.
-import type { Result } from './api.ts'
+import type { GameEvent } from './api.ts'
 import { allStations } from './map.ts'
 import { Draft } from './ops.ts'
 import type { GameState, Player } from './types.ts'
@@ -123,7 +123,10 @@ export function runDue(d: Draft, now: number): void {
 }
 
 /** Aplica tudo o que venceu até `now`, sem mutar a entrada. */
-export function advance(state: GameState, now: number): Result {
+export function advance(
+  state: GameState,
+  now: number,
+): { ok: true; state: GameState; events: GameEvent[] } {
   const d = new Draft(clone(state))
   runDue(d, now)
   return { ok: true, state: d.s, events: d.events }
