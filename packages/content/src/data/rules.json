@@ -32,7 +32,8 @@
     "chatMs": 90000,
     "voteMs": 30000,
     "resultMs": 10000,
-    "cancelsEffects": true
+    "cancelsEffects": true,
+    "endVoteWhenAllVoted": true
   },
   "tasks": {
     "perResident": {
@@ -52,7 +53,7 @@
   "hints": {
     "freeCount": 1,
     "waitMs": 10000,
-    "pointPenalty": 1,
+    "pointPenalty": 0,
     "minPoints": 1,
     "offerAfterMistakes": 3,
     "idleMs": 20000

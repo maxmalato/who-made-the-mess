@@ -338,11 +338,13 @@ function applyMeetingAction(d: Draft, me: Player, action: Action): void {
     const target = action.target
     need(target === 'skip' || d.publicCandidates().includes(target), 'invalid-target')
     m.votes[me.seat] = target
-    d.toAll({
-      type: 'vote-cast',
-      votesCast: Object.keys(m.votes).length,
-      voters: d.publicCandidates().length,
-    })
+    const votesCast = Object.keys(m.votes).length
+    const voters = d.publicCandidates().length
+    d.toAll({ type: 'vote-cast', votesCast, voters })
+    // Encerra cedo só quando todos que aparecem "na partida" votaram. Uma sombra ainda não
+    // achada não vota, então com ela na partida a votação vai até o fim do prazo: encerrar
+    // com "7 de 8" revelaria que alguém já foi eliminado.
+    if (s.rules.meeting.endVoteWhenAllVoted && votesCast >= voters) d.advanceMeeting()
     return
   }
   need(m.phase === 'chat', 'wrong-phase')

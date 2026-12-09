@@ -5,6 +5,7 @@ import {
   eventsFor,
   FAKE_PUZZLE_SOLVED,
   nextDeadline,
+  pointsFor,
   sanitizeChatText,
   tallyVotes,
   viewFor,
@@ -316,7 +317,62 @@ describe('reunião', () => {
         voteAt,
       ).state
     })
-    expect(at(s, voteAt + R.meeting.voteMs).meeting?.outcome?.eliminated).toBeNull()
+    // Todos que aparecem "na partida" votaram: a votação acaba sem esperar o prazo.
+    expect(s.meeting?.phase).toBe('result')
+    expect(s.meeting?.outcome?.eliminated).toBeNull()
+  })
+
+  it('a votação acaba assim que todos que aparecem "na partida" votam', () => {
+    const { s: s0, M } = setup()
+    const now = AFTER_PROTECTION
+    let s = act(s0, M[0] as SeatId, { type: 'ring-bell' }, now).state
+    const voteAt = now + R.meeting.openingMs + R.meeting.chatMs
+    s = at(s, voteAt)
+    const [last, ...rest] = [...s.seatOrder].reverse() as [SeatId, ...SeatId[]]
+    for (const seat of rest) s = act(s, seat, { type: 'vote', target: 'skip' }, voteAt + 500).state
+    expect(s.meeting?.phase).toBe('vote')
+    const r = act(s, last, { type: 'vote', target: 'skip' }, voteAt + 700)
+    expect(r.state.meeting?.phase).toBe('result')
+    expect(r.state.meeting?.phaseEndsAt).toBe(voteAt + 700 + R.meeting.resultMs)
+    expect(r.events.map((e) => e.payload.type)).toEqual([
+      'vote-cast',
+      'meeting-result',
+      'meeting-phase',
+    ])
+    // O fim da reunião e o deslocamento do relógio contam a partir do encerramento antecipado.
+    const endAt = voteAt + 700 + R.meeting.resultMs
+    const back = at(r.state, endAt)
+    expect(back.phase).toBe('playing')
+    expect(back.partyEndsAt).toBe(R.partyDurationsMs.default + (endAt - now))
+  })
+
+  it('com uma sombra ainda não achada, a votação vai até o fim do prazo (não revela a eliminação)', () => {
+    const { s: s0, t, m, M, now } = aloneInKitchen()
+    let s = act(s0, t, { type: 'scare', target: m }, now).state
+    s = act(s, M[1] as SeatId, { type: 'ring-bell' }, now).state
+    const voteAt = now + R.meeting.openingMs + R.meeting.chatMs
+    s = at(s, voteAt)
+    for (const seat of s.seatOrder.filter((x) => s.players[x]?.alive))
+      s = act(s, seat, { type: 'vote', target: 'skip' }, voteAt).state
+    expect(s.meeting?.phase).toBe('vote')
+    expect(viewFor(s, 'table').meeting).toMatchObject({ votesCast: 7, voters: 8 })
+    expect(nextDeadline(s)).toBe(voteAt + R.meeting.voteMs)
+    expect(at(s, voteAt + R.meeting.voteMs).meeting?.phase).toBe('result')
+  })
+
+  it('com endVoteWhenAllVoted desligado, a votação sempre vai até o fim do prazo', () => {
+    const { s: s0, M } = setup()
+    const base: GameState = {
+      ...s0,
+      rules: { ...s0.rules, meeting: { ...s0.rules.meeting, endVoteWhenAllVoted: false } },
+    }
+    const now = AFTER_PROTECTION
+    let s = act(base, M[0] as SeatId, { type: 'ring-bell' }, now).state
+    const voteAt = now + R.meeting.openingMs + R.meeting.chatMs
+    s = at(s, voteAt)
+    for (const seat of s.seatOrder) s = act(s, seat, { type: 'vote', target: 'skip' }, voteAt).state
+    expect(s.meeting?.phase).toBe('vote')
+    expect(at(s, voteAt + R.meeting.voteMs).meeting?.phase).toBe('result')
   })
 
   it('tallyVotes e voteWinner: Pular conta como candidato e voto ausente conta como Pular', () => {
@@ -649,5 +705,20 @@ describe('fim da partida e precedência', () => {
 describe('sanitizeChatText', () => {
   it('remove controles e caracteres invisíveis e junta espaços', () => {
     expect(sanitizeChatText('a\u0000b​c‮ d\n\te')).toBe('a b c d e')
+  })
+})
+
+describe('dicas (regras, 6.4)', () => {
+  it('a dica paga custa só tempo: a tarefa vale os pontos cheios (decisão do ponto 23)', () => {
+    const { s, M } = setup()
+    const task = s.players[M[0] as SeatId]?.tasks.find((x) => x.level === 'hard')
+    expect(task).toBeDefined()
+    if (!task) return
+    for (const hintsUsed of [0, 1, 2, 5])
+      expect(pointsFor({ ...task, hintsUsed }, s.rules)).toBe(task.basePoints)
+    // Com desconto nos dados, a regra antiga continua funcionando (mínimo de 1 ponto).
+    const penalized = { ...s.rules, hints: { ...s.rules.hints, pointPenalty: 1 } }
+    expect(pointsFor({ ...task, hintsUsed: 2 }, penalized)).toBe(task.basePoints - 1)
+    expect(pointsFor({ ...task, hintsUsed: 9 }, penalized)).toBe(penalized.hints.minPoints)
   })
 })

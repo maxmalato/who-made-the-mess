@@ -87,6 +87,7 @@ export const rulesDataSchema: z.ZodType<RulesData> = z
       voteMs: positiveMs,
       resultMs: positiveMs,
       cancelsEffects: z.boolean(),
+      endVoteWhenAllVoted: z.boolean(),
     }),
     tasks: z.object({
       perResident: z.object({ easy: count, medium: count, hard: count }),

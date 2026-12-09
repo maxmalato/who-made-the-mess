@@ -63,6 +63,8 @@ export interface RulesData {
     voteMs: number
     resultMs: number
     cancelsEffects: boolean
+    /** A votação acaba antes do prazo quando todos que aparecem "na partida" já votaram. */
+    endVoteWhenAllVoted: boolean
   }
   tasks: {
     perResident: Record<Level, number>
