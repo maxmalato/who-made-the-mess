@@ -119,7 +119,6 @@
         })}
       </p>
       <HoldButton
-        label={tx.t('repair.hold')}
         held={holding}
         progress={holding ? heldFor / holdMs : null}
         onhold={() => act({ type: 'repair', station: st.id, hold: true })}

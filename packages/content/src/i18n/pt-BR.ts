@@ -15,7 +15,7 @@ export const ptBR = {
   'room.hall': 'Hall',
   'room.diningRoom': 'Sala de jantar',
   'room.basement': 'Porão',
-  'room.conservatory': 'Estufa',
+  'room.conservatory': 'Jardim de inverno',
   'room.garage': 'Garagem',
   'in.attic': 'no Sótão',
   'in.library': 'na Biblioteca',
@@ -24,7 +24,7 @@ export const ptBR = {
   'in.hall': 'no Hall',
   'in.diningRoom': 'na Sala de jantar',
   'in.basement': 'no Porão',
-  'in.conservatory': 'na Estufa',
+  'in.conservatory': 'no Jardim de inverno',
   'in.garage': 'na Garagem',
 
   // Estações.

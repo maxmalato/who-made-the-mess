@@ -88,7 +88,6 @@
 
   {#if !open}
     <HoldButton
-      label={tx.t('role.hold')}
       variant="btn-ghost"
       held={showing}
       onhold={() => {

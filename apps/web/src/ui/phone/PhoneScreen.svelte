@@ -133,7 +133,9 @@
         <TopBar {view} {now} {tx} />
         <AlarmBanner alarms={view.alarms} {now} {tx} map={gameData.map} />
       </div>
-      <div class="scroll" role="region" aria-label={tx.t(TAB_KEY[tab])}>
+      <!-- tabindex: a área rola e precisa ser alcançável pelo teclado (aba Casa não tem botões). -->
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+      <div class="scroll" role="region" aria-label={tx.t(TAB_KEY[tab])} tabindex="0">
         {#if tab === 'room'}
           <RoomTab {view} {now} {tx} {conn} onpeek={() => (peekOpen = true)} />
         {:else if tab === 'tasks'}

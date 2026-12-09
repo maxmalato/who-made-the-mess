@@ -11,7 +11,6 @@
     /** 0 a 1: quanto já foi segurado (anel de progresso). */
     progress?: number | null
     variant?: string
-    label: string
     children: Snippet
   }
   let {
@@ -21,7 +20,6 @@
     held = false,
     progress = null,
     variant = 'btn-primary',
-    label,
     children,
   }: Props = $props()
   let down = false
@@ -43,10 +41,15 @@
   class="btn btn-block hold {variant}"
   class:held
   {disabled}
-  aria-label={label}
   aria-pressed={held}
   onpointerdown={(e) => {
-    e.currentTarget.setPointerCapture?.(e.pointerId)
+    // Capturar o dedo mantém o "segurar" se ele escorregar; se o navegador recusar
+    // (ponteiro já solto), o botão funciona do mesmo jeito.
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId)
+    } catch {
+      /* sem captura */
+    }
     press()
   }}
   onpointerup={release}
