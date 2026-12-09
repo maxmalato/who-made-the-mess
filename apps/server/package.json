@@ -10,11 +10,21 @@
     "build": "wrangler deploy --dry-run --outdir dist",
     "cf-typegen": "wrangler types",
     "test": "vitest run",
-    "typecheck": "wrangler types && tsc --noEmit -p tsconfig.json"
+    "typecheck": "wrangler types && tsc --noEmit -p tsconfig.json && tsc --noEmit -p test/tsconfig.json"
   },
   "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.11.0",
+    "@who-made-the-mess/web": "workspace:*",
     "typescript": "catalog:",
     "vitest": "catalog:",
     "wrangler": "^4.171.1"
+  },
+  "dependencies": {
+    "@who-made-the-mess/bots": "workspace:*",
+    "@who-made-the-mess/content": "workspace:*",
+    "@who-made-the-mess/engine": "workspace:*",
+    "@who-made-the-mess/kit": "workspace:*",
+    "@who-made-the-mess/protocol": "workspace:*",
+    "@who-made-the-mess/puzzles": "workspace:*"
   }
 }

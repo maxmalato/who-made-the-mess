@@ -289,7 +289,7 @@ export type NicknameList = z.infer<typeof nicknameListSchema>
 
 /**
  * Parâmetros das salas (kit e servidor; spec, seções 8 a 10). Todos (inicial): mínimo de
- * pessoas, tempo até o bot assumir, expiração, agrupamento, gravação, limites de mensagem e o
+ * pessoas, tempo até o bot assumir, expiração (sala, lobby parado, fim, partida abandonada), agrupamento, gravação, limites de mensagem e o
  * teto diário de uso do plano gratuito.
  */
 export const roomParamsSchema = z.object({
@@ -299,6 +299,7 @@ export const roomParamsSchema = z.object({
   roomTtlMs: positiveMs,
   lobbyIdleMs: positiveMs,
   finishedTtlMs: positiveMs,
+  abandonedMs: positiveMs,
   batchMs: z.number().int().min(10).max(250),
   persistEveryMs: positiveMs,
   messages: z.object({

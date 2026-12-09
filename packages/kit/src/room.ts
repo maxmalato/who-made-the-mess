@@ -74,6 +74,8 @@ export interface RoomData<State, Options, Memory> {
   /** Bots ativos: assentos de bot e assentos de pessoas que caíram. */
   bots: Record<SeatId, BotSlot<Memory>>
   finishedAt: number | null
+  /** Último instante usado: o relógio da sala nunca volta (o motor recusa tempo para trás). */
+  lastNow: number
 }
 
 export type LobbyError =
@@ -159,6 +161,7 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
       game: null,
       bots: {},
       finishedAt: null,
+      lastNow: input.now,
     })
   }
 
@@ -232,6 +235,7 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
     now: number,
   ): { ok: true } | { ok: false; reason: LobbyError } {
     const d = this.data
+    now = this.clock(now)
     if (d.phase !== 'lobby') return { ok: false, reason: 'wrong-phase' }
     if (viewer === 'table') return { ok: false, reason: 'not-seat' }
     const me = this.seat(viewer)
@@ -321,6 +325,7 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
   /** Ação de uma pessoa. Prazos vencidos são aplicados antes (spec, seção 3). */
   act(viewer: Viewer, raw: unknown, now: number): { ok: true } | { ok: false; reason: string } {
     const d = this.data
+    now = this.clock(now)
     if (d.phase !== 'playing' || d.game === null) return { ok: false, reason: 'wrong-phase' }
     if (viewer === 'table') return { ok: false, reason: 'not-seat' }
     const seat = this.seat(viewer)
@@ -330,7 +335,13 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
     if (action === null) return { ok: false, reason: 'invalid-action' }
     this.advanceTo(now)
     if (d.phase !== 'playing' || d.game === null) return { ok: false, reason: 'wrong-phase' }
-    const r = this.def.transition(d.game, seat.id, action, now)
+    let r: ReturnType<typeof this.def.transition>
+    try {
+      r = this.def.transition(d.game, seat.id, action, now)
+    } catch {
+      // A transição é pura: um dado estranho que passou pela forma não estraga o estado.
+      return { ok: false, reason: 'invalid-action' }
+    }
     if (!r.ok) return r
     this.apply(r.state, r.events, now)
     return { ok: true }
@@ -342,6 +353,7 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
    */
   tick(now: number): void {
     const d = this.data
+    now = this.clock(now)
     if (d.phase !== 'playing' || d.game === null) return
     this.advanceTo(now)
     for (const s of d.seats) {
@@ -509,6 +521,12 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
       memory: this.def.bot.initialMemory(),
       nextThinkAt: now + this.thinkDelay(),
     }
+  }
+
+  private clock(now: number): number {
+    const t = Math.max(now, this.data.lastNow)
+    this.data.lastNow = t
+    return t
   }
 
   private roll(): number {

@@ -1,15 +1,9 @@
-// Worker de entrada. As salas (Durable Objects), o protocolo e o lobby chegam na Etapa 6.
-import { DurableObject } from 'cloudflare:workers'
-
+// Worker de entrada: rotas da API e os Durable Objects (uma sala por objeto e o contador de uso).
 import { handleRequest } from './router.ts'
 
-/** Uma sala por objeto. Por enquanto, sem lógica: responde 501. */
-export class Room extends DurableObject<Env> {
-  override async fetch(): Promise<Response> {
-    return new Response('Não implementado.', { status: 501 })
-  }
-}
+export { Room } from './room.ts'
+export { Usage } from './usage.ts'
 
 export default {
-  fetch: (request) => handleRequest(request),
+  fetch: (request, env) => handleRequest(request, env),
 } satisfies ExportedHandler<Env>

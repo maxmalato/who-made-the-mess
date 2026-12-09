@@ -6,9 +6,28 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": false },
+  // O app web (build do apps/web) é servido como arquivos estáticos: pedidos de arquivos são
+  // gratuitos e sem limite. Só /api/* e /health passam pelo Worker.
+  "assets": {
+    "directory": "../web/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/health"],
+  },
   "durable_objects": {
-    "bindings": [{ "name": "ROOM", "class_name": "Room" }],
+    "bindings": [
+      { "name": "ROOM", "class_name": "Room" },
+      { "name": "USAGE", "class_name": "Usage" },
+    ],
   },
   // Plano gratuito: só Durable Objects com SQLite.
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Room"] },
+    { "tag": "v2", "new_sqlite_classes": ["Usage"] },
+  ],
+  // Limite de tentativas por origem (aproximado, por local da Cloudflare). Valores (inicial).
+  // `namespace_id` é só um número escolhido por nós, único na conta; não é segredo.
+  "ratelimits": [
+    { "name": "CREATE_LIMIT", "namespace_id": "4101", "simple": { "limit": 10, "period": 60 } },
+    { "name": "JOIN_LIMIT", "namespace_id": "4102", "simple": { "limit": 30, "period": 60 } },
+  ],
 }
