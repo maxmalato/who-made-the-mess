@@ -66,8 +66,8 @@ Diferenças da implementação em relação aos mockups (a aprovar):
   partida de 12 funcionar; a arte final continua na Etapa 8.
 - A ficha **F** (octógono) usa `#8D96C4` em vez da cor do mockup, para a letra ter contraste
   de 4,5:1.
-- **Fontes:** enquanto a hospedagem das fontes não for aprovada (dependência nova), o app usa
-  as fontes do sistema no lugar de Fredoka e Nunito.
+- **Fontes:** Fredoka (600 e 700) e Nunito (400, 700 e 800) hospedadas junto do app, pelo
+  `@fontsource`, só com o alfabeto latino (cerca de 81 KB). O peso 900 dos mockups vira 800.
 - **QR do lobby da mesa:** gerado pelo próprio app (`apps/web/src/lib/qr.ts`, sem dependência), em SVG,
   com o código e o endereço escritos embaixo.
 - Na mesa, com mais de 8 pessoas, a lista passa para 3 colunas para caber na tela.

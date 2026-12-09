@@ -90,6 +90,7 @@ E2E local: se o ambiente já tiver um Chromium e não puder baixar navegadores, 
 | fast-check 4, Playwright, @axe-core/playwright | | |
 | ESLint 10 (flat config, typescript-eslint `strict`, eslint-plugin-svelte), Prettier 3 | | |
 | Zod 4 | | Dependência de produção, só em `packages/content` (aprovada em 09/12/2026). O motor não tem dependências. |
+| @fontsource/fredoka e @fontsource/nunito 5 | | Dependências de produção do `apps/web` (aprovadas em 09/12/2026): só os pesos usados (Fredoka 600 e 700; Nunito 400, 700 e 800), só o alfabeto latino. O QR usa gerador próprio (`apps/web/src/lib/qr.ts`), sem dependência. |
 | wrangler 4 | | Durable Object `Room` com SQLite. Tipos gerados por `wrangler types` (arquivo ignorado no Git). |
 
 Convenções do código:
