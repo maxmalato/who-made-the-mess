@@ -6,7 +6,7 @@
 
 A **real-time social deduction game** for the web browser, themed **The Mansion**. 5 to 12 seats (people or bots), for all ages (8+).
 
-> **Status:** Stage 1 (engine, map and clock) ready for review: the rules engine runs with an injected clock, map and rules live in validated data, with property and leak tests. No game screens yet; the feel prototype is Stage 2 (see the [roadmap](docs/ROADMAP.md)). The public name is **provisional** and depends on a trademark search (INPI) and a legal review. The documents in `docs/` are written in Brazilian Portuguese.
+> **Status:** Stage 2 (feel prototype) in progress: you can play with the real rules in the development sandbox, alone or with people on the same Wi-Fi (see [`docs/feel-prototype.md`](docs/feel-prototype.md), in Portuguese). Puzzles, final screens and the server come later (see the [roadmap](docs/ROADMAP.md)). The public name is **provisional** and depends on a trademark search (INPI) and a legal review. The documents in `docs/` are written in Brazilian Portuguese.
 
 ## How the game works
 
@@ -29,6 +29,7 @@ Two ways to play: **phones only** (each phone is that person's room, with 3 tabs
 | [`docs/who-made-the-mess-tech-spec.md`](docs/who-made-the-mess-tech-spec.md) | Technical specification |
 | [`docs/who-made-the-mess-viabilidade.md`](docs/who-made-the-mess-viabilidade.md) | Feasibility, research and free hosting |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Stages, status and definition of done |
+| [`docs/feel-prototype.md`](docs/feel-prototype.md) | How to play the feel prototype and what to evaluate |
 | [`docs/mockups/`](docs/mockups/LEIA-ME.md) | Mockups (PNG, PDF and source) and differences from the rules |
 | [`docs/brand/`](docs/brand/LEIA-ME.md) | Provisional logo (SVG and PNG), favicon and PWA icons |
 
@@ -46,7 +47,7 @@ packages/puzzles  8 types × 3 levels (generator, solver, hints)
 packages/content  map and rules in JSON (validated with Zod), PT-BR and EN texts (appName)
 packages/protocol client/server messages
 packages/kit      rooms, seats, reconnection (game-agnostic)
-packages/bots     bot policies over SeatView
+packages/bots     bot policies over SeatView (simple version in the prototype)
 packages/sim      batch simulation and reports
 ```
 
@@ -63,6 +64,11 @@ pnpm build
 pnpm e2e
 pnpm --filter @who-made-the-mess/web dev
 ```
+
+Feel prototype (development only):
+
+- Alone: `pnpm --filter @who-made-the-mess/web dev` and open `http://localhost:5173/#/sandbox` (table and every phone side by side, with bots, pause and speed).
+- With people on the same Wi-Fi: `pnpm --filter @who-made-the-mess/web dev:lan`; the table opens `#/host` and each phone opens `#/play`. Use it on trusted networks only. Details in [`docs/feel-prototype.md`](docs/feel-prototype.md).
 
 ## Workflow
 

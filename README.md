@@ -6,7 +6,7 @@
 
 Jogo de **dedução social em tempo real** para o navegador, tema **A Mansão**. De 5 a 12 assentos (pessoas ou bots), para todas as idades (8+).
 
-> **Situação:** Etapa 1 (motor, mapa e relógio) pronta para revisão: o motor de regras roda com relógio injetado, mapa e regras em dados validados, testes de propriedades e de vazamento. Ainda sem telas de jogo; o protótipo de sensação é a Etapa 2 (veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" é **provisório** e depende de consulta ao INPI e de revisão jurídica.
+> **Situação:** Etapa 2 (protótipo de sensação) em andamento: dá para jogar com as regras reais no sandbox de desenvolvimento, sozinho ou com pessoas na mesma Wi-Fi (veja [`docs/feel-prototype.md`](docs/feel-prototype.md)). Puzzles, telas finais e servidor vêm depois (veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" é **provisório** e depende de consulta ao INPI e de revisão jurídica.
 
 ## Como é o jogo
 
@@ -29,6 +29,7 @@ Dois modos de jogar: **só celulares** (cada celular é a sala da pessoa, com 3 
 | [`docs/who-made-the-mess-tech-spec.md`](docs/who-made-the-mess-tech-spec.md) | Especificação técnica |
 | [`docs/who-made-the-mess-viabilidade.md`](docs/who-made-the-mess-viabilidade.md) | Viabilidade, pesquisa e hospedagem gratuita |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Etapas, situação e critério de "pronto" |
+| [`docs/feel-prototype.md`](docs/feel-prototype.md) | Como jogar o protótipo de sensação e o que avaliar |
 | [`docs/mockups/`](docs/mockups/LEIA-ME.md) | Mockups (PNG, PDF e código-fonte) e diferenças em relação às regras |
 | [`docs/brand/`](docs/brand/LEIA-ME.md) | Logo provisório (SVG e PNG), favicon e ícones do PWA |
 
@@ -46,7 +47,7 @@ packages/puzzles  8 tipos × 3 níveis (gerador, solucionador, dicas)
 packages/content  mapa e regras em JSON (validados com Zod), textos PT-BR e EN (appName)
 packages/protocol mensagens cliente/servidor
 packages/kit      salas, assentos, reconexão (agnóstico de jogo)
-packages/bots     políticas de bot sobre SeatView
+packages/bots     políticas de bot sobre SeatView (versão simples no protótipo)
 packages/sim      simulação em lote e relatórios
 ```
 
@@ -63,6 +64,11 @@ pnpm build
 pnpm e2e
 pnpm --filter @who-made-the-mess/web dev
 ```
+
+Protótipo de sensação (só em desenvolvimento):
+
+- Sozinho: `pnpm --filter @who-made-the-mess/web dev` e abra `http://localhost:5173/#/sandbox` (mesa e todos os celulares lado a lado, com bots, pausa e velocidade).
+- Com pessoas na mesma Wi-Fi: `pnpm --filter @who-made-the-mess/web dev:lan`; a mesa abre `#/host` e cada celular abre `#/play`. Use só em rede de confiança. Detalhes em [`docs/feel-prototype.md`](docs/feel-prototype.md).
 
 ## Como contribuir (fluxo do projeto)
 

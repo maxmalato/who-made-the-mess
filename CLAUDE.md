@@ -69,7 +69,8 @@ pnpm typecheck     # tsc em cada pacote, svelte-check no web, wrangler types + t
 pnpm test          # Vitest em todos os pacotes
 pnpm build         # vite build (web) e wrangler deploy --dry-run (server, sem publicar)
 pnpm e2e           # Playwright no web (celular e mesa), com axe-core
-pnpm --filter @who-made-the-mess/web dev      # app web em desenvolvimento
+pnpm --filter @who-made-the-mess/web dev      # app web em desenvolvimento (sandbox em #/sandbox)
+pnpm --filter @who-made-the-mess/web dev:lan  # protótipo em rede local: mesa em #/host, celulares em #/play
 pnpm --filter @who-made-the-mess/server dev   # Worker local (wrangler dev)
 ```
 

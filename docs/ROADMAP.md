@@ -17,8 +17,8 @@ Os números abertos (pontos por nível, custo da dica, número de Traquinas, dur
 | Etapa | Situação | Tag |
 | --- | --- | --- |
 | 0 – Fundação | Concluída (09/12/2026) | `v0.1-foundation` |
-| 1 – Motor, mapa e relógio | Em revisão (branch `develop/engine`; fecha com CI verde na `main`) | `v0.2-engine` |
-| 2 – Protótipo de sensação (portão do dono) | Não iniciada | `v0.3-feel-prototype` |
+| 1 – Motor, mapa e relógio | Concluída (09/12/2026) | `v0.2-engine` |
+| 2 – Protótipo de sensação (portão do dono) | Em andamento (branch `develop/feel-prototype`; falta o dono jogar 3 partidas) | `v0.3-feel-prototype` |
 | 3 – Puzzles | Não iniciada | `v0.4-puzzles` |
 | 4 – Bots e simulação | Não iniciada | `v0.5-sim` |
 | 5 – Telas (mesa e celular, em sandbox) | Não iniciada | `v0.6-ui` |
@@ -62,6 +62,8 @@ O objetivo é **sentir o jogo antes de investir em telas e puzzles**. Entrega o 
 - Estações com puzzle falso (botão "concluir") e dica fingida; bots muito simples só para completar a sala.
 - Todas as regras reais: andar entre salas, ver só a própria sala, susto, achado, sino, reunião com chat e votação, travessuras, Pane, vitória.
 - O dono do projeto joga com pessoas de verdade (3 a 5 abas ou aparelhos) e responde: a sensação de susto a sós funciona? 2 s de caminhada é bom? 12 minutos é bom? A reunião de 90 s de chat é bom?
+
+Como jogar e o que avaliar: [`docs/feel-prototype.md`](feel-prototype.md). Além da página do sandbox (`#/sandbox`), o protótipo tem um **modo em rede local** (`#/host` para a mesa e `#/play` para cada celular, com `pnpm --filter @who-made-the-mess/web dev:lan`): o servidor do Vite roda o mesmo motor e manda a cada aparelho só a própria visão, para jogar com pessoas de verdade sem esperar o servidor da Etapa 6. Os bots simples do protótipo ficam em `packages/bots` e evoluem na Etapa 4.
 
 **Pronto quando:** o dono jogou pelo menos 3 partidas e registrou o veredito e os ajustes de valores **(em dados)** nos pontos em aberto das regras. **Portão:** a Etapa 3 só começa depois da aprovação do dono do projeto. Se a sensação não funcionar, o plano B (rodadas simultâneas) é discutido antes de continuar.
 
