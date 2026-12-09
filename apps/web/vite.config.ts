@@ -3,6 +3,7 @@ import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { appName } from '@who-made-the-mess/content'
 import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { sandboxLan } from './dev/sandbox-lan-plugin.ts'
 
 // O nome público é provisório e vive só na constante appName (CLAUDE.md, Idioma).
 const injectAppName: Plugin = {
@@ -19,6 +20,8 @@ export default defineConfig({
   plugins: [
     injectAppName,
     svelte(),
+    // Sandbox em rede local do protótipo de sensação: só em `vite dev` (apply: 'serve').
+    sandboxLan(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'favicon.ico', 'icons/icon-180-apple-touch.png'],

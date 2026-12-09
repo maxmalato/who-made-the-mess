@@ -7,6 +7,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:lan": "vite --host",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
@@ -14,7 +15,9 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@who-made-the-mess/content": "workspace:*"
+    "@who-made-the-mess/bots": "workspace:*",
+    "@who-made-the-mess/content": "workspace:*",
+    "@who-made-the-mess/engine": "workspace:*"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

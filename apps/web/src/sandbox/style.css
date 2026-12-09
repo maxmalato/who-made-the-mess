@@ -1,0 +1,40 @@
+/* Estilo mínimo do sandbox (feio de propósito; a arte final é da Etapa 5). */
+.sandbox button,
+.sandbox select,
+.sandbox input {
+  min-height: 44px;
+  font: inherit;
+  border-radius: 8px;
+  border: 2px solid #5a62a8;
+  background: #2a2f55;
+  color: #f4f1e8;
+  padding: 0 10px;
+}
+.sandbox input[type='checkbox'] {
+  min-height: 0;
+  width: 22px;
+  height: 22px;
+}
+.sandbox button:disabled {
+  opacity: 0.45;
+}
+.sandbox button.primary {
+  background: #ffc857;
+  color: #161a33;
+  border-color: #ffc857;
+  font-weight: 700;
+}
+.sandbox button.danger {
+  background: #6b1f2e;
+  border-color: #ff6b9a;
+}
+.sandbox :focus-visible {
+  outline: 3px solid #5ec8ff;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sandbox * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

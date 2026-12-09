@@ -2,17 +2,37 @@
   import { pickLocale, t } from '@who-made-the-mess/content'
   import symbol from './lib/symbol.svg'
 
-  // Tela provisória da Etapa 0. As telas do jogo começam no sandbox (Etapas 2 e 5).
+  // Tela provisória. As telas do jogo começam no sandbox (Etapas 2 e 5).
   const locale = pickLocale(navigator.languages)
   document.documentElement.lang = locale
+
+  // Sandbox do protótipo de sensação: só em desenvolvimento (`vite dev`). No build de produção,
+  // `import.meta.env.DEV` é falso e o import dinâmico some junto com o código do sandbox.
+  const SANDBOX_ROUTES = ['#/sandbox', '#/host', '#/play']
+  let route = $state(location.hash)
+  const sandbox = $derived(import.meta.env.DEV && SANDBOX_ROUTES.includes(route))
 </script>
 
-<main>
-  <img class="symbol" src={symbol} alt="" width="160" height="160" />
-  <h1>{t(locale, 'appName')}</h1>
-  <p>{t(locale, 'tagline')}</p>
-  <p class="status">{t(locale, 'comingSoon')}</p>
-</main>
+<svelte:window onhashchange={() => (route = location.hash)} />
+
+{#if sandbox && import.meta.env.DEV}
+  {#await import('./sandbox/Router.svelte') then { default: Router }}
+    <Router {route} {locale} />
+  {/await}
+{:else}
+  <main>
+    <img class="symbol" src={symbol} alt="" width="160" height="160" />
+    <h1>{t(locale, 'appName')}</h1>
+    <p>{t(locale, 'tagline')}</p>
+    <p class="status">{t(locale, 'comingSoon')}</p>
+    {#if import.meta.env.DEV}
+      <p class="dev">
+        Desenvolvimento: <a href="#/sandbox">sandbox</a> · <a href="#/host">mesa (rede local)</a> ·
+        <a href="#/play">celular (rede local)</a>
+      </p>
+    {/if}
+  </main>
+{/if}
 
 <style>
   main {
@@ -41,5 +61,9 @@
 
   .status {
     color: #b9c0ee;
+  }
+
+  .dev a {
+    color: #5ec8ff;
   }
 </style>
