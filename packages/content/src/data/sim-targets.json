@@ -1,0 +1,22 @@
+{
+  "residentWinRate": {
+    "5": [0.4, 0.6],
+    "6": [0.4, 0.6],
+    "7": [0.4, 0.6],
+    "8": [0.45, 0.55]
+  },
+  "medianDurationMs": [480000, 840000],
+  "minMeetingRate": 0.9,
+  "minPrankUseRate": 0.3333,
+  "ci": {
+    "players": [5, 6, 7, 8],
+    "games": 200,
+    "knownGaps": [
+      "5:residentWinRate",
+      "6:residentWinRate",
+      "7:residentWinRate",
+      "8:residentWinRate",
+      "5:medianDurationMs"
+    ]
+  }
+}

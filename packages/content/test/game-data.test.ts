@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { gameData, parseGameData } from '../src/index.ts'
+import { gameData, parseGameData, simTargets, simTargetsSchema } from '../src/index.ts'
 import mansionJson from '../src/data/mansion.json' with { type: 'json' }
 import rulesJson from '../src/data/rules.json' with { type: 'json' }
 
@@ -75,5 +75,22 @@ describe('validação por schema', () => {
     const rules = copy(rulesJson)
     rules.walkMs = -1
     expect(() => parseGameData({ rules, map: mansionJson })).toThrow()
+  })
+})
+
+describe('metas da simulação (regras, seção 13)', () => {
+  it('são válidas: mínimo ≤ máximo e só para números de assentos do jogo', () => {
+    for (const [players, [min, max]] of Object.entries(simTargets.residentWinRate)) {
+      expect(min).toBeLessThanOrEqual(max)
+      expect(Number(players)).toBeGreaterThanOrEqual(rules.players.min)
+      expect(Number(players)).toBeLessThanOrEqual(rules.players.max)
+    }
+    expect(simTargets.medianDurationMs[0]).toBeLessThan(simTargets.medianDurationMs[1])
+    for (const p of simTargets.ci.players) expect(rules.tricksterCountByPlayers[p]).toBeDefined()
+  })
+
+  it('recusam intervalo fora de 0 a 1', () => {
+    const bad = { ...copy(simTargets), minMeetingRate: 1.5 }
+    expect(() => simTargetsSchema.parse(bad)).toThrow()
   })
 })

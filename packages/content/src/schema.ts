@@ -226,3 +226,28 @@ export const wordListSchema = z
       }
     }
   })
+
+/**
+ * Metas da simulação (regras, seção 13; todas (inicial)). Taxa de vitória dos Moradores por número
+ * de assentos [mín, máx]; mediana da duração [mín, máx]; fração mínima de partidas com reunião e
+ * com cada travessura; e o tamanho da checagem reduzida que roda na CI (e as diferenças já explicadas).
+ */
+const fraction = z.number().min(0).max(1)
+
+export const simTargetsSchema = z.object({
+  residentWinRate: z.record(z.string().regex(/^[0-9]+$/), z.tuple([fraction, fraction])),
+  medianDurationMs: z.tuple([z.number().int().positive(), z.number().int().positive()]),
+  minMeetingRate: fraction,
+  minPrankUseRate: fraction,
+  ci: z.object({
+    players: z.array(z.number().int().min(1)).min(1),
+    games: z.number().int().min(1),
+    /**
+     * Metas que a simulação ainda não cumpre, com o motivo registrado nas regras (ponto em aberto).
+     * A CI mostra, mas não falha por elas. Formato "assentos:meta", ex.: "6:residentWinRate".
+     */
+    knownGaps: z.array(z.string().regex(/^[0-9]+:[A-Za-z.]+$/)),
+  }),
+})
+
+export type SimTargets = z.infer<typeof simTargetsSchema>
