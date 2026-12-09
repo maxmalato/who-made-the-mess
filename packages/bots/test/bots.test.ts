@@ -16,7 +16,14 @@ import {
 } from '@who-made-the-mess/engine'
 import { createPuzzleRegistry } from '@who-made-the-mess/puzzles'
 import wordsJson from '../../content/src/data/words.json' with { type: 'json' }
-import { DEFAULT_SKILL, EMPTY_MEMORY, botMove, nextStep, type BotMemory } from '../src/index.ts'
+import {
+  CERTAIN,
+  DEFAULT_SKILL,
+  EMPTY_MEMORY,
+  botMove,
+  nextStep,
+  type BotMemory,
+} from '../src/index.ts'
 
 const puzzles = createPuzzleRegistry({ words: wordsJson })
 
@@ -95,7 +102,7 @@ function play(n: number, seed: number, stepMs = 500, check = false) {
   return { state, accepted }
 }
 
-describe('bots simples do protótipo', () => {
+describe('bots: caminho, segredos e determinismo', () => {
   it('nextStep segue o caminho mais curto e desvia de porta trancada', () => {
     expect(nextStep(data.map, 'hall', 'hall')).toBeNull()
     expect(nextStep(data.map, 'attic', 'library')).toBe('library')
@@ -184,4 +191,126 @@ describe('bots simples do protótipo', () => {
       expect(first).toBeGreaterThanOrEqual(wait)
     },
   )
+})
+
+/** Roda todos os bots até `until(state)` ou o limite de tempo. */
+function runBots(
+  start: GameState,
+  memory: Map<SeatId, BotMemory>,
+  until: (s: GameState) => boolean,
+  limitMs = 300_000,
+): GameState {
+  let state = start
+  let rng = seedRng(99)
+  const t0 = state.now
+  for (let now = t0 + 500; now < t0 + limitMs && !until(state); now += 500) {
+    state = advance(state, now).state
+    for (const seat of state.seatOrder) {
+      const rolls: number[] = []
+      for (let i = 0; i < 3; i++) {
+        const [value, next] = nextUint32(rng)
+        rng = next
+        rolls.push(value / 2 ** 32)
+      }
+      const out = botMove({
+        view: viewFor(state, seat),
+        map: data.map,
+        skill: DEFAULT_SKILL,
+        memory: memory.get(seat) ?? EMPTY_MEMORY,
+        now,
+        rolls,
+      })
+      memory.set(seat, out.memory)
+      if (!out.action) continue
+      const r = transition(state, seat, out.action, { now, puzzles })
+      if (r.ok) state = r.state
+      if (until(state)) break
+    }
+  }
+  return state
+}
+
+/** Partida de 8 bots já passada do início protegido; T, A e W juntos na Biblioteca. */
+function libraryScene() {
+  const base = allBotsGame(8, 5)
+  const state = JSON.parse(JSON.stringify(base)) as GameState
+  const tricksters = state.seatOrder.filter((s) => state.players[s]?.side === 'trickster')
+  const residents = state.seatOrder.filter((s) => state.players[s]?.side === 'resident')
+  const [t] = tricksters as [SeatId]
+  const [a, w] = residents as [SeatId, SeatId]
+  state.now = state.protectedUntil + 1000
+  for (const seat of [t, a, w]) {
+    const p = state.players[seat]
+    if (!p) throw new Error('assento')
+    p.room = 'library'
+    p.cooldowns.scare = 0
+  }
+  return { state, t, a, w }
+}
+
+describe('bots da Etapa 4 (régua de equilíbrio)', () => {
+  it('quem VÊ o susto passa a ter certeza de quem foi e avisa o achado', () => {
+    const { state, t, a, w } = libraryScene()
+    const now = state.now
+    const look = (s: GameState, at: number, memory: BotMemory) =>
+      botMove({
+        view: viewFor(s, w),
+        map: data.map,
+        skill: DEFAULT_SKILL,
+        memory,
+        now: at,
+        rolls: [0.9, 0.9, 0.9],
+      })
+    const before = look(state, now, EMPTY_MEMORY)
+    expect(before.memory.lastRoom?.seats).toEqual(expect.arrayContaining([t, a]))
+    const scared = transition(state, t, { type: 'scare', target: a }, { now, puzzles })
+    if (!scared.ok) throw new Error(scared.reason)
+    const after = look(scared.state, now + 1000, before.memory)
+    expect(after.memory.suspicion[t]).toBeGreaterThanOrEqual(CERTAIN)
+    expect(after.action).toEqual({ type: 'report-finding', victim: a })
+  })
+
+  it('na reunião, a testemunha conta o que viu e a casa tira o Traquinas no voto', () => {
+    const { state, t, a, w } = libraryScene()
+    const now = state.now
+    const memory = new Map<SeatId, BotMemory>()
+    const scared = transition(state, t, { type: 'scare', target: a }, { now, puzzles })
+    if (!scared.ok) throw new Error(scared.reason)
+    // A testemunha percebe o susto (decisão antes e depois) e avisa.
+    memory.set(w, { ...EMPTY_MEMORY, lastRoom: { room: 'library', seats: [t, a] } })
+    const end = runBots(scared.state, memory, (s) => s.meeting?.outcome != null)
+    expect(end.meeting?.outcome?.eliminated).toBe(t)
+  })
+
+  it('na Pane, os Moradores se dividem entre as duas válvulas e consertam a tempo', () => {
+    const { state, t } = libraryScene()
+    const r = transition(
+      state,
+      t,
+      { type: 'prank', prank: 'breakdown' },
+      { now: state.now, puzzles },
+    )
+    if (!r.ok) throw new Error(r.reason)
+    const end = runBots(r.state, new Map(), (s) => !s.effects.some((e) => e.kind === 'breakdown'))
+    expect(end.result?.reason).not.toBe('breakdown')
+    expect(end.effects.some((e) => e.kind === 'breakdown')).toBe(false)
+  })
+
+  it('guarda o tempo já gasto num puzzle largado no meio (como o progresso de uma pessoa)', () => {
+    const memory: BotMemory = {
+      ...EMPTY_MEMORY,
+      puzzle: { station: 'hall-coat-rack', generation: 0, since: 1000 },
+    }
+    const { state, w } = libraryScene()
+    const out = botMove({
+      view: viewFor(state, w),
+      map: data.map,
+      skill: DEFAULT_SKILL,
+      memory,
+      now: 11_000,
+      rolls: [0.9, 0.9, 0.9],
+    })
+    expect(out.memory.puzzle).toBeNull()
+    expect(out.memory.worked['hall-coat-rack#0']).toBe(10_000)
+  })
 })
