@@ -1,0 +1,2802 @@
+{
+  "games": 1000,
+  "scenarios": [
+    {
+      "id": "base",
+      "text": "Dados atuais (referência)",
+      "players": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "summaries": [
+        {
+          "players": 5,
+          "games": 1000,
+          "residentWinRate": 0.69,
+          "byReason": {
+            "tasks": 0.668,
+            "allTricksters": 0.022,
+            "parity": 0.299,
+            "breakdown": 0.011,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 299496,
+            "median": 422074,
+            "p90": 529425
+          },
+          "meetings": {
+            "perGame": 1.348,
+            "bell": 0,
+            "finding": 1.348,
+            "rate": 0.914
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 1.969,
+              "rate": 0.926
+            },
+            "doorLock": {
+              "perGame": 1.996,
+              "rate": 0.907
+            },
+            "breakdown": {
+              "perGame": 1.279,
+              "rate": 0.877
+            }
+          },
+          "scaresPerGame": 1.985,
+          "unfoundPerGame": 0.637,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0.002,
+            "nobody": 1.324
+          },
+          "aloneEncounters": {
+            "early": 11.088,
+            "mid": 2.323,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21550,
+            "medium": 41787,
+            "hard": 61963
+          },
+          "houseFraction": 0.8901875000000006,
+          "shadeShare": 0.216
+        },
+        {
+          "players": 6,
+          "games": 1000,
+          "residentWinRate": 0.909,
+          "byReason": {
+            "tasks": 0.86,
+            "allTricksters": 0.049,
+            "parity": 0.082,
+            "breakdown": 0.009,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 364777,
+            "median": 507734,
+            "p90": 633244
+          },
+          "meetings": {
+            "perGame": 1.795,
+            "bell": 0,
+            "finding": 1.795,
+            "rate": 0.944
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 2.062,
+              "rate": 0.932
+            },
+            "doorLock": {
+              "perGame": 2.176,
+              "rate": 0.936
+            },
+            "breakdown": {
+              "perGame": 1.365,
+              "rate": 0.888
+            }
+          },
+          "scaresPerGame": 2.164,
+          "unfoundPerGame": 0.369,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0.011,
+            "nobody": 1.735
+          },
+          "aloneEncounters": {
+            "early": 12.276,
+            "mid": 3.704,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21549,
+            "medium": 41821,
+            "hard": 62295
+          },
+          "houseFraction": 0.9539333333333335,
+          "shadeShare": 0.2257
+        },
+        {
+          "players": 7,
+          "games": 1000,
+          "residentWinRate": 0.973,
+          "byReason": {
+            "tasks": 0.903,
+            "allTricksters": 0.07,
+            "parity": 0.02,
+            "breakdown": 0.007,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 390582,
+            "median": 520741,
+            "p90": 664049
+          },
+          "meetings": {
+            "perGame": 2.098,
+            "bell": 0,
+            "finding": 2.098,
+            "rate": 0.977
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 2.063,
+              "rate": 0.92
+            },
+            "doorLock": {
+              "perGame": 2.161,
+              "rate": 0.934
+            },
+            "breakdown": {
+              "perGame": 1.372,
+              "rate": 0.899
+            }
+          },
+          "scaresPerGame": 2.34,
+          "unfoundPerGame": 0.242,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0.016,
+            "nobody": 2.012
+          },
+          "aloneEncounters": {
+            "early": 13.465,
+            "mid": 4.648,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21555,
+            "medium": 41915,
+            "hard": 62707
+          },
+          "houseFraction": 0.9666944444444446,
+          "shadeShare": 0.208375
+        },
+        {
+          "players": 8,
+          "games": 1000,
+          "residentWinRate": 0.336,
+          "byReason": {
+            "tasks": 0.334,
+            "allTricksters": 0.002,
+            "parity": 0.649,
+            "breakdown": 0.015,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 365528,
+            "median": 530489,
+            "p90": 661339
+          },
+          "meetings": {
+            "perGame": 2.394,
+            "bell": 0,
+            "finding": 2.394,
+            "rate": 0.989
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 3.257,
+              "rate": 0.987
+            },
+            "doorLock": {
+              "perGame": 3.231,
+              "rate": 0.986
+            },
+            "breakdown": {
+              "perGame": 1.766,
+              "rate": 0.971
+            }
+          },
+          "scaresPerGame": 3.439,
+          "unfoundPerGame": 1.039,
+          "votedOut": {
+            "trickster": 0.107,
+            "resident": 0.105,
+            "nobody": 2.147
+          },
+          "aloneEncounters": {
+            "early": 23.164,
+            "mid": 3.512,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21625,
+            "medium": 43150,
+            "hard": 107689
+          },
+          "houseFraction": 0.748791666666666,
+          "shadeShare": 0.23315277777777776
+        },
+        {
+          "players": 9,
+          "games": 1000,
+          "residentWinRate": 0.55,
+          "byReason": {
+            "tasks": 0.543,
+            "allTricksters": 0.007,
+            "parity": 0.443,
+            "breakdown": 0.007,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 502219,
+            "median": 642883,
+            "p90": 772715
+          },
+          "meetings": {
+            "perGame": 3.119,
+            "bell": 0,
+            "finding": 3.119,
+            "rate": 0.999
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 3.688,
+              "rate": 0.986
+            },
+            "doorLock": {
+              "perGame": 3.603,
+              "rate": 0.995
+            },
+            "breakdown": {
+              "perGame": 1.856,
+              "rate": 0.988
+            }
+          },
+          "scaresPerGame": 3.943,
+          "unfoundPerGame": 0.808,
+          "votedOut": {
+            "trickster": 0.128,
+            "resident": 0.173,
+            "nobody": 2.773
+          },
+          "aloneEncounters": {
+            "early": 26.065,
+            "mid": 6.443,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21627,
+            "medium": 85011,
+            "hard": 166414
+          },
+          "houseFraction": 0.8736190476190462,
+          "shadeShare": 0.28204761904761905
+        },
+        {
+          "players": 10,
+          "games": 1000,
+          "residentWinRate": 0.756,
+          "byReason": {
+            "tasks": 0.738,
+            "allTricksters": 0.018,
+            "parity": 0.238,
+            "breakdown": 0.006,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 535195,
+            "median": 733893,
+            "p90": 875400
+          },
+          "meetings": {
+            "perGame": 3.636,
+            "bell": 0,
+            "finding": 3.636,
+            "rate": 0.999
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 3.838,
+              "rate": 0.992
+            },
+            "doorLock": {
+              "perGame": 3.819,
+              "rate": 0.995
+            },
+            "breakdown": {
+              "perGame": 1.873,
+              "rate": 0.987
+            }
+          },
+          "scaresPerGame": 4.168,
+          "unfoundPerGame": 0.52,
+          "votedOut": {
+            "trickster": 0.24,
+            "resident": 0.2,
+            "nobody": 3.153
+          },
+          "aloneEncounters": {
+            "early": 27.411,
+            "mid": 8.943,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21653,
+            "medium": 133962,
+            "hard": 168215
+          },
+          "houseFraction": 0.9477187499999997,
+          "shadeShare": 0.2926666666666667
+        },
+        {
+          "players": 11,
+          "games": 1000,
+          "residentWinRate": 0.183,
+          "byReason": {
+            "tasks": 0.182,
+            "allTricksters": 0.001,
+            "parity": 0.811,
+            "breakdown": 0.006,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 387374,
+            "median": 612392,
+            "p90": 781800
+          },
+          "meetings": {
+            "perGame": 3.204,
+            "bell": 0,
+            "finding": 3.204,
+            "rate": 0.998
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 4.314,
+              "rate": 0.994
+            },
+            "doorLock": {
+              "perGame": 4.047,
+              "rate": 0.996
+            },
+            "breakdown": {
+              "perGame": 1.867,
+              "rate": 0.985
+            }
+          },
+          "scaresPerGame": 4.426,
+          "unfoundPerGame": 1.201,
+          "votedOut": {
+            "trickster": 0.221,
+            "resident": 0.375,
+            "nobody": 2.508
+          },
+          "aloneEncounters": {
+            "early": 34.807,
+            "mid": 4.381,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21747,
+            "medium": 146481,
+            "hard": 171036
+          },
+          "houseFraction": 0.6536875,
+          "shadeShare": 0.21679166666666666
+        },
+        {
+          "players": 12,
+          "games": 1000,
+          "residentWinRate": 0.335,
+          "byReason": {
+            "tasks": 0.334,
+            "allTricksters": 0.001,
+            "parity": 0.659,
+            "breakdown": 0.006,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 530820,
+            "median": 740341,
+            "p90": 901646
+          },
+          "meetings": {
+            "perGame": 4.042,
+            "bell": 0,
+            "finding": 4.042,
+            "rate": 0.998
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 4.876,
+              "rate": 0.998
+            },
+            "doorLock": {
+              "perGame": 4.552,
+              "rate": 0.997
+            },
+            "breakdown": {
+              "perGame": 1.94,
+              "rate": 0.994
+            }
+          },
+          "scaresPerGame": 5.047,
+          "unfoundPerGame": 0.979,
+          "votedOut": {
+            "trickster": 0.305,
+            "resident": 0.506,
+            "nobody": 3.129
+          },
+          "aloneEncounters": {
+            "early": 39.01,
+            "mid": 8.065,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21756,
+            "medium": 147965,
+            "hard": 184277
+          },
+          "houseFraction": 0.7770925925925927,
+          "shadeShare": 0.2689537037037037
+        }
+      ]
+    },
+    {
+      "id": "cd45",
+      "text": "Descanso do susto 45 s (30 s depois da reunião)",
+      "players": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rules": {
+        "scare": {
+          "cooldownMs": 45000,
+          "afterMeetingCooldownMs": 30000
+        }
+      },
+      "summaries": [
+        {
+          "players": 5,
+          "games": 1000,
+          "residentWinRate": 0.787,
+          "byReason": {
+            "tasks": 0.766,
+            "allTricksters": 0.021,
+            "parity": 0.202,
+            "breakdown": 0.011,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 325189,
+            "median": 426090,
+            "p90": 531033
+          },
+          "meetings": {
+            "perGame": 1.358,
+            "bell": 0,
+            "finding": 1.358,
+            "rate": 0.93
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 2.039,
+              "rate": 0.935
+            },
+            "doorLock": {
+              "perGame": 2.076,
+              "rate": 0.925
+            },
+            "breakdown": {
+              "perGame": 1.316,
+              "rate": 0.89
+            }
+          },
+          "scaresPerGame": 1.836,
+          "unfoundPerGame": 0.478,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0.002,
+            "nobody": 1.335
+          },
+          "aloneEncounters": {
+            "early": 11.286,
+            "mid": 2.621,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21550,
+            "medium": 41783,
+            "hard": 61990
+          },
+          "houseFraction": 0.9326875000000009,
+          "shadeShare": 0.2219375
+        },
+        {
+          "players": 6,
+          "games": 1000,
+          "residentWinRate": 0.957,
+          "byReason": {
+            "tasks": 0.908,
+            "allTricksters": 0.049,
+            "parity": 0.034,
+            "breakdown": 0.009,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 367597,
+            "median": 500542,
+            "p90": 619514
+          },
+          "meetings": {
+            "perGame": 1.692,
+            "bell": 0,
+            "finding": 1.692,
+            "rate": 0.943
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 2.076,
+              "rate": 0.932
+            },
+            "doorLock": {
+              "perGame": 2.191,
+              "rate": 0.934
+            },
+            "breakdown": {
+              "perGame": 1.373,
+              "rate": 0.886
+            }
+          },
+          "scaresPerGame": 1.964,
+          "unfoundPerGame": 0.272,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0.011,
+            "nobody": 1.632
+          },
+          "aloneEncounters": {
+            "early": 12.347,
+            "mid": 3.935,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21547,
+            "medium": 41798,
+            "hard": 62301
+          },
+          "houseFraction": 0.9633833333333334,
+          "shadeShare": 0.21015
+        },
+        {
+          "players": 7,
+          "games": 1000,
+          "residentWinRate": 0.988,
+          "byReason": {
+            "tasks": 0.908,
+            "allTricksters": 0.08,
+            "parity": 0.003,
+            "breakdown": 0.009,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 386161,
+            "median": 513996,
+            "p90": 645566
+          },
+          "meetings": {
+            "perGame": 1.961,
+            "bell": 0,
+            "finding": 1.961,
+            "rate": 0.976
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 2.056,
+              "rate": 0.918
+            },
+            "doorLock": {
+              "perGame": 2.183,
+              "rate": 0.932
+            },
+            "breakdown": {
+              "perGame": 1.381,
+              "rate": 0.903
+            }
+          },
+          "scaresPerGame": 2.131,
+          "unfoundPerGame": 0.17,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0.015,
+            "nobody": 1.866
+          },
+          "aloneEncounters": {
+            "early": 13.473,
+            "mid": 4.87,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21552,
+            "medium": 41878,
+            "hard": 62536
+          },
+          "houseFraction": 0.9689305555555557,
+          "shadeShare": 0.1909861111111111
+        },
+        {
+          "players": 8,
+          "games": 1000,
+          "residentWinRate": 0.427,
+          "byReason": {
+            "tasks": 0.424,
+            "allTricksters": 0.003,
+            "parity": 0.555,
+            "breakdown": 0.018,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 391485,
+            "median": 543384,
+            "p90": 662630
+          },
+          "meetings": {
+            "perGame": 2.395,
+            "bell": 0,
+            "finding": 2.395,
+            "rate": 0.994
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 3.467,
+              "rate": 0.993
+            },
+            "doorLock": {
+              "perGame": 3.451,
+              "rate": 0.993
+            },
+            "breakdown": {
+              "perGame": 1.813,
+              "rate": 0.982
+            }
+          },
+          "scaresPerGame": 3.271,
+          "unfoundPerGame": 0.869,
+          "votedOut": {
+            "trickster": 0.1,
+            "resident": 0.109,
+            "nobody": 2.141
+          },
+          "aloneEncounters": {
+            "early": 24.136,
+            "mid": 4.634,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21623,
+            "medium": 42832,
+            "hard": 137940
+          },
+          "houseFraction": 0.8081805555555549,
+          "shadeShare": 0.2453611111111111
+        },
+        {
+          "players": 9,
+          "games": 1000,
+          "residentWinRate": 0.695,
+          "byReason": {
+            "tasks": 0.687,
+            "allTricksters": 0.008,
+            "parity": 0.296,
+            "breakdown": 0.009,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 507790,
+            "median": 644238,
+            "p90": 775460
+          },
+          "meetings": {
+            "perGame": 3.047,
+            "bell": 0,
+            "finding": 3.047,
+            "rate": 0.999
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 3.886,
+              "rate": 0.988
+            },
+            "doorLock": {
+              "perGame": 3.775,
+              "rate": 0.996
+            },
+            "breakdown": {
+              "perGame": 1.894,
+              "rate": 0.989
+            }
+          },
+          "scaresPerGame": 3.652,
+          "unfoundPerGame": 0.592,
+          "votedOut": {
+            "trickster": 0.132,
+            "resident": 0.169,
+            "nobody": 2.706
+          },
+          "aloneEncounters": {
+            "early": 26.903,
+            "mid": 8.137,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21621,
+            "medium": 61809,
+            "hard": 166484
+          },
+          "houseFraction": 0.9214761904761904,
+          "shadeShare": 0.2807023809523809
+        },
+        {
+          "players": 10,
+          "games": 1000,
+          "residentWinRate": 0.868,
+          "byReason": {
+            "tasks": 0.852,
+            "allTricksters": 0.016,
+            "parity": 0.127,
+            "breakdown": 0.005,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 525835,
+            "median": 690716,
+            "p90": 864566
+          },
+          "meetings": {
+            "perGame": 3.442,
+            "bell": 0,
+            "finding": 3.442,
+            "rate": 0.999
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 3.955,
+              "rate": 0.991
+            },
+            "doorLock": {
+              "perGame": 3.888,
+              "rate": 0.994
+            },
+            "breakdown": {
+              "perGame": 1.89,
+              "rate": 0.989
+            }
+          },
+          "scaresPerGame": 3.791,
+          "unfoundPerGame": 0.341,
+          "votedOut": {
+            "trickster": 0.235,
+            "resident": 0.195,
+            "nobody": 2.982
+          },
+          "aloneEncounters": {
+            "early": 28.181,
+            "mid": 10.53,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21647,
+            "medium": 83447,
+            "hard": 168212
+          },
+          "houseFraction": 0.9712604166666666,
+          "shadeShare": 0.2755416666666667
+        },
+        {
+          "players": 11,
+          "games": 1000,
+          "residentWinRate": 0.261,
+          "byReason": {
+            "tasks": 0.26,
+            "allTricksters": 0.001,
+            "parity": 0.728,
+            "breakdown": 0.011,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 421438,
+            "median": 635729,
+            "p90": 791476
+          },
+          "meetings": {
+            "perGame": 3.232,
+            "bell": 0,
+            "finding": 3.232,
+            "rate": 0.998
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 4.725,
+              "rate": 0.996
+            },
+            "doorLock": {
+              "perGame": 4.395,
+              "rate": 0.997
+            },
+            "breakdown": {
+              "perGame": 1.927,
+              "rate": 0.994
+            }
+          },
+          "scaresPerGame": 4.28,
+          "unfoundPerGame": 1.032,
+          "votedOut": {
+            "trickster": 0.214,
+            "resident": 0.375,
+            "nobody": 2.54
+          },
+          "aloneEncounters": {
+            "early": 37.283,
+            "mid": 6.333,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21742,
+            "medium": 145774,
+            "hard": 171418
+          },
+          "houseFraction": 0.7335833333333327,
+          "shadeShare": 0.23957291666666666
+        },
+        {
+          "players": 12,
+          "games": 1000,
+          "residentWinRate": 0.483,
+          "byReason": {
+            "tasks": 0.481,
+            "allTricksters": 0.002,
+            "parity": 0.51,
+            "breakdown": 0.007,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 564878,
+            "median": 755248,
+            "p90": 904106
+          },
+          "meetings": {
+            "perGame": 3.962,
+            "bell": 0,
+            "finding": 3.962,
+            "rate": 0.998
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 5.263,
+              "rate": 0.998
+            },
+            "doorLock": {
+              "perGame": 4.857,
+              "rate": 1
+            },
+            "breakdown": {
+              "perGame": 1.964,
+              "rate": 0.998
+            }
+          },
+          "scaresPerGame": 4.735,
+          "unfoundPerGame": 0.746,
+          "votedOut": {
+            "trickster": 0.294,
+            "resident": 0.476,
+            "nobody": 3.097
+          },
+          "aloneEncounters": {
+            "early": 41.202,
+            "mid": 11.028,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21750,
+            "medium": 146893,
+            "hard": 183629
+          },
+          "houseFraction": 0.8581388888888881,
+          "shadeShare": 0.2822962962962963
+        }
+      ]
+    },
+    {
+      "id": "cd60",
+      "text": "Descanso do susto 60 s (40 s depois da reunião)",
+      "players": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rules": {
+        "scare": {
+          "cooldownMs": 60000,
+          "afterMeetingCooldownMs": 40000
+        }
+      },
+      "summaries": [
+        {
+          "players": 5,
+          "games": 1000,
+          "residentWinRate": 0.858,
+          "byReason": {
+            "tasks": 0.838,
+            "allTricksters": 0.02,
+            "parity": 0.13,
+            "breakdown": 0.012,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 351049,
+            "median": 426818,
+            "p90": 532906
+          },
+          "meetings": {
+            "perGame": 1.354,
+            "bell": 0,
+            "finding": 1.354,
+            "rate": 0.933
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 2.097,
+              "rate": 0.94
+            },
+            "doorLock": {
+              "perGame": 2.146,
+              "rate": 0.934
+            },
+            "breakdown": {
+              "perGame": 1.349,
+              "rate": 0.893
+            }
+          },
+          "scaresPerGame": 1.729,
+          "unfoundPerGame": 0.375,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0.002,
+            "nobody": 1.332
+          },
+          "aloneEncounters": {
+            "early": 11.387,
+            "mid": 2.905,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21550,
+            "medium": 41783,
+            "hard": 62021
+          },
+          "houseFraction": 0.9601458333333338,
+          "shadeShare": 0.22460416666666666
+        },
+        {
+          "players": 6,
+          "games": 1000,
+          "residentWinRate": 0.979,
+          "byReason": {
+            "tasks": 0.931,
+            "allTricksters": 0.048,
+            "parity": 0.01,
+            "breakdown": 0.011,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 368170,
+            "median": 496800,
+            "p90": 581150
+          },
+          "meetings": {
+            "perGame": 1.61,
+            "bell": 0,
+            "finding": 1.61,
+            "rate": 0.944
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 2.09,
+              "rate": 0.929
+            },
+            "doorLock": {
+              "perGame": 2.182,
+              "rate": 0.931
+            },
+            "breakdown": {
+              "perGame": 1.382,
+              "rate": 0.886
+            }
+          },
+          "scaresPerGame": 1.825,
+          "unfoundPerGame": 0.215,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0.011,
+            "nobody": 1.551
+          },
+          "aloneEncounters": {
+            "early": 12.363,
+            "mid": 4.128,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21546,
+            "medium": 41781,
+            "hard": 62247
+          },
+          "houseFraction": 0.9693333333333333,
+          "shadeShare": 0.19926666666666668
+        },
+        {
+          "players": 7,
+          "games": 1000,
+          "residentWinRate": 0.994,
+          "byReason": {
+            "tasks": 0.918,
+            "allTricksters": 0.076,
+            "parity": 0.001,
+            "breakdown": 0.005,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 385124,
+            "median": 504838,
+            "p90": 627889
+          },
+          "meetings": {
+            "perGame": 1.822,
+            "bell": 0,
+            "finding": 1.822,
+            "rate": 0.975
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 2.046,
+              "rate": 0.918
+            },
+            "doorLock": {
+              "perGame": 2.197,
+              "rate": 0.945
+            },
+            "breakdown": {
+              "perGame": 1.365,
+              "rate": 0.906
+            }
+          },
+          "scaresPerGame": 1.974,
+          "unfoundPerGame": 0.152,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0.011,
+            "nobody": 1.735
+          },
+          "aloneEncounters": {
+            "early": 13.455,
+            "mid": 4.999,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21551,
+            "medium": 41852,
+            "hard": 62388
+          },
+          "houseFraction": 0.9717500000000002,
+          "shadeShare": 0.17595833333333333
+        },
+        {
+          "players": 8,
+          "games": 1000,
+          "residentWinRate": 0.531,
+          "byReason": {
+            "tasks": 0.529,
+            "allTricksters": 0.002,
+            "parity": 0.451,
+            "breakdown": 0.018,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 403245,
+            "median": 551213,
+            "p90": 667444
+          },
+          "meetings": {
+            "perGame": 2.386,
+            "bell": 0,
+            "finding": 2.386,
+            "rate": 0.994
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 3.647,
+              "rate": 0.993
+            },
+            "doorLock": {
+              "perGame": 3.623,
+              "rate": 0.994
+            },
+            "breakdown": {
+              "perGame": 1.855,
+              "rate": 0.991
+            }
+          },
+          "scaresPerGame": 3.114,
+          "unfoundPerGame": 0.72,
+          "votedOut": {
+            "trickster": 0.099,
+            "resident": 0.112,
+            "nobody": 2.129
+          },
+          "aloneEncounters": {
+            "early": 24.901,
+            "mid": 5.78,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21622,
+            "medium": 42702,
+            "hard": 139114
+          },
+          "houseFraction": 0.860402777777778,
+          "shadeShare": 0.2564444444444444
+        },
+        {
+          "players": 9,
+          "games": 1000,
+          "residentWinRate": 0.79,
+          "byReason": {
+            "tasks": 0.783,
+            "allTricksters": 0.007,
+            "parity": 0.198,
+            "breakdown": 0.012,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 508570,
+            "median": 644152,
+            "p90": 775356
+          },
+          "meetings": {
+            "perGame": 2.941,
+            "bell": 0,
+            "finding": 2.941,
+            "rate": 0.999
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 3.955,
+              "rate": 0.99
+            },
+            "doorLock": {
+              "perGame": 3.864,
+              "rate": 0.996
+            },
+            "breakdown": {
+              "perGame": 1.892,
+              "rate": 0.988
+            }
+          },
+          "scaresPerGame": 3.419,
+          "unfoundPerGame": 0.468,
+          "votedOut": {
+            "trickster": 0.127,
+            "resident": 0.161,
+            "nobody": 2.623
+          },
+          "aloneEncounters": {
+            "early": 27.398,
+            "mid": 9.113,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21619,
+            "medium": 54884,
+            "hard": 166369
+          },
+          "houseFraction": 0.9508809523809518,
+          "shadeShare": 0.27551190476190474
+        },
+        {
+          "players": 10,
+          "games": 1000,
+          "residentWinRate": 0.932,
+          "byReason": {
+            "tasks": 0.914,
+            "allTricksters": 0.018,
+            "parity": 0.065,
+            "breakdown": 0.003,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 523370,
+            "median": 665011,
+            "p90": 802699
+          },
+          "meetings": {
+            "perGame": 3.261,
+            "bell": 0,
+            "finding": 3.261,
+            "rate": 0.999
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 3.995,
+              "rate": 0.994
+            },
+            "doorLock": {
+              "perGame": 3.948,
+              "rate": 0.992
+            },
+            "breakdown": {
+              "perGame": 1.891,
+              "rate": 0.987
+            }
+          },
+          "scaresPerGame": 3.514,
+          "unfoundPerGame": 0.245,
+          "votedOut": {
+            "trickster": 0.221,
+            "resident": 0.198,
+            "nobody": 2.811
+          },
+          "aloneEncounters": {
+            "early": 28.482,
+            "mid": 11.611,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21648,
+            "medium": 59270,
+            "hard": 167585
+          },
+          "houseFraction": 0.9830937500000001,
+          "shadeShare": 0.2587291666666667
+        },
+        {
+          "players": 11,
+          "games": 1000,
+          "residentWinRate": 0.343,
+          "byReason": {
+            "tasks": 0.341,
+            "allTricksters": 0.002,
+            "parity": 0.65,
+            "breakdown": 0.007,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 450094,
+            "median": 643895,
+            "p90": 786484
+          },
+          "meetings": {
+            "perGame": 3.205,
+            "bell": 0,
+            "finding": 3.205,
+            "rate": 0.998
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 5.037,
+              "rate": 0.998
+            },
+            "doorLock": {
+              "perGame": 4.683,
+              "rate": 1
+            },
+            "breakdown": {
+              "perGame": 1.951,
+              "rate": 0.998
+            }
+          },
+          "scaresPerGame": 4.111,
+          "unfoundPerGame": 0.887,
+          "votedOut": {
+            "trickster": 0.207,
+            "resident": 0.373,
+            "nobody": 2.506
+          },
+          "aloneEncounters": {
+            "early": 38.826,
+            "mid": 8.364,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21741,
+            "medium": 142397,
+            "hard": 171155
+          },
+          "houseFraction": 0.7919270833333322,
+          "shadeShare": 0.25045833333333334
+        },
+        {
+          "players": 12,
+          "games": 1000,
+          "residentWinRate": 0.582,
+          "byReason": {
+            "tasks": 0.58,
+            "allTricksters": 0.002,
+            "parity": 0.413,
+            "breakdown": 0.005,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 581724,
+            "median": 751449,
+            "p90": 902857
+          },
+          "meetings": {
+            "perGame": 3.843,
+            "bell": 0,
+            "finding": 3.843,
+            "rate": 0.998
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 5.491,
+              "rate": 0.999
+            },
+            "doorLock": {
+              "perGame": 5.118,
+              "rate": 1
+            },
+            "breakdown": {
+              "perGame": 1.975,
+              "rate": 0.999
+            }
+          },
+          "scaresPerGame": 4.447,
+          "unfoundPerGame": 0.579,
+          "votedOut": {
+            "trickster": 0.293,
+            "resident": 0.488,
+            "nobody": 2.963
+          },
+          "aloneEncounters": {
+            "early": 42.256,
+            "mid": 13.768,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21746,
+            "medium": 146291,
+            "hard": 181918
+          },
+          "houseFraction": 0.9051018518518514,
+          "shadeShare": 0.2847222222222222
+        }
+      ]
+    },
+    {
+      "id": "cd15",
+      "text": "Descanso do susto 15 s (10 s depois da reunião)",
+      "players": [
+        5,
+        6,
+        7
+      ],
+      "rules": {
+        "scare": {
+          "cooldownMs": 15000,
+          "afterMeetingCooldownMs": 10000
+        }
+      },
+      "summaries": [
+        {
+          "players": 5,
+          "games": 1000,
+          "residentWinRate": 0.589,
+          "byReason": {
+            "tasks": 0.567,
+            "allTricksters": 0.022,
+            "parity": 0.396,
+            "breakdown": 0.015,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 269558,
+            "median": 413821,
+            "p90": 530548
+          },
+          "meetings": {
+            "perGame": 1.312,
+            "bell": 0,
+            "finding": 1.312,
+            "rate": 0.885
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 1.849,
+              "rate": 0.9
+            },
+            "doorLock": {
+              "perGame": 1.878,
+              "rate": 0.886
+            },
+            "breakdown": {
+              "perGame": 1.214,
+              "rate": 0.854
+            }
+          },
+          "scaresPerGame": 2.135,
+          "unfoundPerGame": 0.823,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0.002,
+            "nobody": 1.288
+          },
+          "aloneEncounters": {
+            "early": 10.715,
+            "mid": 1.975,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21551,
+            "medium": 41785,
+            "hard": 61937
+          },
+          "houseFraction": 0.8339375000000003,
+          "shadeShare": 0.20283333333333334
+        },
+        {
+          "players": 6,
+          "games": 1000,
+          "residentWinRate": 0.813,
+          "byReason": {
+            "tasks": 0.765,
+            "allTricksters": 0.048,
+            "parity": 0.181,
+            "breakdown": 0.006,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 338740,
+            "median": 509965,
+            "p90": 640731
+          },
+          "meetings": {
+            "perGame": 1.854,
+            "bell": 0,
+            "finding": 1.854,
+            "rate": 0.946
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 1.989,
+              "rate": 0.92
+            },
+            "doorLock": {
+              "perGame": 2.107,
+              "rate": 0.927
+            },
+            "breakdown": {
+              "perGame": 1.339,
+              "rate": 0.884
+            }
+          },
+          "scaresPerGame": 2.403,
+          "unfoundPerGame": 0.549,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0.007,
+            "nobody": 1.799
+          },
+          "aloneEncounters": {
+            "early": 12.092,
+            "mid": 3.255,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21552,
+            "medium": 41829,
+            "hard": 62278
+          },
+          "houseFraction": 0.9240500000000001,
+          "shadeShare": 0.23196666666666665
+        },
+        {
+          "players": 7,
+          "games": 1000,
+          "residentWinRate": 0.928,
+          "byReason": {
+            "tasks": 0.852,
+            "allTricksters": 0.076,
+            "parity": 0.065,
+            "breakdown": 0.007,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 394870,
+            "median": 539983,
+            "p90": 716102
+          },
+          "meetings": {
+            "perGame": 2.302,
+            "bell": 0,
+            "finding": 2.302,
+            "rate": 0.978
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 2.016,
+              "rate": 0.919
+            },
+            "doorLock": {
+              "perGame": 2.121,
+              "rate": 0.931
+            },
+            "breakdown": {
+              "perGame": 1.348,
+              "rate": 0.894
+            }
+          },
+          "scaresPerGame": 2.679,
+          "unfoundPerGame": 0.376,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0.022,
+            "nobody": 2.204
+          },
+          "aloneEncounters": {
+            "early": 13.361,
+            "mid": 4.232,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21557,
+            "medium": 41958,
+            "hard": 63487
+          },
+          "houseFraction": 0.9559583333333336,
+          "shadeShare": 0.23109722222222223
+        }
+      ]
+    },
+    {
+      "id": "t2cd60",
+      "text": "2 Traquinas com 6 e 7 pessoas, descanso 60 s",
+      "players": [
+        6,
+        7
+      ],
+      "rules": {
+        "tricksterCountByPlayers": {
+          "6": 2,
+          "7": 2
+        },
+        "scare": {
+          "cooldownMs": 60000,
+          "afterMeetingCooldownMs": 40000
+        }
+      },
+      "summaries": [
+        {
+          "players": 6,
+          "games": 1000,
+          "residentWinRate": 0.058,
+          "byReason": {
+            "tasks": 0.058,
+            "allTricksters": 0,
+            "parity": 0.923,
+            "breakdown": 0.019,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 79772,
+            "median": 243079,
+            "p90": 379429
+          },
+          "meetings": {
+            "perGame": 0.653,
+            "bell": 0,
+            "finding": 0.653,
+            "rate": 0.641
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 2.177,
+              "rate": 0.911
+            },
+            "doorLock": {
+              "perGame": 2.11,
+              "rate": 0.901
+            },
+            "breakdown": {
+              "perGame": 1.272,
+              "rate": 0.806
+            }
+          },
+          "scaresPerGame": 1.898,
+          "unfoundPerGame": 1.245,
+          "votedOut": {
+            "trickster": 0.02,
+            "resident": 0,
+            "nobody": 0.594
+          },
+          "aloneEncounters": {
+            "early": 14.924,
+            "mid": 0.679,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21576,
+            "medium": 41716,
+            "hard": 62232
+          },
+          "houseFraction": 0.4134375000000001,
+          "shadeShare": 0.07710416666666667
+        },
+        {
+          "players": 7,
+          "games": 1000,
+          "residentWinRate": 0.21,
+          "byReason": {
+            "tasks": 0.209,
+            "allTricksters": 0.001,
+            "parity": 0.769,
+            "breakdown": 0.021,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 262147,
+            "median": 424497,
+            "p90": 533757
+          },
+          "meetings": {
+            "perGame": 1.606,
+            "bell": 0,
+            "finding": 1.606,
+            "rate": 0.967
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 3.042,
+              "rate": 0.98
+            },
+            "doorLock": {
+              "perGame": 3.018,
+              "rate": 0.985
+            },
+            "breakdown": {
+              "perGame": 1.682,
+              "rate": 0.959
+            }
+          },
+          "scaresPerGame": 2.651,
+          "unfoundPerGame": 1.042,
+          "votedOut": {
+            "trickster": 0.043,
+            "resident": 0.051,
+            "nobody": 1.458
+          },
+          "aloneEncounters": {
+            "early": 21.264,
+            "mid": 2.568,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21630,
+            "medium": 42143,
+            "hard": 68435
+          },
+          "houseFraction": 0.6655,
+          "shadeShare": 0.1826
+        }
+      ]
+    },
+    {
+      "id": "t2cd90",
+      "text": "2 Traquinas com 6 e 7 pessoas, descanso 90 s, início protegido 90 s",
+      "players": [
+        6,
+        7
+      ],
+      "rules": {
+        "tricksterCountByPlayers": {
+          "6": 2,
+          "7": 2
+        },
+        "startProtectionMs": 90000,
+        "scare": {
+          "cooldownMs": 90000,
+          "afterMeetingCooldownMs": 60000
+        }
+      },
+      "summaries": [
+        {
+          "players": 6,
+          "games": 1000,
+          "residentWinRate": 0.123,
+          "byReason": {
+            "tasks": 0.123,
+            "allTricksters": 0,
+            "parity": 0.861,
+            "breakdown": 0.016,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 119914,
+            "median": 308241,
+            "p90": 416056
+          },
+          "meetings": {
+            "perGame": 0.68,
+            "bell": 0,
+            "finding": 0.68,
+            "rate": 0.674
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 2.825,
+              "rate": 0.956
+            },
+            "doorLock": {
+              "perGame": 2.717,
+              "rate": 0.952
+            },
+            "breakdown": {
+              "perGame": 1.289,
+              "rate": 0.799
+            }
+          },
+          "scaresPerGame": 1.827,
+          "unfoundPerGame": 1.147,
+          "votedOut": {
+            "trickster": 0.018,
+            "resident": 0,
+            "nobody": 0.622
+          },
+          "aloneEncounters": {
+            "early": 18.723,
+            "mid": 1.708,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21584,
+            "medium": 41738,
+            "hard": 61703
+          },
+          "houseFraction": 0.6030000000000004,
+          "shadeShare": 0.0851875
+        },
+        {
+          "players": 7,
+          "games": 1000,
+          "residentWinRate": 0.485,
+          "byReason": {
+            "tasks": 0.485,
+            "allTricksters": 0,
+            "parity": 0.498,
+            "breakdown": 0.017,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 332822,
+            "median": 488058,
+            "p90": 558659
+          },
+          "meetings": {
+            "perGame": 1.611,
+            "bell": 0,
+            "finding": 1.611,
+            "rate": 0.991
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 3.778,
+              "rate": 0.99
+            },
+            "doorLock": {
+              "perGame": 3.628,
+              "rate": 0.995
+            },
+            "breakdown": {
+              "perGame": 1.719,
+              "rate": 0.961
+            }
+          },
+          "scaresPerGame": 2.338,
+          "unfoundPerGame": 0.722,
+          "votedOut": {
+            "trickster": 0.053,
+            "resident": 0.053,
+            "nobody": 1.481
+          },
+          "aloneEncounters": {
+            "early": 24.425,
+            "mid": 5.709,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21613,
+            "medium": 42072,
+            "hard": 62225
+          },
+          "houseFraction": 0.8614500000000008,
+          "shadeShare": 0.18126666666666666
+        }
+      ]
+    },
+    {
+      "id": "slow",
+      "text": "Bots 1,5× mais lentos nos puzzles (30, 60 e 90 s)",
+      "players": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "skill": {
+        "solveMs": {
+          "easy": 30000,
+          "medium": 60000,
+          "hard": 90000
+        },
+        "guessMs": {
+          "easy": 7500,
+          "medium": 12000,
+          "hard": 15000
+        }
+      },
+      "summaries": [
+        {
+          "players": 5,
+          "games": 1000,
+          "residentWinRate": 0.442,
+          "byReason": {
+            "tasks": 0.43,
+            "allTricksters": 0.012,
+            "parity": 0.546,
+            "breakdown": 0.012,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 326444,
+            "median": 535389,
+            "p90": 655133
+          },
+          "meetings": {
+            "perGame": 1.494,
+            "bell": 0,
+            "finding": 1.494,
+            "rate": 0.937
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 2.465,
+              "rate": 0.94
+            },
+            "doorLock": {
+              "perGame": 2.546,
+              "rate": 0.941
+            },
+            "breakdown": {
+              "perGame": 1.469,
+              "rate": 0.902
+            }
+          },
+          "scaresPerGame": 2.416,
+          "unfoundPerGame": 0.922,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0,
+            "nobody": 1.48
+          },
+          "aloneEncounters": {
+            "early": 10.518,
+            "mid": 4.346,
+            "late": 0.004
+          },
+          "taskMedianMs": {
+            "easy": 31629,
+            "medium": 61945,
+            "hard": 92731
+          },
+          "houseFraction": 0.7673750000000005,
+          "shadeShare": 0.2278125
+        },
+        {
+          "players": 6,
+          "games": 1000,
+          "residentWinRate": 0.707,
+          "byReason": {
+            "tasks": 0.672,
+            "allTricksters": 0.035,
+            "parity": 0.283,
+            "breakdown": 0.01,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 498528,
+            "median": 642747,
+            "p90": 769627
+          },
+          "meetings": {
+            "perGame": 2.195,
+            "bell": 0,
+            "finding": 2.195,
+            "rate": 0.979
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 2.73,
+              "rate": 0.966
+            },
+            "doorLock": {
+              "perGame": 2.852,
+              "rate": 0.964
+            },
+            "breakdown": {
+              "perGame": 1.629,
+              "rate": 0.95
+            }
+          },
+          "scaresPerGame": 2.802,
+          "unfoundPerGame": 0.607,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0.01,
+            "nobody": 2.15
+          },
+          "aloneEncounters": {
+            "early": 11.353,
+            "mid": 6.978,
+            "late": 0.008
+          },
+          "taskMedianMs": {
+            "easy": 31632,
+            "medium": 62171,
+            "hard": 104254
+          },
+          "houseFraction": 0.8912833333333335,
+          "shadeShare": 0.277
+        },
+        {
+          "players": 7,
+          "games": 1000,
+          "residentWinRate": 0.904,
+          "byReason": {
+            "tasks": 0.826,
+            "allTricksters": 0.078,
+            "parity": 0.092,
+            "breakdown": 0.004,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 535159,
+            "median": 725527,
+            "p90": 862538
+          },
+          "meetings": {
+            "perGame": 2.636,
+            "bell": 0,
+            "finding": 2.636,
+            "rate": 0.993
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 2.817,
+              "rate": 0.967
+            },
+            "doorLock": {
+              "perGame": 2.912,
+              "rate": 0.957
+            },
+            "breakdown": {
+              "perGame": 1.686,
+              "rate": 0.965
+            }
+          },
+          "scaresPerGame": 3.012,
+          "unfoundPerGame": 0.376,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0.027,
+            "nobody": 2.53
+          },
+          "aloneEncounters": {
+            "early": 12.117,
+            "mid": 8.73,
+            "late": 0.011
+          },
+          "taskMedianMs": {
+            "easy": 31629,
+            "medium": 62818,
+            "hard": 156868
+          },
+          "houseFraction": 0.9323888888888892,
+          "shadeShare": 0.2772361111111111
+        },
+        {
+          "players": 8,
+          "games": 1000,
+          "residentWinRate": 0.133,
+          "byReason": {
+            "tasks": 0.133,
+            "allTricksters": 0,
+            "parity": 0.852,
+            "breakdown": 0.015,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 337718,
+            "median": 549269,
+            "p90": 755144
+          },
+          "meetings": {
+            "perGame": 2.325,
+            "bell": 0,
+            "finding": 2.325,
+            "rate": 0.989
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 3.62,
+              "rate": 0.992
+            },
+            "doorLock": {
+              "perGame": 3.495,
+              "rate": 0.979
+            },
+            "breakdown": {
+              "perGame": 1.789,
+              "rate": 0.984
+            }
+          },
+          "scaresPerGame": 3.725,
+          "unfoundPerGame": 1.387,
+          "votedOut": {
+            "trickster": 0.068,
+            "resident": 0.128,
+            "nobody": 2.097
+          },
+          "aloneEncounters": {
+            "early": 21.591,
+            "mid": 4.463,
+            "late": 0.015
+          },
+          "taskMedianMs": {
+            "easy": 31824,
+            "medium": 102728,
+            "hard": 195422
+          },
+          "houseFraction": 0.5515277777777781,
+          "shadeShare": 0.1942361111111111
+        },
+        {
+          "players": 9,
+          "games": 1000,
+          "residentWinRate": 0.29,
+          "byReason": {
+            "tasks": 0.286,
+            "allTricksters": 0.004,
+            "parity": 0.7,
+            "breakdown": 0.01,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 480941,
+            "median": 731692,
+            "p90": 885873
+          },
+          "meetings": {
+            "perGame": 3.224,
+            "bell": 0,
+            "finding": 3.224,
+            "rate": 0.994
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 4.25,
+              "rate": 0.996
+            },
+            "doorLock": {
+              "perGame": 4.15,
+              "rate": 0.997
+            },
+            "breakdown": {
+              "perGame": 1.891,
+              "rate": 0.984
+            }
+          },
+          "scaresPerGame": 4.44,
+          "unfoundPerGame": 1.204,
+          "votedOut": {
+            "trickster": 0.128,
+            "resident": 0.178,
+            "nobody": 2.874
+          },
+          "aloneEncounters": {
+            "early": 24.003,
+            "mid": 8.401,
+            "late": 0.026
+          },
+          "taskMedianMs": {
+            "easy": 31827,
+            "medium": 165459,
+            "hard": 197799
+          },
+          "houseFraction": 0.7111547619047612,
+          "shadeShare": 0.26707142857142857
+        },
+        {
+          "players": 10,
+          "games": 1000,
+          "residentWinRate": 0.485,
+          "byReason": {
+            "tasks": 0.477,
+            "allTricksters": 0.008,
+            "parity": 0.513,
+            "breakdown": 0.002,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 654226,
+            "median": 865344,
+            "p90": 1016034
+          },
+          "meetings": {
+            "perGame": 4.048,
+            "bell": 0,
+            "finding": 4.048,
+            "rate": 1
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 4.728,
+              "rate": 0.996
+            },
+            "doorLock": {
+              "perGame": 4.634,
+              "rate": 0.997
+            },
+            "breakdown": {
+              "perGame": 1.952,
+              "rate": 0.997
+            }
+          },
+          "scaresPerGame": 4.974,
+          "unfoundPerGame": 0.914,
+          "votedOut": {
+            "trickster": 0.173,
+            "resident": 0.226,
+            "nobody": 3.605
+          },
+          "aloneEncounters": {
+            "early": 24.849,
+            "mid": 13.335,
+            "late": 0.086
+          },
+          "taskMedianMs": {
+            "easy": 31840,
+            "medium": 166885,
+            "hard": 213646
+          },
+          "houseFraction": 0.8404479166666664,
+          "shadeShare": 0.31457291666666665
+        },
+        {
+          "players": 11,
+          "games": 1000,
+          "residentWinRate": 0.088,
+          "byReason": {
+            "tasks": 0.088,
+            "allTricksters": 0,
+            "parity": 0.904,
+            "breakdown": 0.008,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 395291,
+            "median": 609351,
+            "p90": 876551
+          },
+          "meetings": {
+            "perGame": 3.185,
+            "bell": 0,
+            "finding": 3.185,
+            "rate": 1
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 4.692,
+              "rate": 0.996
+            },
+            "doorLock": {
+              "perGame": 4.272,
+              "rate": 0.995
+            },
+            "breakdown": {
+              "perGame": 1.887,
+              "rate": 0.99
+            }
+          },
+          "scaresPerGame": 4.62,
+          "unfoundPerGame": 1.409,
+          "votedOut": {
+            "trickster": 0.229,
+            "resident": 0.373,
+            "nobody": 2.468
+          },
+          "aloneEncounters": {
+            "early": 31.587,
+            "mid": 4.747,
+            "late": 0.018
+          },
+          "taskMedianMs": {
+            "easy": 32124,
+            "medium": 167372,
+            "hard": 225276
+          },
+          "houseFraction": 0.4823854166666664,
+          "shadeShare": 0.178
+        },
+        {
+          "players": 12,
+          "games": 1000,
+          "residentWinRate": 0.167,
+          "byReason": {
+            "tasks": 0.166,
+            "allTricksters": 0.001,
+            "parity": 0.826,
+            "breakdown": 0.007,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 530009,
+            "median": 775067,
+            "p90": 1012653
+          },
+          "meetings": {
+            "perGame": 4.056,
+            "bell": 0.001,
+            "finding": 4.055,
+            "rate": 1
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 5.336,
+              "rate": 0.999
+            },
+            "doorLock": {
+              "perGame": 4.973,
+              "rate": 0.997
+            },
+            "breakdown": {
+              "perGame": 1.956,
+              "rate": 0.997
+            }
+          },
+          "scaresPerGame": 5.404,
+          "unfoundPerGame": 1.323,
+          "votedOut": {
+            "trickster": 0.288,
+            "resident": 0.491,
+            "nobody": 3.17
+          },
+          "aloneEncounters": {
+            "early": 34.687,
+            "mid": 9.128,
+            "late": 0.053
+          },
+          "taskMedianMs": {
+            "easy": 32148,
+            "medium": 169877,
+            "hard": 254586
+          },
+          "houseFraction": 0.6086666666666661,
+          "shadeShare": 0.23816666666666667
+        }
+      ]
+    },
+    {
+      "id": "silent",
+      "text": "Bots calados na reunião (sem frases prontas)",
+      "players": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "skill": {
+        "talk": false
+      },
+      "summaries": [
+        {
+          "players": 5,
+          "games": 1000,
+          "residentWinRate": 0.686,
+          "byReason": {
+            "tasks": 0.686,
+            "allTricksters": 0,
+            "parity": 0.303,
+            "breakdown": 0.011,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 304956,
+            "median": 423819,
+            "p90": 530176
+          },
+          "meetings": {
+            "perGame": 1.356,
+            "bell": 0,
+            "finding": 1.356,
+            "rate": 0.914
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 1.986,
+              "rate": 0.931
+            },
+            "doorLock": {
+              "perGame": 2.014,
+              "rate": 0.911
+            },
+            "breakdown": {
+              "perGame": 1.288,
+              "rate": 0.879
+            }
+          },
+          "scaresPerGame": 1.999,
+          "unfoundPerGame": 0.643,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0,
+            "nobody": 1.356
+          },
+          "aloneEncounters": {
+            "early": 11.172,
+            "mid": 2.37,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21551,
+            "medium": 41789,
+            "hard": 61976
+          },
+          "houseFraction": 0.8992916666666673,
+          "shadeShare": 0.21933333333333332
+        },
+        {
+          "players": 6,
+          "games": 1000,
+          "residentWinRate": 0.908,
+          "byReason": {
+            "tasks": 0.908,
+            "allTricksters": 0,
+            "parity": 0.083,
+            "breakdown": 0.009,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 384511,
+            "median": 512750,
+            "p90": 638459
+          },
+          "meetings": {
+            "perGame": 1.833,
+            "bell": 0,
+            "finding": 1.833,
+            "rate": 0.944
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 2.117,
+              "rate": 0.947
+            },
+            "doorLock": {
+              "perGame": 2.24,
+              "rate": 0.952
+            },
+            "breakdown": {
+              "perGame": 1.393,
+              "rate": 0.894
+            }
+          },
+          "scaresPerGame": 2.219,
+          "unfoundPerGame": 0.386,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0,
+            "nobody": 1.833
+          },
+          "aloneEncounters": {
+            "early": 12.512,
+            "mid": 3.888,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21551,
+            "medium": 41835,
+            "hard": 62338
+          },
+          "houseFraction": 0.982066666666667,
+          "shadeShare": 0.23523333333333332
+        },
+        {
+          "players": 7,
+          "games": 1000,
+          "residentWinRate": 0.974,
+          "byReason": {
+            "tasks": 0.974,
+            "allTricksters": 0,
+            "parity": 0.019,
+            "breakdown": 0.007,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 399352,
+            "median": 525111,
+            "p90": 667882
+          },
+          "meetings": {
+            "perGame": 2.146,
+            "bell": 0,
+            "finding": 2.146,
+            "rate": 0.977
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 2.108,
+              "rate": 0.929
+            },
+            "doorLock": {
+              "perGame": 2.213,
+              "rate": 0.944
+            },
+            "breakdown": {
+              "perGame": 1.39,
+              "rate": 0.902
+            }
+          },
+          "scaresPerGame": 2.394,
+          "unfoundPerGame": 0.248,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0,
+            "nobody": 2.146
+          },
+          "aloneEncounters": {
+            "early": 13.676,
+            "mid": 4.926,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21558,
+            "medium": 41927,
+            "hard": 63620
+          },
+          "houseFraction": 0.9939305555555555,
+          "shadeShare": 0.2172361111111111
+        },
+        {
+          "players": 8,
+          "games": 1000,
+          "residentWinRate": 0.302,
+          "byReason": {
+            "tasks": 0.302,
+            "allTricksters": 0,
+            "parity": 0.683,
+            "breakdown": 0.015,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 383873,
+            "median": 550495,
+            "p90": 659614
+          },
+          "meetings": {
+            "perGame": 2.458,
+            "bell": 0,
+            "finding": 2.458,
+            "rate": 0.989
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 3.385,
+              "rate": 0.992
+            },
+            "doorLock": {
+              "perGame": 3.391,
+              "rate": 0.989
+            },
+            "breakdown": {
+              "perGame": 1.8,
+              "rate": 0.979
+            }
+          },
+          "scaresPerGame": 3.595,
+          "unfoundPerGame": 1.137,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0,
+            "nobody": 2.458
+          },
+          "aloneEncounters": {
+            "early": 24.141,
+            "mid": 3.746,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21630,
+            "medium": 49118,
+            "hard": 136776
+          },
+          "houseFraction": 0.7508333333333329,
+          "shadeShare": 0.23509722222222224
+        },
+        {
+          "players": 9,
+          "games": 1000,
+          "residentWinRate": 0.556,
+          "byReason": {
+            "tasks": 0.556,
+            "allTricksters": 0,
+            "parity": 0.437,
+            "breakdown": 0.007,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 525095,
+            "median": 665811,
+            "p90": 785202
+          },
+          "meetings": {
+            "perGame": 3.292,
+            "bell": 0,
+            "finding": 3.292,
+            "rate": 0.999
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 3.885,
+              "rate": 0.992
+            },
+            "doorLock": {
+              "perGame": 3.804,
+              "rate": 0.998
+            },
+            "breakdown": {
+              "perGame": 1.889,
+              "rate": 0.992
+            }
+          },
+          "scaresPerGame": 4.152,
+          "unfoundPerGame": 0.86,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0,
+            "nobody": 3.292
+          },
+          "aloneEncounters": {
+            "early": 27.1,
+            "mid": 7.383,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21630,
+            "medium": 127151,
+            "hard": 167012
+          },
+          "houseFraction": 0.8908452380952366,
+          "shadeShare": 0.28951190476190475
+        },
+        {
+          "players": 10,
+          "games": 1000,
+          "residentWinRate": 0.777,
+          "byReason": {
+            "tasks": 0.777,
+            "allTricksters": 0,
+            "parity": 0.217,
+            "breakdown": 0.006,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 617389,
+            "median": 766094,
+            "p90": 892602
+          },
+          "meetings": {
+            "perGame": 3.94,
+            "bell": 0,
+            "finding": 3.94,
+            "rate": 0.999
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 4.144,
+              "rate": 0.998
+            },
+            "doorLock": {
+              "perGame": 4.092,
+              "rate": 0.997
+            },
+            "breakdown": {
+              "perGame": 1.917,
+              "rate": 0.992
+            }
+          },
+          "scaresPerGame": 4.504,
+          "unfoundPerGame": 0.564,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0,
+            "nobody": 3.94
+          },
+          "aloneEncounters": {
+            "early": 29.224,
+            "mid": 10.788,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21656,
+            "medium": 143838,
+            "hard": 172036
+          },
+          "houseFraction": 0.9643124999999998,
+          "shadeShare": 0.30184375
+        },
+        {
+          "players": 11,
+          "games": 1000,
+          "residentWinRate": 0.118,
+          "byReason": {
+            "tasks": 0.118,
+            "allTricksters": 0,
+            "parity": 0.874,
+            "breakdown": 0.008,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 476359,
+            "median": 653391,
+            "p90": 769620
+          },
+          "meetings": {
+            "perGame": 3.429,
+            "bell": 0,
+            "finding": 3.429,
+            "rate": 0.998
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 4.699,
+              "rate": 0.998
+            },
+            "doorLock": {
+              "perGame": 4.406,
+              "rate": 0.999
+            },
+            "breakdown": {
+              "perGame": 1.916,
+              "rate": 0.99
+            }
+          },
+          "scaresPerGame": 4.836,
+          "unfoundPerGame": 1.407,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0,
+            "nobody": 3.429
+          },
+          "aloneEncounters": {
+            "early": 37.642,
+            "mid": 4.826,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21761,
+            "medium": 148067,
+            "hard": 176447
+          },
+          "houseFraction": 0.6697083333333337,
+          "shadeShare": 0.22004166666666666
+        },
+        {
+          "players": 12,
+          "games": 1000,
+          "residentWinRate": 0.271,
+          "byReason": {
+            "tasks": 0.271,
+            "allTricksters": 0,
+            "parity": 0.721,
+            "breakdown": 0.008,
+            "clock": 0
+          },
+          "durationMs": {
+            "p10": 647499,
+            "median": 801181,
+            "p90": 902494
+          },
+          "meetings": {
+            "perGame": 4.404,
+            "bell": 0,
+            "finding": 4.404,
+            "rate": 0.998
+          },
+          "pranks": {
+            "blackout": {
+              "perGame": 5.416,
+              "rate": 0.998
+            },
+            "doorLock": {
+              "perGame": 5.008,
+              "rate": 0.998
+            },
+            "breakdown": {
+              "perGame": 1.97,
+              "rate": 0.996
+            }
+          },
+          "scaresPerGame": 5.59,
+          "unfoundPerGame": 1.186,
+          "votedOut": {
+            "trickster": 0,
+            "resident": 0,
+            "nobody": 4.404
+          },
+          "aloneEncounters": {
+            "early": 42.526,
+            "mid": 9.974,
+            "late": 0
+          },
+          "taskMedianMs": {
+            "easy": 21763,
+            "medium": 150265,
+            "hard": 196182
+          },
+          "houseFraction": 0.8057407407407409,
+          "shadeShare": 0.27835185185185185
+        }
+      ]
+    }
+  ]
+}
