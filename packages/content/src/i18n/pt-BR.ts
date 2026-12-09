@@ -435,7 +435,6 @@ export const ptBR = {
   'table.votesPrivate':
     'Quem votou em quem aparece só no celular de cada pessoa. Na TV, só o total.',
   'lobby.qrLabel': 'QR para entrar na sala {code}',
-  'lobby.qrPending': 'O QR entra quando o gerador for aprovado. Use o código.',
   'lobby.tableHow': 'Abra a câmera do celular no QR ou digite o código em',
   'lobby.code': 'Código da sala',
   'lobby.players': 'Na sala: {n} de {max}',

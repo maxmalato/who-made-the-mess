@@ -422,7 +422,6 @@ export const en: Messages = {
   'table.votesPrivate':
     "Who voted for whom shows only on each person's phone. The TV shows only the totals.",
   'lobby.qrLabel': 'QR code to join room {code}',
-  'lobby.qrPending': 'The QR code arrives once the generator is approved. Use the code.',
   'lobby.tableHow': 'Point your phone camera at the QR code or type the code at',
   'lobby.code': 'Room code',
   'lobby.players': 'In the room: {n} of {max}',
