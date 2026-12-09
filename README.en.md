@@ -6,7 +6,7 @@
 
 A **real-time social deduction game** for the web browser, themed **The Mansion**. 5 to 12 seats (people or bots), for all ages (8+).
 
-> **Status:** Stage 3 (puzzles) done: the 8 puzzle types in 3 levels are ready, with tailored hints, and you can already play them in the development sandbox, alone or with people on the same Wi-Fi (see [`docs/feel-prototype.md`](docs/feel-prototype.md), in Portuguese). Difficulty report in [`docs/puzzle-report.md`](docs/puzzle-report.md). Stage 4 (bots and simulation) done: simulation report in [`docs/sim-report.md`](docs/sim-report.md), calibration scenarios in [`docs/sim-calibration.md`](docs/sim-calibration.md) and analysis in [`docs/sim-analysis.md`](docs/sim-analysis.md). Next step: screens (Stage 5); the server comes later (see the [roadmap](docs/ROADMAP.md)). The public name is **provisional** and depends on a trademark search (INPI) and a legal review. The documents in `docs/` are written in Brazilian Portuguese.
+> **Status:** Stage 3 (puzzles) done: the 8 puzzle types in 3 levels are ready, with tailored hints, and you can already play them in the development sandbox, alone or with people on the same Wi-Fi (see [`docs/feel-prototype.md`](docs/feel-prototype.md), in Portuguese). Difficulty report in [`docs/puzzle-report.md`](docs/puzzle-report.md). Stage 4 (bots and simulation) done: simulation report in [`docs/sim-report.md`](docs/sim-report.md), calibration scenarios in [`docs/sim-calibration.md`](docs/sim-calibration.md) and analysis in [`docs/sim-analysis.md`](docs/sim-analysis.md). Stage 5 (table and phone screens, in the sandbox) done and awaiting approval: every screen, including those missing from the mockups, can be seen in the screen gallery (`#/screens`). Next step: server and rooms (Stage 6) (see the [roadmap](docs/ROADMAP.md)). The public name is **provisional** and depends on a trademark search (INPI) and a legal review. The documents in `docs/` are written in Brazilian Portuguese.
 
 ## How the game works
 
@@ -70,8 +70,9 @@ pnpm --filter @who-made-the-mess/sim simulate:check  # reduced simulation (runs 
 
 The simulation scripts run TypeScript directly in Node: they need Node 22.18 or newer (CI's Node 24 works).
 
-Feel prototype (development only):
+Development tools (only in `vite dev`, never in the build):
 
+- Screen gallery: `pnpm --filter @who-made-the-mess/web dev` and open `http://localhost:5173/#/screens` (every game screen with a real engine state, in Portuguese and English, on phone, landscape tablet and table).
 - Alone: `pnpm --filter @who-made-the-mess/web dev` and open `http://localhost:5173/#/sandbox` (table and every phone side by side, with bots, pause and speed).
 - With people on the same Wi-Fi: `pnpm --filter @who-made-the-mess/web dev:lan`; the table opens `#/host` and each phone opens `#/play`. Use it on trusted networks only. Details in [`docs/feel-prototype.md`](docs/feel-prototype.md).
 

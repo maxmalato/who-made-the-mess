@@ -37,7 +37,13 @@ Os mockups são **referência visual**, não especificação. Em qualquer confli
 - **Fontes:** Fredoka (títulos) e Nunito (texto), carregadas do Google Fonts nos mockups. Na implementação, hospede as fontes junto do app (sem chamar terceiros em produção, por privacidade e por funcionar sem internet externa).
 - **Nome e logo:** "Quem Bagunçou?" é provisório (pílula "Nome em verificação (INPI)" nos mockups). Os mockups **não** mostram o logo; o logo aprovado está em `docs/brand/`. Na Etapa 5, aplique-o nos cabeçalhos (mesa e lobby) e no PWA.
 
-## Telas que faltam (desenhar na Etapa 5 e aprovar)
+## Telas que faltavam (desenhadas na Etapa 5, a aprovar)
+
+Todas as telas abaixo já existem no app e podem ser vistas na **galeria de telas**
+(`pnpm --filter @who-made-the-mess/web dev`, depois `#/screens`), cada uma montada com um estado
+real do motor, em português e em inglês, no celular e no tablet deitado. As telas novas têm a
+marca "Nova" na lista. A galeria é só de desenvolvimento (não entra no build).
+
 
 - Lobby do celular (apelido, opções do anfitrião, bots) e lobby da mesa (QR e código de 6 caracteres).
 - Revelação do papel **Traquinas** (parceiros) e do papel de Morador, com a contagem inicial.
@@ -53,3 +59,15 @@ Os mockups são **referência visual**, não especificação. Em qualquer confli
 - Interfaces dos **8 tipos de puzzle** (os mockups mostram só um exemplo de tarefa).
 - Estado de **conexão perdida**, **bot assumiu** e **servidor cheio**.
 - Versões em **inglês** e telas de **tablet** (celular na horizontal).
+
+Diferenças da implementação em relação aos mockups (a aprovar):
+
+- **Fichas 9 a 12** (pentágono, estrela, coração, divisa) entraram como **provisórias**, para a
+  partida de 12 funcionar; a arte final continua na Etapa 8.
+- A ficha **F** (octógono) usa `#8D96C4` em vez da cor do mockup, para a letra ter contraste
+  de 4,5:1.
+- **Fontes:** enquanto a hospedagem das fontes não for aprovada (dependência nova), o app usa
+  as fontes do sistema no lugar de Fredoka e Nunito.
+- **QR do lobby da mesa:** espaço reservado com o código e o endereço; o QR de verdade entra quando
+  o gerador for aprovado (dependência nova).
+- Na mesa, com mais de 8 pessoas, a lista passa para 3 colunas para caber na tela.

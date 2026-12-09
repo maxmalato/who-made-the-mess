@@ -335,7 +335,7 @@ Mockups: `docs/mockups/` (PNG e PDF) e `docs/mockups/source/` (código-fonte).
 | Níveis | Fácil `#7BE0A4`, Médio `#5ED3F3`, Difícil `#FF8A7A` |
 | Fontes | Fredoka (títulos), Nunito (texto) |
 
-**Fichas de pessoa** (forma + cor + letra, nunca só cor): A círculo `#FF8A7A`; B quadrado arredondado `#7FB2FF`; C triângulo `#FFD166`; D losango `#7BE0A4`; E hexágono `#F4A6D7`; F octógono `#6B739E` (cinza, também usado para eliminado); G escudo `#B9A4FF`; H cruz `#5ED3F3`. Os outros 4 (para 12 pessoas) a definir na Etapa 8. Eliminado: ficha em cinza, borda tracejada e texto "eliminado".
+**Fichas de pessoa** (forma + cor + letra, nunca só cor): A círculo `#FF8A7A`; B quadrado arredondado `#7FB2FF`; C triângulo `#FFD166`; D losango `#7BE0A4`; E hexágono `#F4A6D7`; F octógono `#8D96C4` (o `#6B739E` do mockup não dava contraste de 4,5:1 com a letra; o cinza `#6B739E` fica só para eliminado); G escudo `#B9A4FF`; H cruz `#5ED3F3`. Os outros 4, para 12 pessoas, entraram provisórios na Etapa 5 (I pentágono, J estrela, K coração, L divisa) e têm a arte final na Etapa 8. Eliminado: ficha em cinza, borda tracejada e texto "eliminado".
 
 Os mockups usam `clip-path` por rapidez; a implementação usa SVG (seção 2).
 

@@ -6,7 +6,7 @@
 
 Jogo de **dedução social em tempo real** para o navegador, tema **A Mansão**. De 5 a 12 assentos (pessoas ou bots), para todas as idades (8+).
 
-> **Situação:** Etapa 3 (puzzles) concluída: os 8 tipos de puzzle em 3 níveis estão prontos, com dica sob medida, e já dá para jogá-los no sandbox de desenvolvimento, sozinho ou com pessoas na mesma Wi-Fi (veja [`docs/feel-prototype.md`](docs/feel-prototype.md)). Relatório de dificuldade em [`docs/puzzle-report.md`](docs/puzzle-report.md). Etapa 4 (bots e simulação) concluída: relatório da simulação em [`docs/sim-report.md`](docs/sim-report.md), cenários de calibração em [`docs/sim-calibration.md`](docs/sim-calibration.md) e análise em [`docs/sim-analysis.md`](docs/sim-analysis.md). Próximo passo: telas (Etapa 5); servidor vem depois (veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" é **provisório** e depende de consulta ao INPI e de revisão jurídica.
+> **Situação:** Etapa 3 (puzzles) concluída: os 8 tipos de puzzle em 3 níveis estão prontos, com dica sob medida, e já dá para jogá-los no sandbox de desenvolvimento, sozinho ou com pessoas na mesma Wi-Fi (veja [`docs/feel-prototype.md`](docs/feel-prototype.md)). Relatório de dificuldade em [`docs/puzzle-report.md`](docs/puzzle-report.md). Etapa 4 (bots e simulação) concluída: relatório da simulação em [`docs/sim-report.md`](docs/sim-report.md), cenários de calibração em [`docs/sim-calibration.md`](docs/sim-calibration.md) e análise em [`docs/sim-analysis.md`](docs/sim-analysis.md). Etapa 5 (telas da mesa e do celular, em sandbox) feita e aguardando aprovação: todas as telas, inclusive as que faltavam nos mockups, podem ser vistas na galeria de telas (`#/screens`). Próximo passo: servidor e salas (Etapa 6) (veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" é **provisório** e depende de consulta ao INPI e de revisão jurídica.
 
 ## Como é o jogo
 
@@ -70,8 +70,9 @@ pnpm --filter @who-made-the-mess/sim simulate:check  # versão reduzida da simul
 
 Os scripts da simulação rodam TypeScript direto no Node: precisam do Node 22.18 ou mais novo (o 24 do CI serve).
 
-Protótipo de sensação (só em desenvolvimento):
+Ferramentas de desenvolvimento (só no `vite dev`, fora do build):
 
+- Galeria de telas: `pnpm --filter @who-made-the-mess/web dev` e abra `http://localhost:5173/#/screens` (cada tela do jogo com um estado real do motor, em PT-BR e inglês, no celular, no tablet deitado e na mesa).
 - Sozinho: `pnpm --filter @who-made-the-mess/web dev` e abra `http://localhost:5173/#/sandbox` (mesa e todos os celulares lado a lado, com bots, pausa e velocidade).
 - Com pessoas na mesma Wi-Fi: `pnpm --filter @who-made-the-mess/web dev:lan`; a mesa abre `#/host` e cada celular abre `#/play`. Use só em rede de confiança. Detalhes em [`docs/feel-prototype.md`](docs/feel-prototype.md).
 
