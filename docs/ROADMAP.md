@@ -18,7 +18,7 @@ Os números abertos (pontos por nível, custo da dica, número de Traquinas, dur
 | --- | --- | --- |
 | 0 – Fundação | Concluída (09/12/2026) | `v0.1-foundation` |
 | 1 – Motor, mapa e relógio | Concluída (09/12/2026) | `v0.2-engine` |
-| 2 – Protótipo de sensação (portão do dono) | Em andamento (branch `develop/feel-prototype`; falta o dono jogar 3 partidas) | `v0.3-feel-prototype` |
+| 2 – Protótipo de sensação (portão do dono) | Concluída (09/12/2026; aprovada pelo dono, sem ajustes de valores) | `v0.3-feel-prototype` |
 | 3 – Puzzles | Não iniciada | `v0.4-puzzles` |
 | 4 – Bots e simulação | Não iniciada | `v0.5-sim` |
 | 5 – Telas (mesa e celular, em sandbox) | Não iniciada | `v0.6-ui` |
