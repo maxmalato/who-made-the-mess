@@ -10,7 +10,9 @@
   // `import.meta.env.DEV` é falso e o import dinâmico some junto com o código do sandbox.
   const SANDBOX_ROUTES = ['#/sandbox', '#/host', '#/play']
   let route = $state(location.hash)
-  const sandbox = $derived(import.meta.env.DEV && SANDBOX_ROUTES.includes(route))
+  const sandbox = $derived(
+    import.meta.env.DEV && (SANDBOX_ROUTES.includes(route) || route.startsWith('#/screens')),
+  )
 </script>
 
 <svelte:window onhashchange={() => (route = location.hash)} />
@@ -28,7 +30,8 @@
     {#if import.meta.env.DEV}
       <p class="dev">
         Desenvolvimento: <a href="#/sandbox">sandbox</a> · <a href="#/host">mesa (rede local)</a> ·
-        <a href="#/play">celular (rede local)</a>
+        <a href="#/play">celular (rede local)</a> ·
+        <a href="#/screens">galeria de telas</a>
       </p>
     {/if}
   </main>
