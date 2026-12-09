@@ -1,8 +1,8 @@
 /* Base visual (spec, seção 11.1). Tokens dos mockups em variáveis; peças em SVG.
    Para Smart TVs antigas (tela da mesa), evite `gap` em flexbox, `inset`, `aspect-ratio`,
    `:is()` e `clip-path` (spec, seção 2): aqui o espaçamento usa margens.
-   Fontes: Fredoka (títulos) e Nunito (texto) serão hospedadas junto do app quando aprovadas;
-   até lá vale a lista de fontes do sistema (nada é baixado de terceiros). */
+   Fontes: Fredoka 600 e 700 (títulos) e Nunito 400, 700 e 800 (texto), hospedadas junto do
+   app (importadas em main.ts); enquanto carregam, vale a fonte do sistema. Use só esses pesos. */
 :root {
   --bg: #161a33;
   --panel: #232a52;

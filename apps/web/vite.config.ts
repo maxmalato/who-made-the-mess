@@ -25,6 +25,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'favicon.ico', 'icons/icon-180-apple-touch.png'],
+      // As fontes (woff2) também ficam guardadas no aparelho; o .woff antigo, não.
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,woff2}'] },
       manifest: {
         name: appName,
         short_name: appName,

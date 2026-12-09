@@ -102,7 +102,7 @@
     height: 34px;
     border-radius: 50%;
     color: var(--ink);
-    font-weight: 900;
+    font-weight: 800;
     line-height: 34px;
   }
   .lines {
