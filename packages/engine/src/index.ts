@@ -1,5 +1,6 @@
 // Motor de regras puro: sem I/O, sem relógio real e sem Math.random (spec, seções 3 a 5).
 export * from './api.ts'
+export * from './puzzle.ts'
 export * from './types.ts'
 export { advance, nextDeadline } from './advance.ts'
 export { door, doorNeighbors, neighbors, roomDef, secretPassageFrom, stationDef } from './map.ts'
