@@ -12,6 +12,8 @@ const PURE_PACKAGES = [
   'packages/puzzles/**/*.ts',
   'packages/bots/**/*.ts',
   'packages/content/**/*.ts',
+  'packages/kit/**/*.ts',
+  'packages/protocol/**/*.ts',
 ]
 
 export default defineConfig(

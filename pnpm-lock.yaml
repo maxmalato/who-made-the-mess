@@ -163,6 +163,10 @@ importers:
         version: 4.1.12(vite@8.4.1(esbuild@0.28.2)(terser@5.51.4))
 
   packages/kit:
+    dependencies:
+      '@who-made-the-mess/protocol':
+        specifier: workspace:*
+        version: link:../protocol
     devDependencies:
       fast-check:
         specifier: 'catalog:'
@@ -176,6 +180,9 @@ importers:
 
   packages/protocol:
     devDependencies:
+      fast-check:
+        specifier: 'catalog:'
+        version: 4.11.0
       typescript:
         specifier: 'catalog:'
         version: 6.0.3

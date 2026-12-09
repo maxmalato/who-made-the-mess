@@ -251,3 +251,65 @@ export const simTargetsSchema = z.object({
 })
 
 export type SimTargets = z.infer<typeof simTargetsSchema>
+
+/**
+ * Listas de apelidos (regras, seção 12: adjetivo + animal, em PT-BR e EN). As duas línguas são
+ * alinhadas por índice, então o mesmo par vale nos dois idiomas. Sem repetir e sem texto vazio.
+ */
+const word = z.string().regex(/^\p{L}+$/u)
+export const nicknameListSchema = z
+  .object({
+    animals: z.array(z.object({ pt: word, ptGender: z.enum(['m', 'f']), en: word })).min(12),
+    traits: z.array(z.object({ ptM: word, ptF: word, en: word })).min(12),
+  })
+  .superRefine((list, ctx) => {
+    const unique = (values: string[], what: string): void => {
+      if (new Set(values).size !== values.length)
+        ctx.addIssue({ code: 'custom', message: `${what} repetido.` })
+    }
+    unique(
+      list.animals.map((a) => a.pt),
+      'Animal (PT)',
+    )
+    unique(
+      list.animals.map((a) => a.en),
+      'Animal (EN)',
+    )
+    unique(
+      list.traits.map((t) => t.ptM),
+      'Adjetivo (PT)',
+    )
+    unique(
+      list.traits.map((t) => t.en),
+      'Adjetivo (EN)',
+    )
+  })
+
+export type NicknameList = z.infer<typeof nicknameListSchema>
+
+/**
+ * Parâmetros das salas (kit e servidor; spec, seções 8 a 10). Todos (inicial): mínimo de
+ * pessoas, tempo até o bot assumir, expiração, agrupamento, gravação, limites de mensagem e o
+ * teto diário de uso do plano gratuito.
+ */
+export const roomParamsSchema = z.object({
+  minHumans: z.number().int().min(1),
+  botTakeoverMs: positiveMs,
+  botThinkMs: positiveMs,
+  roomTtlMs: positiveMs,
+  lobbyIdleMs: positiveMs,
+  finishedTtlMs: positiveMs,
+  batchMs: z.number().int().min(10).max(250),
+  persistEveryMs: positiveMs,
+  messages: z.object({
+    windowMs: positiveMs,
+    max: z.number().int().positive(),
+    maxBytes: z.number().int().min(1024),
+  }),
+  usage: z.object({
+    maxRoomsPerDay: z.number().int().positive(),
+    maxGamesPerDay: z.number().int().positive(),
+  }),
+})
+
+export type RoomParams = z.infer<typeof roomParamsSchema>

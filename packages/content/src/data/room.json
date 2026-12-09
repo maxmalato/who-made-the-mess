@@ -1,0 +1,12 @@
+{
+  "minHumans": 3,
+  "botTakeoverMs": 20000,
+  "botThinkMs": 1500,
+  "roomTtlMs": 43200000,
+  "lobbyIdleMs": 1800000,
+  "finishedTtlMs": 600000,
+  "batchMs": 75,
+  "persistEveryMs": 30000,
+  "messages": { "windowMs": 10000, "max": 150, "maxBytes": 16384 },
+  "usage": { "maxRoomsPerDay": 300, "maxGamesPerDay": 150 }
+}

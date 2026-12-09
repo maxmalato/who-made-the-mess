@@ -1,14 +1,20 @@
 // Dados do jogo validados (mapa e regras). Mudança de valor é mudança aqui, nos JSON.
 import type { GameData } from '@who-made-the-mess/engine'
 import mansionJson from './data/mansion.json' with { type: 'json' }
+import nicknamesJson from './data/nicknames.json' with { type: 'json' }
+import roomJson from './data/room.json' with { type: 'json' }
 import rulesJson from './data/rules.json' with { type: 'json' }
 import simTargetsJson from './data/sim-targets.json' with { type: 'json' }
 import wordsJson from './data/words.json' with { type: 'json' }
 import {
   mansionMapSchema,
+  nicknameListSchema,
+  roomParamsSchema,
   rulesDataSchema,
   simTargetsSchema,
   wordListSchema,
+  type NicknameList,
+  type RoomParams,
   type SimTargets,
 } from './schema.ts'
 
@@ -25,3 +31,9 @@ export const wordList: Readonly<Record<string, readonly string[]>> = wordListSch
 
 /** Metas da simulação (regras, seção 13), validadas. Usadas pelo pacote `sim`. */
 export const simTargets: SimTargets = simTargetsSchema.parse(simTargetsJson)
+
+/** Listas de apelidos (adjetivo + animal), validadas. */
+export const nicknameList: NicknameList = nicknameListSchema.parse(nicknamesJson)
+
+/** Parâmetros das salas (kit e servidor), validados. */
+export const roomParams: RoomParams = roomParamsSchema.parse(roomJson)
