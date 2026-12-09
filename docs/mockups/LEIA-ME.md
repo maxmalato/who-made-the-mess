@@ -1,6 +1,6 @@
 # Mockups de Quem Bagunçou?
 
-Esta pasta guarda os mockups da v1: `png/` (uma imagem por tela, em 2x), `00-visao-geral.png` (todas as telas em uma imagem), `Quem-Bagunçou-mockups.pdf` (todas as telas em um só arquivo) e `source/` (código-fonte dos mockups: arquivos `.dc.html` e `canvas.json`).
+Esta pasta guarda os mockups da v1: `png/` (uma imagem por tela, em 2x), `00-visao-geral.png` (todas as telas em uma imagem), `who-made-the-mess-mockups.pdf` (todas as telas em um só arquivo) e `source/` (código-fonte dos mockups: arquivos `.dc.html` e `canvas.json`).
 
 Os mockups são **referência visual**, não especificação. Em qualquer conflito, valem as regras (`docs/who-made-the-mess-rules.md`) e a especificação técnica.
 
