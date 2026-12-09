@@ -74,7 +74,7 @@ pnpm --filter @who-made-the-mess/web dev:lan  # protótipo em rede local: mesa e
 pnpm --filter @who-made-the-mess/server dev   # Worker local (wrangler dev)
 ```
 
-Pacotes: `@who-made-the-mess/engine`, `puzzles`, `content`, `protocol`, `kit`, `bots`, `sim`, `web` e `server`. Scripts da simulação, fora do `pnpm test`: `pnpm --filter @who-made-the-mess/sim puzzle:report [sementes]` (relatório de dificuldade dos puzzles, grava `docs/puzzle-report.md`; Etapa 3) e `simulate` (Etapa 4).
+Pacotes: `@who-made-the-mess/engine`, `puzzles`, `content`, `protocol`, `kit`, `bots`, `sim`, `web` e `server`. Scripts da simulação, fora do `pnpm test`: `pnpm --filter @who-made-the-mess/sim puzzle:report [sementes]` (relatório de dificuldade dos puzzles, grava `docs/puzzle-report.md`; Etapa 3) `simulate [--games N] [--players 5-12] [--rules '{...}'] [--skill '{...}']` (simulação em lote, grava `docs/sim-report.md`; com `--rules` ou `--skill`, só mostra a tabela), `calibration` (cenários de calibração, grava `docs/sim-calibration.md`) e `simulate:check` (versão reduzida, roda na CI; Etapa 4). Metas da simulação em `packages/content/src/data/sim-targets.json`.
 
 E2E local: se o ambiente já tiver um Chromium e não puder baixar navegadores, defina `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` (veja `.env.example`). No CI, o Playwright baixa o próprio Chromium.
 

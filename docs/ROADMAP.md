@@ -20,7 +20,7 @@ Os números abertos (pontos por nível, custo da dica, número de Traquinas, dur
 | 1 – Motor, mapa e relógio | Concluída (09/12/2026) | `v0.2-engine` |
 | 2 – Protótipo de sensação (portão do dono) | Concluída (09/12/2026; aprovada pelo dono, sem ajustes de valores) | `v0.3-feel-prototype` |
 | 3 – Puzzles | Concluída (09/12/2026; escolhas a testar no ponto em aberto 25 das regras) | `v0.4-puzzles` |
-| 4 – Bots e simulação | Não iniciada | `v0.5-sim` |
+| 4 – Bots e simulação (portão do dono) | Em revisão (09/12/2026; relatório e recomendações entregues, aguardando aprovação) | `v0.5-sim` |
 | 5 – Telas (mesa e celular, em sandbox) | Não iniciada | `v0.6-ui` |
 | 6 – Servidor e salas | Não iniciada | `v0.7-server` |
 | 7 – Mesa na TV, PWA e aparelhos | Não iniciada | `v0.8-tv-pwa` |
@@ -93,6 +93,8 @@ Como jogar e o que avaliar: [`docs/feel-prototype.md`](feel-prototype.md). Além
 - Uma versão reduzida roda na CI e quebra o build se uma meta (regras, seção 13) sair do intervalo.
 
 **Pronto quando:** o relatório existe e foi apresentado ao dono do projeto, com recomendação para cada ponto aberto das regras (pontos por nível, número de Traquinas, custo da dica, duração). As metas são cumpridas ou a diferença está explicada. **Portão:** a Etapa 5 só começa depois da aprovação do dono do projeto.
+
+**Feito (09/12/2026, em revisão):** bots de régua (memória só do que a própria tela mostrou, testemunha de susto, frases prontas na reunião, voto, sino, divisão nas válvulas, Vigia, fuga do Traquinas, progresso guardado no puzzle); simulação em lote em paralelo (`simulate`), cenários de calibração (`calibration`) e checagem reduzida na CI (`simulate:check`); metas em dados (`sim-targets.json`). Relatório com 10.000 partidas por número de assentos em [`docs/sim-report.md`](sim-report.md), cenários em [`docs/sim-calibration.md`](sim-calibration.md) e análise com recomendações em [`docs/sim-analysis.md`](sim-analysis.md). Reuniões, travessuras e duração (6 a 12 assentos) cumprem as metas; a vitória dos Moradores de 5 a 8 assentos não cumpre, e a diferença está explicada no ponto em aberto 26 das regras (diferenças conhecidas em `ci.knownGaps`). Nenhum valor das regras foi mudado: aguarda a decisão do dono do projeto.
 
 ## Etapa 5 – Telas (mesa e celular, em sandbox)
 

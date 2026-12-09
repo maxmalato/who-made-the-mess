@@ -6,7 +6,7 @@
 
 Jogo de **dedução social em tempo real** para o navegador, tema **A Mansão**. De 5 a 12 assentos (pessoas ou bots), para todas as idades (8+).
 
-> **Situação:** Etapa 3 (puzzles) concluída: os 8 tipos de puzzle em 3 níveis estão prontos, com dica sob medida, e já dá para jogá-los no sandbox de desenvolvimento, sozinho ou com pessoas na mesma Wi-Fi (veja [`docs/feel-prototype.md`](docs/feel-prototype.md)). Relatório de dificuldade em [`docs/puzzle-report.md`](docs/puzzle-report.md). Próximo passo: bots e simulação (Etapa 4); telas finais e servidor vêm depois (veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" é **provisório** e depende de consulta ao INPI e de revisão jurídica.
+> **Situação:** Etapa 3 (puzzles) concluída: os 8 tipos de puzzle em 3 níveis estão prontos, com dica sob medida, e já dá para jogá-los no sandbox de desenvolvimento, sozinho ou com pessoas na mesma Wi-Fi (veja [`docs/feel-prototype.md`](docs/feel-prototype.md)). Relatório de dificuldade em [`docs/puzzle-report.md`](docs/puzzle-report.md). Etapa 4 (bots e simulação) em revisão: relatório da simulação em [`docs/sim-report.md`](docs/sim-report.md) e cenários de calibração em [`docs/sim-calibration.md`](docs/sim-calibration.md), aguardando a aprovação do dono do projeto. Telas finais e servidor vêm depois (veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" é **provisório** e depende de consulta ao INPI e de revisão jurídica.
 
 ## Como é o jogo
 
@@ -64,7 +64,11 @@ pnpm build
 pnpm e2e
 pnpm --filter @who-made-the-mess/web dev
 pnpm --filter @who-made-the-mess/sim puzzle:report   # relatório de dificuldade (fora do pnpm test)
+pnpm --filter @who-made-the-mess/sim simulate        # simulação em lote com bots (fora do pnpm test)
+pnpm --filter @who-made-the-mess/sim simulate:check  # versão reduzida da simulação (roda na CI)
 ```
+
+Os scripts da simulação rodam TypeScript direto no Node: precisam do Node 22.18 ou mais novo (o 24 do CI serve).
 
 Protótipo de sensação (só em desenvolvimento):
 
