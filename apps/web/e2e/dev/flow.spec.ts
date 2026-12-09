@@ -81,7 +81,7 @@ test('partida no sandbox: Pane, dica, susto, achado, reunião e voto', async ({ 
   const residents: Locator[] = []
   let trickster: Locator | null = null
   for (const slot of await slots.all()) {
-    const badge = await slot.locator('header.top .who').innerText()
+    const badge = await slot.locator('header.top .who .txt').innerText()
     if (badge.includes(pt('side.trickster'))) trickster = slot
     else residents.push(slot)
   }
@@ -90,6 +90,11 @@ test('partida no sandbox: Pane, dica, susto, achado, reunião e voto', async ({ 
   const t0 = trickster as Locator
   const [r0, r1, r2, r3] = residents as [Locator, Locator, Locator, Locator]
   const table = page.locator('.tv')
+  // Apelidos lidos agora: na reunião, o celular não mostra o cabeçalho.
+  const nameOf = async (slot: Locator): Promise<string> =>
+    (await slot.locator('header.top .who .txt').innerText()).split('·')[0]?.trim() ?? ''
+  const tName = await nameOf(t0)
+  const victim = await nameOf(r3)
 
   // Passa o início protegido.
   await fastForward(page, Math.ceil(gameData.rules.startProtectionMs / 1000) + 1)
@@ -105,8 +110,7 @@ test('partida no sandbox: Pane, dica, susto, achado, reunião e voto', async ({ 
   await valveA.dispatchEvent('pointerdown', { pointerId: 11, isPrimary: true })
   await valveB.dispatchEvent('pointerdown', { pointerId: 12, isPrimary: true })
   await expect(table.locator('.alarms .alarm')).toHaveCount(0, { timeout: 15_000 })
-  await valveA.dispatchEvent('pointerup', { pointerId: 11 }).catch(() => {})
-  await valveB.dispatchEvent('pointerup', { pointerId: 12 }).catch(() => {})
+  // Consertada, a válvula some da tela: não há botão para soltar.
 
   // ---------- Tarefa com dica ----------
   await r2.getByRole('button', { name: pt('ui.tabTasks') }).click()
@@ -120,7 +124,6 @@ test('partida no sandbox: Pane, dica, susto, achado, reunião e voto', async ({ 
   await r2.getByRole('button', { name: pt('ui.leave') }).click()
 
   // ---------- Susto ----------
-  const victim = (await r3.locator('header.top .who').innerText()).split('·')[0]?.trim()
   const scare = t0.getByRole('button', {
     name: new RegExp(`${pt('scare.button').split('{')[0]}${victim}`),
   })
@@ -142,7 +145,6 @@ test('partida no sandbox: Pane, dica, susto, achado, reunião e voto', async ({ 
   await expect(table).toContainText(t('pt-BR', 'phrase.saw-nothing'))
 
   // Votação: os três Moradores votam no Traquinas; ele pula.
-  const tName = (await t0.locator('header.top .who').innerText()).split('·')[0]?.trim() ?? ''
   await setSpeed(page, 8)
   await expect(r0.getByRole('radiogroup')).toBeVisible({ timeout: 30_000 })
   await setSpeed(page, 1)
