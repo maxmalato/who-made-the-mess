@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "license": "UNLICENSED",
-  "description": "Políticas de bot (botMove), funções puras sobre SeatView. Versão simples do protótipo de sensação (Etapa 2); a régua de equilíbrio vem na Etapa 4.",
+  "description": "Pol\u00edticas de bot (botMove), fun\u00e7\u00f5es puras sobre SeatView. Vers\u00e3o simples do prot\u00f3tipo de sensa\u00e7\u00e3o (Etapa 2); a r\u00e9gua de equil\u00edbrio vem na Etapa 4.",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
@@ -18,6 +18,7 @@
     "vitest": "catalog:"
   },
   "dependencies": {
-    "@who-made-the-mess/engine": "workspace:*"
+    "@who-made-the-mess/engine": "workspace:*",
+    "@who-made-the-mess/puzzles": "workspace:*"
   }
 }

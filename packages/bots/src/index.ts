@@ -1,8 +1,8 @@
 // Bots: funções puras só sobre a SeatView do próprio assento (spec, seção 10).
 // Esta é a versão SIMPLES do protótipo de sensação (Etapa 2): serve só para completar a sala.
-// A régua de equilíbrio (com `skill`, caminhos e votos melhores) é a Etapa 4.
+// Os puzzles são resolvidos de verdade, com o solucionador público (Etapa 3), no ritmo de
+// `solveMs`. A régua de equilíbrio (com `skill`, caminhos e votos melhores) é a Etapa 4.
 import {
-  FAKE_PUZZLE_SOLVED,
   doorNeighbors,
   type Action,
   type Door,
@@ -13,10 +13,13 @@ import {
   type SeatView,
   type StationId,
 } from '@who-made-the-mess/engine'
+import { localPuzzle } from '@who-made-the-mess/puzzles'
 
 export interface BotSkill {
-  /** Tempo para "resolver" o puzzle falso, por nível. */
+  /** Tempo para resolver um puzzle jogado no celular, por nível. */
   solveMs: Record<Level, number>
+  /** Tempo entre tentativas no Cofre e nas Palavras, por nível. */
+  guessMs: Record<Level, number>
   /** Chance de assustar, a cada decisão, quando está a sós com um Morador. */
   scareChance: number
   /** Chance de começar uma travessura a cada decisão. */
@@ -28,6 +31,7 @@ export interface BotSkill {
 export const DEFAULT_SKILL: BotSkill = {
   // Metas de duração por nível das regras, seção 6.1 (inicial).
   solveMs: { easy: 20_000, medium: 40_000, hard: 60_000 },
+  guessMs: { easy: 5_000, medium: 8_000, hard: 10_000 },
   scareChance: 0.15,
   prankChance: 0.03,
   fixBlackoutChance: 0.4,
@@ -35,8 +39,8 @@ export const DEFAULT_SKILL: BotSkill = {
 
 /** O que o bot lembra entre uma decisão e outra (guardado por quem roda o bot). */
 export interface BotMemory {
-  /** Estação do puzzle aberto e quando foi aberto (o puzzle falso leva `solveMs`). */
-  puzzle: { station: StationId; since: number } | null
+  /** Puzzle aberto: estação, troca e quando começou a jogada atual. */
+  puzzle: { station: StationId; generation: number; since: number } | null
   /** Sala para onde está indo sem tarefa (passeio ou fachada). */
   goal: RoomId | null
   /** Se decidiu atender o alarme atual (Apagão). */
@@ -162,7 +166,7 @@ function meetingMove(input: BotInput): Action | null {
 }
 
 function residentMove(input: BotInput, memory: BotMemory): BotOutput {
-  const { view, map, skill, now } = input
+  const { view, map, skill } = input
   const me = view.me
 
   if (me.alive && view.room.finding)
@@ -193,20 +197,8 @@ function residentMove(input: BotInput, memory: BotMemory): BotOutput {
     }
   }
 
-  // Puzzle aberto: conclui depois do tempo do nível.
-  if (me.activity?.kind === 'puzzle') {
-    const station = me.activity.station
-    const since = memory.puzzle?.station === station ? memory.puzzle.since : now
-    memory = { ...memory, puzzle: { station, since } }
-    const task = view.tasks.find((t) => t.station === station && !t.decoy)
-    if (task && now - since >= skill.solveMs[task.level]) {
-      return {
-        action: { type: 'puzzle-submit', station, finalState: FAKE_PUZZLE_SOLVED },
-        memory: { ...memory, puzzle: null },
-      }
-    }
-    return { action: null, memory }
-  }
+  // Puzzle aberto: joga com o solucionador público, no ritmo do nível.
+  if (me.activity?.kind === 'puzzle') return puzzleMove(input, memory)
 
   // Próxima tarefa: a mais perto.
   const open = view.tasks.filter((t) => !t.done && !t.decoy)
@@ -220,6 +212,40 @@ function residentMove(input: BotInput, memory: BotMemory): BotOutput {
     return { action: walk(input, task.room), memory }
   }
   return wander(input, memory)
+}
+
+/**
+ * Joga o puzzle aberto só com a parte pública (como um celular). Jogado no celular: depois de
+ * `solveMs`, manda o estado final. Com segredo: uma tentativa a cada `guessMs`.
+ */
+function puzzleMove(input: BotInput, memory: BotMemory): BotOutput {
+  const { view, skill, now } = input
+  const p = view.puzzle
+  if (!p || p.view === null || (p.pausedUntil !== null && now < p.pausedUntil)) {
+    return { action: null, memory }
+  }
+  const same = memory.puzzle?.station === p.station && memory.puzzle.generation === p.generation
+  const since = same && memory.puzzle ? memory.puzzle.since : now
+  memory = { ...memory, puzzle: { station: p.station, generation: p.generation, since } }
+  const local = localPuzzle(p.type)
+  const wait = p.kind === 'server-secret' ? skill.guessMs[p.level] : skill.solveMs[p.level]
+  if (now - since < wait) return { action: null, memory }
+  const moves = local.solve(p.view, p.state)
+  // O solucionador desistiu (limite de busca): troca de puzzle.
+  if (moves === null || moves.length === 0) {
+    return { action: { type: 'swap-puzzle', station: p.station }, memory }
+  }
+  const next = { ...memory, puzzle: { station: p.station, generation: p.generation, since: now } }
+  if (p.kind === 'server-secret') {
+    return { action: { type: 'puzzle-move', station: p.station, move: moves[0] }, memory: next }
+  }
+  let state = p.state
+  for (const move of moves) {
+    const after = local.move(p.view, state, move)
+    if (after === null) break
+    state = after
+  }
+  return { action: { type: 'puzzle-submit', station: p.station, finalState: state }, memory: next }
 }
 
 function tricksterMove(input: BotInput, memory: BotMemory): BotOutput {

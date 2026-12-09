@@ -14,7 +14,11 @@ import {
   type RulesData,
   type SeatId,
 } from '@who-made-the-mess/engine'
+import { createPuzzleRegistry } from '@who-made-the-mess/puzzles'
+import wordsJson from '../../content/src/data/words.json' with { type: 'json' }
 import { DEFAULT_SKILL, EMPTY_MEMORY, botMove, nextStep, type BotMemory } from '../src/index.ts'
+
+const puzzles = createPuzzleRegistry({ words: wordsJson })
 
 const data: GameData = { rules: rulesJson as RulesData, map: mansionJson as unknown as MansionMap }
 
@@ -36,8 +40,22 @@ function allBotsGame(n: number, seed: number) {
   return newGame(config, data, seed, 0).state
 }
 
+/** Confere que o segredo de cada Cofre e Palavras aberto não aparece em nenhuma visão. */
+function assertSecretsHidden(state: GameState): void {
+  const views = [...state.seatOrder, 'table' as const].map((v) => JSON.stringify(viewFor(state, v)))
+  for (const seat of state.seatOrder) {
+    for (const task of state.players[seat]?.tasks ?? []) {
+      const inst = task.puzzle?.inst as { code?: number[]; word?: string } | undefined
+      if (!inst || task.done) continue
+      const secret = inst.code ? JSON.stringify(inst.code) : inst.word ? `"${inst.word}"` : null
+      if (secret === null) continue
+      for (const json of views) expect(json).not.toContain(secret)
+    }
+  }
+}
+
 /** Roda uma partida só com bots, decidindo a cada `stepMs`. */
-function play(n: number, seed: number, stepMs = 500) {
+function play(n: number, seed: number, stepMs = 500, check = false) {
   let state: GameState = allBotsGame(n, seed)
   let rng = seedRng(seed + 1000)
   const memory = new Map<SeatId, BotMemory>(state.seatOrder.map((s) => [s, EMPTY_MEMORY]))
@@ -66,10 +84,11 @@ function play(n: number, seed: number, stepMs = 500) {
       })
       memory.set(seat, out.memory)
       if (!out.action) continue
-      const r = transition(state, seat, out.action, { now })
+      const r = transition(state, seat, out.action, { now, puzzles })
       if (r.ok) {
         state = r.state
         accepted++
+        if (check) assertSecretsHidden(state)
       }
     }
   }
@@ -96,39 +115,73 @@ describe('bots simples do protótipo', () => {
     }
   })
 
+  it('o segredo do Cofre e das Palavras nunca aparece em visão nenhuma (spec, seção 12)', () => {
+    const { state } = play(8, 11, 500, true)
+    expect(state.phase).toBe('finished')
+  })
+
   it('é determinístico para a mesma entrada', () => {
     const a = play(8, 7)
     const b = play(8, 7)
     expect(a.state).toEqual(b.state)
   })
 
-  it('Morador conclui o puzzle falso só depois do tempo do nível', () => {
-    const state = allBotsGame(8, 1)
-    const seat = state.seatOrder.find((s) => state.players[s]?.side === 'resident') as SeatId
-    const view = viewFor(state, seat)
-    if (view.kind !== 'seat') throw new Error('visão errada')
-    const task = view.tasks.find((t) => t.room === 'hall') ?? view.tasks[0]
-    if (!task) throw new Error('sem tarefa')
-    const atStation = {
-      ...view,
-      me: {
-        ...view.me,
-        room: task.room,
-        activity: { kind: 'puzzle' as const, station: task.station },
-      },
-    }
-    const base = { map: data.map, skill: DEFAULT_SKILL, rolls: [0.9, 0.9, 0.9] }
-    const first = botMove({ ...base, view: atStation, memory: EMPTY_MEMORY, now: 1000 })
-    expect(first.action).toBeNull()
-    expect(first.memory.puzzle).toEqual({ station: task.station, since: 1000 })
-    const early = botMove({ ...base, view: atStation, memory: first.memory, now: 1500 })
-    expect(early.action).toBeNull()
-    const done = botMove({
-      ...base,
-      view: atStation,
-      memory: first.memory,
-      now: 1000 + DEFAULT_SKILL.solveMs[task.level],
-    })
-    expect(done.action).toMatchObject({ type: 'puzzle-submit', station: task.station })
-  })
+  it.each([false, true])(
+    'Morador resolve o puzzle de verdade, no ritmo do nível (com segredo: %s)',
+    (secret) => {
+      // Um Morador com tarefa no Hall (onde todos começam), do tipo pedido.
+      let found: { state: GameState; seat: SeatId; station: string } | null = null
+      for (let seed = 1; seed < 300 && !found; seed++) {
+        const state = allBotsGame(8, seed)
+        for (const seat of state.seatOrder) {
+          const p = state.players[seat]
+          const task = p?.tasks.find(
+            (t) =>
+              !t.decoy &&
+              t.station.startsWith('hall') &&
+              puzzles[t.puzzleType].kind === (secret ? 'server-secret' : 'client-verifiable'),
+          )
+          if (p?.side === 'resident' && task) found = { state, seat, station: task.station }
+        }
+      }
+      if (!found) throw new Error('sem semente adequada')
+      const { seat, station } = found
+      let state = transition(
+        found.state,
+        seat,
+        { type: 'open-station', station },
+        { now: 0, puzzles },
+      )
+      if (!state.ok) throw new Error('não abriu')
+      let s = state.state
+      let memory = EMPTY_MEMORY
+      let now = 0
+      let first: number | null = null
+      const done = () => s.players[seat]?.tasks.find((t) => t.station === station)?.done
+      while (!done() && now < 600_000) {
+        now += 250
+        s = advance(s, now).state
+        const view = viewFor(s, seat)
+        const out = botMove({
+          view,
+          map: data.map,
+          skill: DEFAULT_SKILL,
+          memory,
+          now,
+          rolls: [0.9, 0.9, 0.9],
+        })
+        memory = out.memory
+        if (!out.action) continue
+        first ??= now
+        expect(out.action.type).toBe(secret ? 'puzzle-move' : 'puzzle-submit')
+        state = transition(s, seat, out.action, { now, puzzles })
+        expect(state.ok).toBe(true)
+        if (state.ok) s = state.state
+      }
+      expect(done()).toBe(true)
+      const level = s.players[seat]?.tasks.find((t) => t.station === station)?.level ?? 'easy'
+      const wait = secret ? DEFAULT_SKILL.guessMs[level] : DEFAULT_SKILL.solveMs[level]
+      expect(first).toBeGreaterThanOrEqual(wait)
+    },
+  )
 })
