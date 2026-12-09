@@ -342,6 +342,20 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
 20. **TV mínima suportada (Etapa 7):** o build tem alvo `es2017`, mas o runtime do Svelte 5 usa `Proxy`, que não tem polyfill: TVs muito antigas não rodam a mesa. Definir a TV (sistema e versão do navegador) mínima e os aparelhos de teste.
 21. **Textos a alinhar na viabilidade:** "Partida: 10 a 15 minutos" (viabilidade) e "8 a 14 minutos" (regras, duração mediana); "ajuda de colega" como "v1.1" (viabilidade) e "depois da v1" (regras).
 22. **Escolhas técnicas recomendadas, a aprovar quando forem usadas:** validador de schema Zod 4 (Etapa 1); PRNG `sfc32` (Etapa 1); QR com `qrcode-generator` (Etapas 6 e 7); fontes Fredoka e Nunito hospedadas com o app via @fontsource (Etapa 5); alfabeto do código da sala `ABCDEFGHJKMNPQRSTUVWXYZ23456789` (Etapa 6).
+23. **Desconto de dica e casa 100% (Etapa 3):** com o desconto de dica, os pontos feitos ficam abaixo do total mesmo com todas as tarefas concluídas, e a barra nunca chegaria a 100%. Na Etapa 1, a vitória por tarefas é "todas as tarefas reais concluídas" (igual a 100% quando não há desconto). Decidir na Etapa 3: o total desconta as dicas, ou a vitória continua sendo "todas as tarefas feitas"?
+24. **Escolhas de implementação da Etapa 1, a confirmar no protótipo de sensação (Etapa 2):** os documentos não diziam; o motor faz assim, e mudar é simples:
+    - **Sombra** anda e faz as próprias tarefas, mas não conserta (fusíveis e válvulas), não usa o quadro de presença nem espia.
+    - **Quadro de presença:** os números são ao vivo durante os 5 s, e a pessoa não pode andar nem abrir estação enquanto olha ("fica parado").
+    - **Travessuras:** só uma de cada tipo por vez na casa; o descanso é de cada Traquinas. Traquinas pode segurar fusíveis e válvulas (fingir que ajuda).
+    - **Andar** fecha o puzzle aberto (o progresso fica guardado a partir da Etapa 3), solta o conserto e interrompe a tarefa de fachada.
+    - **Pane com a Zeladora:** se uma das duas pessoas nas válvulas for a Zeladora, o tempo de segurar cai pela metade.
+    - **Votação:** o voto não pode ser trocado; a votação não acaba antes dos 30 s, mesmo com todos tendo votado; dá para votar em qualquer pessoa que aparece "na partida" (inclusive uma sombra ainda não achada, para não revelar quem está eliminado).
+    - **Chat desligado:** a fase de discussão continua (para a conversa por voz), só sem mensagens.
+    - **Silenciar:** o anfitrião silencia até o fim da partida (não há "tirar o silêncio").
+    - **Reunião:** quem estava andando para; os vivos voltam ao Hall no fim e as sombras ficam onde estavam; achados que ninguém avisou continuam nas salas.
+    - **Descanso inicial do susto** termina junto com o início protegido.
+    - **Filtro de palavras do chat** fica no servidor (Etapa 6), não no motor.
+    - A ação `ready` da spec ("viu o papel") e a fase `lobby` ficam fora do motor: o lobby é do `kit` (Etapa 6).
 
 ## 19. Registro de decisões
 

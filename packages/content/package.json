@@ -5,6 +5,7 @@
   "license": "UNLICENSED",
   "description": "Dados do mapa, estações, textos PT-BR e EN, frases prontas e listas.",
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": "./src/index.ts"
   },

@@ -17,7 +17,7 @@ Os números abertos (pontos por nível, custo da dica, número de Traquinas, dur
 | Etapa | Situação | Tag |
 | --- | --- | --- |
 | 0 – Fundação | Concluída (09/12/2026) | `v0.1-foundation` |
-| 1 – Motor, mapa e relógio | Em andamento (branch `develop/engine`) | `v0.2-engine` |
+| 1 – Motor, mapa e relógio | Em revisão (branch `develop/engine`; fecha com CI verde na `main`) | `v0.2-engine` |
 | 2 – Protótipo de sensação (portão do dono) | Não iniciada | `v0.3-feel-prototype` |
 | 3 – Puzzles | Não iniciada | `v0.4-puzzles` |
 | 4 – Bots e simulação | Não iniciada | `v0.5-sim` |

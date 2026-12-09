@@ -6,7 +6,7 @@
 
 A **real-time social deduction game** for the web browser, themed **The Mansion**. 5 to 12 seats (people or bots), for all ages (8+).
 
-> **Status:** Stage 0 (Foundation) ready for review: monorepo, tooling and CI set up, no game logic yet (see the [roadmap](docs/ROADMAP.md)). The public name is **provisional** and depends on a trademark search (INPI) and a legal review. The documents in `docs/` are written in Brazilian Portuguese.
+> **Status:** Stage 1 (engine, map and clock) ready for review: the rules engine runs with an injected clock, map and rules live in validated data, with property and leak tests. No game screens yet; the feel prototype is Stage 2 (see the [roadmap](docs/ROADMAP.md)). The public name is **provisional** and depends on a trademark search (INPI) and a legal review. The documents in `docs/` are written in Brazilian Portuguese.
 
 ## How the game works
 
@@ -34,7 +34,7 @@ Two ways to play: **phones only** (each phone is that person's room, with 3 tabs
 
 ## Stack (confirmed on 2026-12-09)
 
-Strict TypeScript 6, Svelte 5, Vite 8 with PWA (`vite-plugin-pwa`), pnpm 11 monorepo, Vitest 4, fast-check, Playwright, axe-core, ESLint and Prettier, Cloudflare Workers + Durable Objects (free plan at first). Pure rules engine with an **injected clock** and no `Math.random`. Version details and reasons in [`CLAUDE.md`](CLAUDE.md) (Portuguese).
+Strict TypeScript 6, Svelte 5, Vite 8 with PWA (`vite-plugin-pwa`), pnpm 11 monorepo, Vitest 4, fast-check, Playwright, axe-core, ESLint and Prettier, Zod 4 (data), Cloudflare Workers + Durable Objects (free plan at first). Pure rules engine with an **injected clock** and no `Math.random`. Version details and reasons in [`CLAUDE.md`](CLAUDE.md) (Portuguese).
 
 ## Structure
 
@@ -43,7 +43,7 @@ apps/web          PWA (table, phone with tabs, development sandbox)
 apps/server       Worker + Durable Object (one room per object)
 packages/engine   pure rules and injected clock
 packages/puzzles  8 types × 3 levels (generator, solver, hints)
-packages/content  map, PT-BR and EN texts (with the appName constant), lists
+packages/content  map and rules in JSON (validated with Zod), PT-BR and EN texts (appName)
 packages/protocol client/server messages
 packages/kit      rooms, seats, reconnection (game-agnostic)
 packages/bots     bot policies over SeatView

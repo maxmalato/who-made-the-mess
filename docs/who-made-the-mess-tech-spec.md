@@ -175,7 +175,7 @@ interface SeatView extends PublicView {
 }
 ```
 
-`viewFor(state, seat)` **não** traz posição, papel, tarefas ou descansos de outras pessoas. `viewFor(state, 'table')` não traz nada privado. `legal` é conveniência; o servidor **sempre revalida**. Durante o Apagão, `people` dos Moradores traz `someone` sem nome nem símbolo.
+O estado guarda `now` (instante do último passo aplicado); `viewFor(state, viewer)` usa esse relógio, e o servidor sempre chama `advance` antes de montar as visões. `eventsFor(events, viewer)` filtra os eventos com a mesma regra. `viewFor(state, seat)` **não** traz posição, papel, tarefas ou descansos de outras pessoas. `viewFor(state, 'table')` não traz nada privado. `legal` é conveniência; o servidor **sempre revalida**. Durante o Apagão, `people` dos Moradores traz `someone` sem nome nem símbolo.
 
 ## 5. Regras como funções
 
@@ -189,9 +189,9 @@ Todas puras, sem I/O, sem `Date`, sem `Math.random`. Aleatoriedade só pelo PRNG
 - `tallyVotes(votes)`: mais votado, com Pular contando como candidato; Pular mais votado ou empate no topo = ninguém.
 - `applyHintCost(task)`, `chooseHintKind(telemetry, puzzleState)` (tabela da seção 6.4 das regras).
 
-**`newGame(config, seed, now)`:** valida o número de pessoas; calcula `tricksterCount`; sorteia papéis, especiais e tarefas; sorteia os tipos de puzzle por estação; todos no Hall; define `protectedUntil` e `partyEndsAt`; devolve estado e evento de início.
+**`newGame(config, data, seed, now)`:** (`data` = `{ rules, map }`, já validados pelo `content`) valida o número de pessoas; calcula `tricksterCount`; sorteia papéis, especiais e tarefas; sorteia os tipos de puzzle por estação; todos no Hall; define `protectedUntil` e `partyEndsAt`; devolve estado e evento de início.
 
-**`transition(state, action, ctx)`:** devolve `{ ok: true, state, events } | { ok: false, reason }` e **nunca muta a entrada**. Antes de aplicar, chama `advance(state, ctx.now)`. Razões incluem: `wrong-phase`, `not-alive`, `not-trickster`, `cooldown`, `protected-start`, `not-in-same-room`, `door-locked`, `already-moving`, `station-not-here`, `puzzle-invalid`, `rate-limited`, `muted`, `chat-off`, `bell-used`.
+**`transition(state, seat, action, ctx)`:** (implementado assim na Etapa 1: o assento que age é um parâmetro; o `kit` adapta à `GameDefinition`.) devolve `{ ok: true, state, events } | { ok: false, reason }` e **nunca muta a entrada**. Antes de aplicar, chama `advance(state, ctx.now)`. Razões incluem: `wrong-phase`, `not-alive`, `not-trickster`, `cooldown`, `protected-start`, `not-in-same-room`, `door-locked`, `already-moving`, `station-not-here`, `puzzle-invalid`, `rate-limited`, `muted`, `chat-off`, `bell-used`.
 
 **`advance(state, now)`:** aplica, em ordem de prazo e sem lacunas, tudo que venceu: chegadas de caminhada, fim de Apagão e Porta trancada, falha da Pane, fim do relógio da festa, mudança de fase da reunião, conclusão de consertos mantidos. Reunião **desloca** (`+duração`) o relógio da festa e todos os `readyAt` e `expiresAt` pendentes. `nextDeadline(state)` devolve o menor prazo pendente.
 

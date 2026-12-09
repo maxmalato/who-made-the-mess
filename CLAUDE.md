@@ -88,6 +88,7 @@ E2E local: se o ambiente já tiver um Chromium e não puder baixar navegadores, 
 | Svelte 5, Vite 8, vite-plugin-pwa 2 | | SPA sem SvelteKit. Build com alvo `es2017` (Smart TV). |
 | fast-check 4, Playwright, @axe-core/playwright | | |
 | ESLint 10 (flat config, typescript-eslint `strict`, eslint-plugin-svelte), Prettier 3 | | |
+| Zod 4 | | Dependência de produção, só em `packages/content` (aprovada em 09/12/2026). O motor não tem dependências. |
 | wrangler 4 | | Durable Object `Room` com SQLite. Tipos gerados por `wrangler types` (arquivo ignorado no Git). |
 
 Convenções do código:
@@ -96,6 +97,8 @@ Convenções do código:
 - Pacotes internos exportam o código-fonte (`"exports": { ".": "./src/index.ts" }`).
 - O ESLint proíbe `Date`, `Math.random`, `performance.now`, temporizadores, `fetch` e APIs de navegador em `engine`, `puzzles`, `bots` e `content`.
 - O nome público vem só de `appName` (`packages/content/src/i18n/app-name.ts`); o `index.html` e o manifesto do PWA o recebem no build.
+- Dados do jogo em `packages/content/src/data/*.json`, validados por `rulesDataSchema` e `mansionMapSchema`. Os testes do motor leem os mesmos JSON por caminho relativo (sem dependência entre os pacotes).
+- O motor expõe `newGame`, `transition(state, seat, action, ctx)`, `advance`, `nextDeadline`, `viewFor` e `eventsFor`; o estado guarda `now` e o puzzle desta etapa é falso (`FAKE_PUZZLE_SOLVED`).
 - Ações do GitHub fixadas por hash de commit; o CI tem permissão só de leitura e não publica.
 
 ## Regras de trabalho

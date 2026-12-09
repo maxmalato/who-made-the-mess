@@ -6,7 +6,7 @@
 
 Jogo de **dedução social em tempo real** para o navegador, tema **A Mansão**. De 5 a 12 assentos (pessoas ou bots), para todas as idades (8+).
 
-> **Situação:** Etapa 0 (Fundação) pronta para revisão: monorepo, ferramentas e CI configurados, ainda sem lógica de jogo (veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" é **provisório** e depende de consulta ao INPI e de revisão jurídica.
+> **Situação:** Etapa 1 (motor, mapa e relógio) pronta para revisão: o motor de regras roda com relógio injetado, mapa e regras em dados validados, testes de propriedades e de vazamento. Ainda sem telas de jogo; o protótipo de sensação é a Etapa 2 (veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" é **provisório** e depende de consulta ao INPI e de revisão jurídica.
 
 ## Como é o jogo
 
@@ -34,7 +34,7 @@ Dois modos de jogar: **só celulares** (cada celular é a sala da pessoa, com 3 
 
 ## Stack (confirmada em 09/12/2026)
 
-TypeScript 6 estrito, Svelte 5, Vite 8 com PWA (`vite-plugin-pwa`), monorepo pnpm 11, Vitest 4, fast-check, Playwright, axe-core, ESLint e Prettier, Cloudflare Workers + Durable Objects (plano gratuito no início). Motor de regras puro, com **relógio injetado** e sem `Math.random`. Detalhes e motivos das versões em [`CLAUDE.md`](CLAUDE.md).
+TypeScript 6 estrito, Svelte 5, Vite 8 com PWA (`vite-plugin-pwa`), monorepo pnpm 11, Vitest 4, fast-check, Playwright, axe-core, ESLint e Prettier, Zod 4 (dados), Cloudflare Workers + Durable Objects (plano gratuito no início). Motor de regras puro, com **relógio injetado** e sem `Math.random`. Detalhes e motivos das versões em [`CLAUDE.md`](CLAUDE.md).
 
 ## Estrutura
 
@@ -43,7 +43,7 @@ apps/web          PWA (mesa, celular com abas, sandbox de desenvolvimento)
 apps/server       Worker + Durable Object (uma sala por objeto)
 packages/engine   regras puras e relógio injetado
 packages/puzzles  8 tipos × 3 níveis (gerador, solucionador, dicas)
-packages/content  mapa, textos PT-BR e EN (com a constante appName), listas
+packages/content  mapa e regras em JSON (validados com Zod), textos PT-BR e EN (appName)
 packages/protocol mensagens cliente/servidor
 packages/kit      salas, assentos, reconexão (agnóstico de jogo)
 packages/bots     políticas de bot sobre SeatView
