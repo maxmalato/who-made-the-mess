@@ -6,7 +6,7 @@
 
 Jogo de **dedução social em tempo real** para o navegador, tema **A Mansão**. De 5 a 12 assentos (pessoas ou bots), para todas as idades (8+).
 
-> **Situação:** Etapa 3 (puzzles) concluída: os 8 tipos de puzzle em 3 níveis estão prontos, com dica sob medida, e já dá para jogá-los no sandbox de desenvolvimento, sozinho ou com pessoas na mesma Wi-Fi (veja [`docs/feel-prototype.md`](docs/feel-prototype.md)). Relatório de dificuldade em [`docs/puzzle-report.md`](docs/puzzle-report.md). Etapa 4 (bots e simulação) em revisão: relatório da simulação em [`docs/sim-report.md`](docs/sim-report.md) e cenários de calibração em [`docs/sim-calibration.md`](docs/sim-calibration.md), aguardando a aprovação do dono do projeto. Telas finais e servidor vêm depois (veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" é **provisório** e depende de consulta ao INPI e de revisão jurídica.
+> **Situação:** Etapa 3 (puzzles) concluída: os 8 tipos de puzzle em 3 níveis estão prontos, com dica sob medida, e já dá para jogá-los no sandbox de desenvolvimento, sozinho ou com pessoas na mesma Wi-Fi (veja [`docs/feel-prototype.md`](docs/feel-prototype.md)). Relatório de dificuldade em [`docs/puzzle-report.md`](docs/puzzle-report.md). Etapa 4 (bots e simulação) concluída: relatório da simulação em [`docs/sim-report.md`](docs/sim-report.md), cenários de calibração em [`docs/sim-calibration.md`](docs/sim-calibration.md) e análise em [`docs/sim-analysis.md`](docs/sim-analysis.md). Próximo passo: telas (Etapa 5); servidor vem depois (veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" é **provisório** e depende de consulta ao INPI e de revisão jurídica.
 
 ## Como é o jogo
 
