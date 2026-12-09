@@ -6,7 +6,7 @@
 
 Jogo de **dedução social em tempo real** para o navegador, tema **A Mansão**. De 5 a 12 assentos (pessoas ou bots), para todas as idades (8+).
 
-> **Situação:** em planejamento. Ainda não há código; a documentação e os mockups estão prontos para a Etapa 0 (veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" é **provisório** e depende de consulta ao INPI e de revisão jurídica.
+> **Situação:** Etapa 0 (Fundação) pronta para revisão: monorepo, ferramentas e CI configurados, ainda sem lógica de jogo (veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" é **provisório** e depende de consulta ao INPI e de revisão jurídica.
 
 ## Como é o jogo
 
@@ -32,19 +32,36 @@ Dois modos de jogar: **só celulares** (cada celular é a sala da pessoa, com 3 
 | [`docs/mockups/`](docs/mockups/LEIA-ME.md) | Mockups (PNG, PDF e código-fonte) e diferenças em relação às regras |
 | [`docs/brand/`](docs/brand/LEIA-ME.md) | Logo provisório (SVG e PNG), favicon e ícones do PWA |
 
-## Stack (proposta, a confirmar na Etapa 0)
+## Stack (confirmada em 09/12/2026)
 
-TypeScript estrito, Svelte 5, Vite (PWA), pnpm monorepo, Vitest, fast-check, Playwright, axe-core, Cloudflare Workers + Durable Objects (plano gratuito no início). Motor de regras puro, com **relógio injetado** e sem `Math.random`.
+TypeScript 6 estrito, Svelte 5, Vite 8 com PWA (`vite-plugin-pwa`), monorepo pnpm 11, Vitest 4, fast-check, Playwright, axe-core, ESLint e Prettier, Cloudflare Workers + Durable Objects (plano gratuito no início). Motor de regras puro, com **relógio injetado** e sem `Math.random`. Detalhes e motivos das versões em [`CLAUDE.md`](CLAUDE.md).
 
-## Estrutura planejada
+## Estrutura
 
 ```
-apps/web         PWA (mesa, celular com abas, sandbox de desenvolvimento)
-apps/server      Worker + Durable Object (uma sala por objeto)
-packages/engine  regras puras e relógio injetado
-packages/puzzles 8 tipos × 3 níveis (gerador, solucionador, dicas)
-packages/content mapa, textos PT-BR e EN, listas
-packages/protocol, kit, bots, sim
+apps/web          PWA (mesa, celular com abas, sandbox de desenvolvimento)
+apps/server       Worker + Durable Object (uma sala por objeto)
+packages/engine   regras puras e relógio injetado
+packages/puzzles  8 tipos × 3 níveis (gerador, solucionador, dicas)
+packages/content  mapa, textos PT-BR e EN (com a constante appName), listas
+packages/protocol mensagens cliente/servidor
+packages/kit      salas, assentos, reconexão (agnóstico de jogo)
+packages/bots     políticas de bot sobre SeatView
+packages/sim      simulação em lote e relatórios
+```
+
+## Como rodar
+
+Requisitos: Node 24 (ou 22.12+) e pnpm 11.
+
+```bash
+pnpm install
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm e2e
+pnpm --filter @who-made-the-mess/web dev
 ```
 
 ## Como contribuir (fluxo do projeto)

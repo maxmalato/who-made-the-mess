@@ -16,7 +16,7 @@ Os números abertos (pontos por nível, custo da dica, número de Traquinas, dur
 
 | Etapa | Situação | Tag |
 | --- | --- | --- |
-| 0 – Fundação | Não iniciada | `v0.1-foundation` |
+| 0 – Fundação | Em revisão (branch `develop/foundation`; fecha com CI verde na `main`) | `v0.1-foundation` |
 | 1 – Motor, mapa e relógio | Não iniciada | `v0.2-engine` |
 | 2 – Protótipo de sensação (portão do dono) | Não iniciada | `v0.3-feel-prototype` |
 | 3 – Puzzles | Não iniciada | `v0.4-puzzles` |

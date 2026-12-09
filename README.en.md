@@ -6,7 +6,7 @@
 
 A **real-time social deduction game** for the web browser, themed **The Mansion**. 5 to 12 seats (people or bots), for all ages (8+).
 
-> **Status:** planning. There is no code yet; the documentation and mockups are ready for Stage 0 (see the [roadmap](docs/ROADMAP.md)). The public name is **provisional** and depends on a trademark search (INPI) and a legal review. The documents in `docs/` are written in Brazilian Portuguese.
+> **Status:** Stage 0 (Foundation) ready for review: monorepo, tooling and CI set up, no game logic yet (see the [roadmap](docs/ROADMAP.md)). The public name is **provisional** and depends on a trademark search (INPI) and a legal review. The documents in `docs/` are written in Brazilian Portuguese.
 
 ## How the game works
 
@@ -32,19 +32,36 @@ Two ways to play: **phones only** (each phone is that person's room, with 3 tabs
 | [`docs/mockups/`](docs/mockups/LEIA-ME.md) | Mockups (PNG, PDF and source) and differences from the rules |
 | [`docs/brand/`](docs/brand/LEIA-ME.md) | Provisional logo (SVG and PNG), favicon and PWA icons |
 
-## Stack (proposal, to be confirmed in Stage 0)
+## Stack (confirmed on 2026-12-09)
 
-Strict TypeScript, Svelte 5, Vite (PWA), pnpm monorepo, Vitest, fast-check, Playwright, axe-core, Cloudflare Workers + Durable Objects (free plan at first). Pure rules engine with an **injected clock** and no `Math.random`.
+Strict TypeScript 6, Svelte 5, Vite 8 with PWA (`vite-plugin-pwa`), pnpm 11 monorepo, Vitest 4, fast-check, Playwright, axe-core, ESLint and Prettier, Cloudflare Workers + Durable Objects (free plan at first). Pure rules engine with an **injected clock** and no `Math.random`. Version details and reasons in [`CLAUDE.md`](CLAUDE.md) (Portuguese).
 
-## Planned structure
+## Structure
 
 ```
-apps/web         PWA (table, phone with tabs, development sandbox)
-apps/server      Worker + Durable Object (one room per object)
-packages/engine  pure rules and injected clock
-packages/puzzles 8 types × 3 levels (generator, solver, hints)
-packages/content map, PT-BR and EN texts, lists
-packages/protocol, kit, bots, sim
+apps/web          PWA (table, phone with tabs, development sandbox)
+apps/server       Worker + Durable Object (one room per object)
+packages/engine   pure rules and injected clock
+packages/puzzles  8 types × 3 levels (generator, solver, hints)
+packages/content  map, PT-BR and EN texts (with the appName constant), lists
+packages/protocol client/server messages
+packages/kit      rooms, seats, reconnection (game-agnostic)
+packages/bots     bot policies over SeatView
+packages/sim      batch simulation and reports
+```
+
+## How to run
+
+Requirements: Node 24 (or 22.12+) and pnpm 11.
+
+```bash
+pnpm install
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm e2e
+pnpm --filter @who-made-the-mess/web dev
 ```
 
 ## Workflow

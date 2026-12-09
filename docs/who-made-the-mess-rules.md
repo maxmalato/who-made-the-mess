@@ -331,11 +331,22 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
 10. **Nome e tema:** consulta ao INPI e revisão jurídica (seção 15).
 11. **Os 12 símbolos de pessoa:** definir os 4 que faltam (Etapa 8).
 12. **Hospedagem gratuita:** a duração das salas acordadas é o gargalo do plano gratuito (spec, seção 14); medir na Etapa 6.
+13. **Votação, "maioria de Pular" (Etapa 1):** não está claro se é a maior quantidade de votos ou mais da metade (ex.: Pular 3, Ana 2, Bruno 2). Proposta: Pular conta como candidato; se Pular for o mais votado ou houver empate no topo, ninguém é eliminado.
+14. **Ordem de precedência da vitória (Etapa 1):** a spec pede ordem "documentada e testada", mas não a define (ex.: a última tarefa fecha 100% no mesmo ms em que a Pane vence; igualdade e casa 100% no mesmo instante).
+15. **Nome do símbolo da pessoa (Etapa 1):** na spec, `Seat.token` é o símbolo (forma, cor e letra), mas "token" também é o token de autenticação do assento. Proposta: chamar o símbolo de `badge`.
+16. **Válvulas no tipo da Pane (Etapa 1):** `breakdown.held` usa as chaves fixas `'attic' | 'garage'`, o que contradiz "mapa em dados". Proposta: chave por `StationId` das válvulas.
+17. **Mínimo de 3 pessoas e partidas só com bots (Etapa 1):** o sandbox e a simulação precisam de partidas só com bots. Proposta: o mínimo de pessoas é validado no lobby (`kit`), não no motor.
+18. **Escorregadio "se houver Traquinas suficientes" (Etapa 1):** falta o número mínimo de Traquinas (2 ou mais?).
+19. **`kit` dos outros projetos (Etapa 6):** a spec diz que o `kit` vem do `five-weave`, do `senhorio-web` e do `village-flood`, mas esses repositórios não estão acessíveis nas sessões deste projeto. Decidir entre dar acesso de leitura a eles ou escrever o `kit` a partir da spec.
+20. **TV mínima suportada (Etapa 7):** o build tem alvo `es2017`, mas o runtime do Svelte 5 usa `Proxy`, que não tem polyfill: TVs muito antigas não rodam a mesa. Definir a TV (sistema e versão do navegador) mínima e os aparelhos de teste.
+21. **Textos a alinhar na viabilidade:** "Partida: 10 a 15 minutos" (viabilidade) e "8 a 14 minutos" (regras, duração mediana); "ajuda de colega" como "v1.1" (viabilidade) e "depois da v1" (regras).
+22. **Escolhas técnicas recomendadas, a aprovar quando forem usadas:** validador de schema Zod 4 (Etapa 1); PRNG `sfc32` (Etapa 1); QR com `qrcode-generator` (Etapas 6 e 7); fontes Fredoka e Nunito hospedadas com o app via @fontsource (Etapa 5); alfabeto do código da sala `ABCDEFGHJKMNPQRSTUVWXYZ23456789` (Etapa 6).
 
 ## 19. Registro de decisões
 
 Decisão nova entra no topo, com data e motivo.
 
+- **09/12/2026 — Stack confirmada (Etapa 0).** TypeScript 6 estrito, Svelte 5, Vite 8 com PWA, pnpm 11, Vitest 4, fast-check, Playwright, axe-core, ESLint 10, Prettier 3 e Cloudflare Workers + Durable Objects (wrangler 4). Motivo: a proposta da spec, com as versões mais novas compatíveis entre si (TypeScript 7 e Vitest 5 ainda não são aceitos por ferramentas da stack). Sem arquivo de licença por enquanto (todos os direitos reservados); E2E de fumaça no CI desde a Etapa 0. Detalhes em `CLAUDE.md`.
 - **08/12/2026 — Logo provisório.** Conceito A, "Casa torta": casa inclinada com um "?" no lugar da janela e faíscas rosa e azul, em amarelo sobre azul-noite (arquivos em `docs/brand/`). Motivo: leitura direta de "A Mansão" e do nome em forma de pergunta. Provisório, como o nome: entra na consulta ao INPI e na revisão jurídica.
 - **08/12/2026 — Nome e tema.** Nome **Quem Bagunçou?**, tema **A Mansão** (nome de código `who-made-the-mess`). Motivo: nome curto, em forma de pergunta, que combina com a barra "Casa arrumada" e não depende do tema. Sujeito a INPI e revisão jurídica.
 - **08/12/2026 — Modo sem TV, Opção A.** Três abas (Sala, Tarefas, Casa) e alerta fixo no topo. A Opção B (tudo em uma tela) ficou só nos mockups.

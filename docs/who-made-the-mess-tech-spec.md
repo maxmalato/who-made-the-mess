@@ -12,7 +12,7 @@ Fora de escopo da v1: contas, ranking, movimento contínuo em 2D, voz dentro do 
 
 ## 2. Stack proposta
 
-TypeScript estrito, Svelte 5, Vite, `vite-plugin-pwa` (Workbox), pnpm monorepo, Vitest, fast-check, Playwright, axe-core, Cloudflare Workers com um Durable Object por sala (armazenamento SQLite, WebSocket com **API de hibernação**, **alarmes**). Validador de schema para os dados (por exemplo Zod; confirmar). Gerador de QR: biblioteca pequena e mantida (**dependência de produção nova: pedir aprovação**). Sem engine 3D nem canvas: a UI é HTML + SVG.
+**Confirmada em 09/12/2026** (versões e motivos em `CLAUDE.md`, seção "Stack"). TypeScript estrito, Svelte 5, Vite, `vite-plugin-pwa` (Workbox), pnpm monorepo, Vitest, fast-check, Playwright, axe-core, Cloudflare Workers com um Durable Object por sala (armazenamento SQLite, WebSocket com **API de hibernação**, **alarmes**). Validador de schema para os dados (por exemplo Zod; confirmar). Gerador de QR: biblioteca pequena e mantida (**dependência de produção nova: pedir aprovação**). Sem engine 3D nem canvas: a UI é HTML + SVG.
 
 **Navegadores de Smart TV são antigos** e só importam para a tela da mesa (opcional). Alvo de build conservador (por exemplo `es2017` e CSS com autoprefixer) e **teste em TV real** antes de fechar a etapa da mesa. Na tela da mesa, evite recursos recentes: `gap` em flexbox, `inset`, `aspect-ratio`, `:is()`/`:where()`, `clip-path` para desenhar peças, `structuredClone` e encadeamento opcional sem transpilar. Desenhe fichas de pessoa e ícones em **SVG inline**. Os mockups usam `clip-path`, `inset` e `gap` por rapidez; a implementação não deve copiá-los. **(a testar)**
 

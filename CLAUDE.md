@@ -63,21 +63,45 @@ Arquitetura limpa: dependências apontam para dentro (UI e servidor dependem do 
 
 ```bash
 pnpm install
-pnpm test
-pnpm lint
-pnpm typecheck
-pnpm build
-pnpm e2e
-pnpm --filter @who-made-the-mess/sim simulate        # simulação com bots (fora do pnpm test)
-pnpm --filter @who-made-the-mess/sim puzzle:report   # relatório de dificuldade dos puzzles
+pnpm lint          # ESLint + Prettier (--check)
+pnpm format        # Prettier (--write)
+pnpm typecheck     # tsc em cada pacote, svelte-check no web, wrangler types + tsc no server
+pnpm test          # Vitest em todos os pacotes
+pnpm build         # vite build (web) e wrangler deploy --dry-run (server, sem publicar)
+pnpm e2e           # Playwright no web (celular e mesa), com axe-core
+pnpm --filter @who-made-the-mess/web dev      # app web em desenvolvimento
+pnpm --filter @who-made-the-mess/server dev   # Worker local (wrangler dev)
 ```
 
-(Ajuste os nomes dos pacotes na Etapa 0.)
+Pacotes: `@who-made-the-mess/engine`, `puzzles`, `content`, `protocol`, `kit`, `bots`, `sim`, `web` e `server`. Os scripts da simulação (`pnpm --filter @who-made-the-mess/sim simulate` e `puzzle:report`) entram na Etapa 4, fora do `pnpm test`.
+
+E2E local: se o ambiente já tiver um Chromium e não puder baixar navegadores, defina `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` (veja `.env.example`). No CI, o Playwright baixa o próprio Chromium.
+
+## Stack (confirmada em 09/12/2026)
+
+| Item | Versão | Observação |
+| --- | --- | --- |
+| Node | 24 LTS no CI (`.nvmrc`), `>=22.12` local | |
+| pnpm | 11 (`packageManager`) | Versões únicas em `catalog:` no `pnpm-workspace.yaml`. O pnpm 11 recusa versões publicadas há menos de 1 dia (`minimumReleaseAge`): **não** adicione exceções; use a versão anterior. Scripts de instalação só para os pacotes em `allowBuilds`. |
+| TypeScript | 6.0 | A 7.x ainda não é aceita pelo typescript-eslint e pelo svelte-check. Rever quando forem compatíveis. |
+| Vitest | 4.1 | A 5.x ainda não é aceita pelo `@cloudflare/vitest-pool-workers` (testes do Worker na Etapa 6). Rever depois. |
+| Svelte 5, Vite 8, vite-plugin-pwa 2 | | SPA sem SvelteKit. Build com alvo `es2017` (Smart TV). |
+| fast-check 4, Playwright, @axe-core/playwright | | |
+| ESLint 10 (flat config, typescript-eslint `strict`, eslint-plugin-svelte), Prettier 3 | | |
+| wrangler 4 | | Durable Object `Room` com SQLite. Tipos gerados por `wrangler types` (arquivo ignorado no Git). |
+
+Convenções do código:
+
+- Imports relativos com extensão `.ts` explícita e `erasableSyntaxOnly` (sem `enum` nem `namespace`): os pacotes puros rodam direto no Node, sem etapa de build.
+- Pacotes internos exportam o código-fonte (`"exports": { ".": "./src/index.ts" }`).
+- O ESLint proíbe `Date`, `Math.random`, `performance.now`, temporizadores, `fetch` e APIs de navegador em `engine`, `puzzles`, `bots` e `content`.
+- O nome público vem só de `appName` (`packages/content/src/i18n/app-name.ts`); o `index.html` e o manifesto do PWA o recebem no build.
+- Ações do GitHub fixadas por hash de commit; o CI tem permissão só de leitura e não publica.
 
 ## Regras de trabalho
 
 - **Siga a documentação oficial** de cada tecnologia (Svelte 5, Vite, vite-plugin-pwa, Cloudflare Workers/Durable Objects, Vitest, Playwright). Evite soluções obsoletas ou depreciadas.
-- **Confirme a stack** com o dono do projeto antes de iniciar a Etapa 0.
+- **Stack confirmada** em 09/12/2026 (seção "Stack"). Mudança de ferramenta ou de versão principal passa pelo dono do projeto.
 - **Testes obrigatórios.** Toda mudança no motor ou nos puzzles vem com teste (Vitest). Propriedades com fast-check (`transition` e `advance` nunca mutam a entrada, replay determinístico com relógio falso, `earned ≤ total` e nunca diminui, cada Morador com 2 + 2 + 2 tarefas em 6 estações diferentes, ninguém vê alguém de outra sala, prazo nunca aplicado duas vezes, puzzle sempre resolvível, `viewFor` nunca vaza). Rode `pnpm lint`, `pnpm typecheck` e `pnpm test` antes de cada commit. Etapa com teste falhando não fecha.
 - **Motor primeiro, protótipo de sensação depois, telas por último.** A Etapa 2 (protótipo de sensação) é um **portão do dono do projeto**: não comece puzzles, simulação nem telas finais antes da aprovação. Os números abertos são calibrados ali e na simulação, quando mudar custa pouco.
 - **Branches:** a `main` é a versão publicada. Nunca commite direto na `main`. Toda tarefa nova começa numa branch criada a partir da `main` atualizada, com o nome `develop/nome-da-tarefa` (minúsculas e hífens, em inglês). Envie a branch para o GitHub, onde o CI roda os testes sem publicar. O dono do projeto testa e faz o merge; não faça merge nem abra pull request sem pedido.
