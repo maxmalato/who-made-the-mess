@@ -1,0 +1,39 @@
+# Marca de Quem Bagunçou? (logo provisório)
+
+Logo **aprovado pelo dono do projeto em 08/12/2026** (conceito A, "Casa torta"): uma casa levemente inclinada, com um ponto de interrogação no lugar da janela, e faíscas rosa e azul. O nome "Quem Bagunçou?" é **provisório** e a marca visual também precisa entrar na consulta ao INPI e na revisão jurídica antes da publicação.
+
+## Arquivos
+
+| Arquivo | Uso |
+| --- | --- |
+| `symbol.svg` | Símbolo com fundo (ícone de app, avatar) |
+| `symbol-nobg.svg` | Símbolo sem fundo (para fundos escuros lisos; o "?" usa `#161A33`) |
+| `lockup.svg` | Símbolo + nome, horizontal, com fundo `#161A33`. Texto convertido em curvas |
+| `favicon.svg`, `favicon.ico` | Favicon **simplificado** (sem faíscas nem chaminé, traços mais grossos) |
+| `png/symbol-512.png`, `png/icon-192.png`, `png/icon-180-apple-touch.png` | Ícones do PWA e do iOS |
+| `png/symbol-nobg-512.png` | Símbolo sem fundo (transparente) |
+| `png/favicon-16.png`, `-32`, `-48`, `-256` | Favicons |
+| `png/lockup-2000.png` | Logo horizontal (2000 × 600) |
+
+## Cores e fonte
+
+| Item | Valor |
+| --- | --- |
+| Fundo do ícone | `#232A52` |
+| Fundo do logo horizontal | `#161A33` |
+| Casa e "Bagunçou?" | `#FFC857` |
+| "Quem" | `#FFF4DC` |
+| Faíscas | `#F472B6` e `#5ED3F3` |
+| Fonte do nome | Fredoka, peso 600 (licença OFL; já convertida em curvas no `lockup.svg`) |
+
+## Regras de uso
+
+- Em fundo claro, use `symbol-nobg.svg` sobre um bloco `#161A33` ou `symbol.svg`; não coloque o "?" amarelo em fundo claro.
+- Respeite uma margem livre de pelo menos metade da largura do "?" ao redor.
+- Abaixo de 48 px, use `favicon.svg` (a versão com faíscas perde legibilidade).
+- Não gire, não estique e não troque as cores.
+- O ícone do PWA "maskable" (zona segura) e o tamanho 512 para a loja ficam para a Etapa 8, junto do ajuste final.
+
+## Originalidade
+
+Desenho próprio, sem relação com Among Us, Goose Goose Duck, Project Winter, First Class Trouble, Luigi's Mansion, Haunted Mansion ou Clue/Cluedo. Sem fantasma, astronauta ou feijão.

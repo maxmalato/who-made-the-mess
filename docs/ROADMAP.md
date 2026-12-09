@@ -1,0 +1,150 @@
+# Quem Bagunçou?: roadmap
+
+Segue o formato do roadmap do Trama de Cinco, do Casos da Lupa e do Enchente na Vila: cada etapa termina com testes passando, commit e tag. Uma etapa só começa quando a anterior fechou. Atualize a tabela de situação sempre que uma etapa começar ou fechar.
+
+## Ordem e motivo
+
+Este jogo é em **tempo real**, e o que decide se ele é bom é a **sensação**: o susto a sós, a dúvida na reunião, a corrida da Pane. Isso não se descobre em planilha. Por isso a ordem é: **motor com relógio injetado, depois um protótipo de sensação jogável (feio, mas com as regras reais), depois puzzles, simulação e só então as telas finais.**
+
+Os números abertos (pontos por nível, custo da dica, número de Traquinas, duração da festa, descansos, tempo de caminhada, tempos das travessuras) são calibrados nas Etapas 2, 3 e 4, quando mudar custa pouco. O jogo tem três pontos que merecem cuidado desde o início:
+
+- a **informação escondida em tempo real** (posições, papéis, tarefas e descansos de cada pessoa nunca vazam para outra; a mesa só vê o público);
+- o **tempo**: `transition`, `advance` e `nextDeadline` com relógio injetado, nunca `Date.now`;
+- o **chat da reunião com crianças** (revisão jurídica antes de publicar).
+
+## Situação
+
+| Etapa | Situação | Tag |
+| --- | --- | --- |
+| 0 – Fundação | Não iniciada | `v0.1-foundation` |
+| 1 – Motor, mapa e relógio | Não iniciada | `v0.2-engine` |
+| 2 – Protótipo de sensação (portão do dono) | Não iniciada | `v0.3-feel-prototype` |
+| 3 – Puzzles | Não iniciada | `v0.4-puzzles` |
+| 4 – Bots e simulação | Não iniciada | `v0.5-sim` |
+| 5 – Telas (mesa e celular, em sandbox) | Não iniciada | `v0.6-ui` |
+| 6 – Servidor e salas | Não iniciada | `v0.7-server` |
+| 7 – Mesa na TV, PWA e aparelhos | Não iniciada | `v0.8-tv-pwa` |
+| 8 – Acabamento | Não iniciada | `v0.9-polish` |
+| 9 – Partidas reais e publicação | Não iniciada | `v1.0` |
+
+## Etapa 0 – Fundação
+
+Deixa o projeto pronto para receber código.
+
+- Confirmar a stack com o dono do projeto.
+- `CLAUDE.md`, `README.md` (PT-BR) e `README.en.md` (inglês) revisados, `docs/` com regras, especificação técnica, viabilidade e este roadmap, `docs/mockups/` (PNG, PDF e código-fonte) e `docs/brand/` (logo provisório).
+- Monorepo pnpm com `packages/engine`, `puzzles`, `content`, `protocol`, `kit`, `bots`, `sim` e `apps/web`, `apps/server`, ainda sem lógica de jogo.
+- TypeScript estrito, ESLint, Prettier, Vitest, fast-check e Playwright configurados, com um teste mínimo em cada pacote.
+- CI no GitHub Actions: instalação, lint, tipos, testes e build.
+- A constante `appName` em i18n (o nome público é provisório e depende da consulta ao INPI).
+- Logo provisório já existe em `docs/brand/` (casa torta com "?", aprovado em 08/12/2026). Usar o favicon simplificado e os ícones PNG no PWA desde o início; ícone maskable e ajustes finais ficam para a Etapa 8.
+
+**Pronto quando:** CI verde na `main`.
+
+## Etapa 1 – Motor, mapa e relógio
+
+`packages/engine` e `packages/content`, sem I/O. Segue as seções 3, 4, 5 e 7 da especificação.
+
+- Tipos, estado, eventos e visões (`SeatView` e `TableView`) com `viewFor`.
+- PRNG com semente (nunca `Math.random`), `newGame`, sorteio de papéis, de especiais, de tarefas (2 + 2 + 2 em 6 estações diferentes) e do tipo de puzzle por estação.
+- Mapa de 9 salas, 10 portas e 2 passagens secretas em dados. Puzzle **falso** nesta etapa (a estação conclui por uma ação de teste), para exercitar tarefas e pontos sem implementar os puzzles.
+- `transition`, `advance` e `nextDeadline` com relógio injetado: andar (2 s), susto, achado, sino, reunião (abertura, chat, votação, resultado), Apagão, Porta trancada, Pane (duas válvulas), eliminado/sombra, vitória nas cinco condições, deslocamento de relógios durante reuniões.
+- Dados validados por schema (`RulesData`, spec seção 7).
+- Testes de unidade, propriedades (spec seção 12) e **vazamento** (obrigatório).
+
+**Pronto quando:** testes de unidade, de propriedades e de vazamento passam; mesma semente e mesmas ações com o mesmo relógio geram o mesmo resultado; nenhuma regra ou valor de configuração fica fixo no código.
+
+## Etapa 2 – Protótipo de sensação (portão do dono)
+
+O objetivo é **sentir o jogo antes de investir em telas e puzzles**. Entrega o **sandbox de desenvolvimento** em forma mínima (feio, sem arte final).
+
+- Uma página com a mesa e vários celulares lado a lado, ligados ao **mesmo motor em memória**, com relógio acelerável e pausável.
+- Estações com puzzle falso (botão "concluir") e dica fingida; bots muito simples só para completar a sala.
+- Todas as regras reais: andar entre salas, ver só a própria sala, susto, achado, sino, reunião com chat e votação, travessuras, Pane, vitória.
+- O dono do projeto joga com pessoas de verdade (3 a 5 abas ou aparelhos) e responde: a sensação de susto a sós funciona? 2 s de caminhada é bom? 12 minutos é bom? A reunião de 90 s de chat é bom?
+
+**Pronto quando:** o dono jogou pelo menos 3 partidas e registrou o veredito e os ajustes de valores **(em dados)** nos pontos em aberto das regras. **Portão:** a Etapa 3 só começa depois da aprovação do dono do projeto. Se a sensação não funcionar, o plano B (rodadas simultâneas) é discutido antes de continuar.
+
+## Etapa 3 – Puzzles
+
+`packages/puzzles`. Segue a seção 6 da especificação.
+
+- Interface `PuzzleDef` e os **8 tipos** (Fios, Luzes, Deslizante, Encanamento, Sudoku mini, Sequência, Cofre, Palavras) em **3 níveis**: gerador com semente, estado, `apply`, `isSolved`, `verify`, solucionador e dicas.
+- Palavras com lista PT-BR curada e revisada, adequada a crianças.
+- Dica sob medida: `chooseHintKind` e os custos (primeira grátis; depois 10 s e −1 ponto, mínimo 1).
+- Ligação com o motor: sorteio por estação (sem repetir tipo na sala, no máximo 2 do mesmo tipo por pessoa), instância por (semente da partida, estação, assento), progresso guardado ao sair, trocar o puzzle (mesmo nível, 15 s).
+- Testes (fast-check): sempre resolvível, solucionador resolve, dica nunca piora, Sudoku mini com solução única, Cofre e Palavras sem vazar o segredo.
+- Relatório de dificuldade (passos mínimos e tempo estimado por tipo e nível), base para calibrar pontos.
+
+**Pronto quando:** todos os tipos e níveis passam nos testes de propriedades para milhares de sementes; relatório de dificuldade existe; o motor usa os puzzles reais no lugar do falso.
+
+## Etapa 4 – Bots e simulação
+
+`packages/bots` e `packages/sim`.
+
+- Políticas de Morador e de Traquinas, só com `SeatView`.
+- CLI de simulação em lote: 10.000 partidas por número de pessoas, com sementes fixas.
+- Métricas: vitória por tipo (pontos, voto, igualdade, Pane, relógio), duração, reuniões, uso de cada travessura, encontros a sós por fase, tempo mediano por tarefa e nível.
+- Relatório em tabela e em JSON versionado. Calibração **só nos dados** (pontos, descansos, tempos, número de Traquinas, duração), nunca no código das regras.
+- Uma versão reduzida roda na CI e quebra o build se uma meta (regras, seção 13) sair do intervalo.
+
+**Pronto quando:** o relatório existe e foi apresentado ao dono do projeto, com recomendação para cada ponto aberto das regras (pontos por nível, número de Traquinas, custo da dica, duração). As metas são cumpridas ou a diferença está explicada. **Portão:** a Etapa 5 só começa depois da aprovação do dono do projeto.
+
+## Etapa 5 – Telas (mesa e celular, em sandbox)
+
+`apps/web`, evoluindo o sandbox da Etapa 2.
+
+- Telas fiéis aos mockups em `docs/mockups/`: celular com as 3 abas (Sala · Tarefas · Casa) e alerta fixo no topo; papel em segredo; tarefa-puzzle com dica; painel do Traquinas; eliminado; reunião com chat; votação; resultado; Vigia espiando; mesa (casa em jogo, reunião, resultado). **Telas que faltam nos mockups** (lista em `docs/mockups/LEIA-ME.md`) são desenhadas aqui e aprovadas.
+- Os 8 tipos de puzzle com interface própria (toque, arrastar, teclado), `PuzzleHost` e `HintPanel`.
+- Peças em SVG: fichas de pessoa (forma + cor + letra), ícones, portas (spec, seção 11.1).
+- Confirmações, avisos (bot assumiu, pessoa voltou), alertas com texto + contagem + cor, vibração opcional.
+- i18n PT-BR e EN. Acessibilidade (`aria-live`, `prefers-reduced-motion`, nada depende só de cor).
+
+**Pronto quando:** uma partida completa no sandbox (5 a 12 assentos, com bots), de ponta a ponta, sem erro; axe-core sem violações graves; E2E do fluxo básico (tarefa com dica, susto, achado, reunião, votação, Pane).
+
+## Etapa 6 – Servidor e salas
+
+`packages/kit`, `apps/server`, `packages/protocol`.
+
+- Salas com código de 6 caracteres, assento de mesa com token próprio, assentos de jogador, token como hash, limites e expiração.
+- Lobby (anfitrião, duração, papéis especiais, modo do chat, revelação, bots, apelidos por listas) e início da partida.
+- Um Durable Object por sala com **alarmes** a partir de `nextDeadline`, hibernação no lobby parado, gravação só em eventos-chave e a cada cerca de 30 s. Agrupamento de atualizações em 50 a 100 ms.
+- O servidor guarda tudo e envia só `viewFor` e eventos filtrados por destinatário. Teste de vazamento nas mensagens.
+- Desconexão: bot assume após cerca de 20 s, volta da pessoa. Mesa desconectada e reconectada. `resync`.
+- Contador de uso e mensagem "servidor cheio" (plano gratuito). Medir duração e requisições reais por partida e **ajustar as estimativas da spec, seção 9**.
+- Proteção contra tentativas de adivinhar o código da sala. Limite de mensagens calibrado para tempo real.
+
+**Pronto quando:** E2E com a mesa e vários celulares (e também só celulares) cobrindo criar sala, entrar, lobby, jogar até o fim, desconexão com bot assumindo e volta, mesa que cai e volta; teste de que ação sem permissão é recusada; teste de que nenhuma mensagem contém papel, posição, tarefas ou descansos alheios, semente ou segredo de puzzle; teste com 12 conexões; medição do uso do plano gratuito registrada.
+
+## Etapa 7 – Mesa na TV, PWA e aparelhos
+
+- Mesa em tela grande de verdade: texto legível a 3 m, QR **sempre visível** no lobby da mesa (com o código de 6 caracteres) e endereço curto.
+- `canShowTable(window.screen)`: a opção "criar mesa" só em tela grande; em celular, redireciona com aviso.
+- PWA: instalável, ícones, funciona com a rede do local. Wake Lock no celular durante a partida, com degradação elegante.
+- Alvo de build conservador e teste em **navegador de Smart TV real**, notebook por HDMI, tablet, iPhone e Android reais (tela apagando, reconexão, teclado do chat aberto).
+
+**Pronto quando:** partida completa com uma TV (ou notebook em HDMI) e 4 ou mais celulares, e outra só com celulares, em aparelhos reais, sem erro visual relevante.
+
+## Etapa 8 – Acabamento
+
+- Logo e ícones finais (a partir de `docs/brand/`, com ícone maskable e favicon revisado) e nome final (se o INPI liberar). Definir as 4 fichas de pessoa que faltam (para 12 pessoas).
+- Revisão de acessibilidade, sons (originais), animações com `prefers-reduced-motion`, desempenho em aparelhos modestos, leitura fácil para 8 anos.
+- `README.md` e `README.en.md` finais, com os dois idiomas equivalentes.
+
+**Pronto quando:** checklist de acessibilidade e de desempenho cumprido; READMEs revisados.
+
+## Etapa 9 – Partidas reais e publicação
+
+- Partidas com pessoas (família e amigos) em cada número de assentos. Ajuste dos bots e dos valores **nos dados**.
+- **Revisão jurídica** (LGPD art. 14, ECA Digital) com advogado, principalmente o **chat livre**, e consulta ao INPI pelo dono do projeto.
+- Publicação na Cloudflare e tag `v1.0`.
+
+**Pronto quando:** partidas reais dentro das metas de duração e equilíbrio, e nenhum ponto "a testar" sem decisão registrada.
+
+## Depois da v1
+
+Só começam depois que a v1 estiver finalizada: mais mapas e temas, mais papéis especiais, "ajuda de colega", tarefa Xadrez, frases prontas para jogo à distância, modo de rodadas simultâneas, online "cada um em casa" com voz externa.
+
+## Prompt sugerido para a primeira sessão
+
+> Leia `CLAUDE.md`, `docs/who-made-the-mess-rules.md`, `docs/who-made-the-mess-tech-spec.md` e `docs/ROADMAP.md`. Faça a **Etapa 0 – Fundação**. Antes de criar qualquer arquivo, confirme comigo a stack proposta e liste dúvidas ou contradições que encontrar nos documentos. Trabalhe numa branch `develop/foundation`. Não comece a Etapa 1 sem eu aprovar.

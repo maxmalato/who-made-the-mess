@@ -1,0 +1,62 @@
+<p align="center"><img src="docs/brand/png/lockup-2000.png" alt="Quem Bagunçou?" width="420"></p>
+
+# Quem Bagunçou? (`who-made-the-mess`)
+
+🇧🇷 Português · [🇬🇧 English](README.en.md)
+
+Jogo de **dedução social em tempo real** para o navegador, tema **A Mansão**. De 5 a 12 assentos (pessoas ou bots), para todas as idades (8+).
+
+> **Situação:** em planejamento. Ainda não há código; a documentação e os mockups estão prontos para a Etapa 0 (veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" é **provisório** e depende de consulta ao INPI e de revisão jurídica.
+
+## Como é o jogo
+
+Todos estão em uma mansão de **9 salas**. Cada pessoa anda de sala em sala (cerca de 2 segundos por porta) e **só vê quem está na mesma sala**.
+
+- **Moradores** arrumam a casa: resolvem **puzzles** nas estações das salas (8 tipos, 3 níveis; o nível é da **sala**) para encher a barra **Casa arrumada**. Quando precisam, pedem uma **dica sob medida**.
+- **Traquinas** se conhecem. Dão **sustos** a sós em Moradores, fazem **travessuras** (Apagão, Porta trancada, Pane) e fingem tarefas, tentando não ser descobertos.
+- Quem **acha uma sombra** ou toca o **sino do Hall** abre uma **reunião**: chat com tempo determinado e depois votação.
+- **Moradores vencem** com a casa 100% arrumada ou eliminando todos os Traquinas. **Traquinas vencem** se igualarem os Moradores em número, se a Pane não for consertada ou se o relógio da festa zerar com a casa incompleta.
+- Papéis especiais opcionais: Vigia, Zeladora e Escorregadio.
+
+Dois modos de jogar: **só celulares** (cada celular é a sala da pessoa, com 3 abas: Sala · Tarefas · Casa) ou **mesa + celulares** (uma TV, tablet ou notebook mostra só informação pública, nunca as posições).
+
+## Documentação
+
+| Documento | Conteúdo |
+| --- | --- |
+| [`CLAUDE.md`](CLAUDE.md) | Instruções para o Claude Code neste repositório |
+| [`docs/who-made-the-mess-rules.md`](docs/who-made-the-mess-rules.md) | Regras do jogo e registro de decisões |
+| [`docs/who-made-the-mess-tech-spec.md`](docs/who-made-the-mess-tech-spec.md) | Especificação técnica |
+| [`docs/who-made-the-mess-viabilidade.md`](docs/who-made-the-mess-viabilidade.md) | Viabilidade, pesquisa e hospedagem gratuita |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md) | Etapas, situação e critério de "pronto" |
+| [`docs/mockups/`](docs/mockups/LEIA-ME.md) | Mockups (PNG, PDF e código-fonte) e diferenças em relação às regras |
+| [`docs/brand/`](docs/brand/LEIA-ME.md) | Logo provisório (SVG e PNG), favicon e ícones do PWA |
+
+## Stack (proposta, a confirmar na Etapa 0)
+
+TypeScript estrito, Svelte 5, Vite (PWA), pnpm monorepo, Vitest, fast-check, Playwright, axe-core, Cloudflare Workers + Durable Objects (plano gratuito no início). Motor de regras puro, com **relógio injetado** e sem `Math.random`.
+
+## Estrutura planejada
+
+```
+apps/web         PWA (mesa, celular com abas, sandbox de desenvolvimento)
+apps/server      Worker + Durable Object (uma sala por objeto)
+packages/engine  regras puras e relógio injetado
+packages/puzzles 8 tipos × 3 níveis (gerador, solucionador, dicas)
+packages/content mapa, textos PT-BR e EN, listas
+packages/protocol, kit, bots, sim
+```
+
+## Como contribuir (fluxo do projeto)
+
+- Branches `develop/nome-da-tarefa`; a `main` é a versão publicada.
+- Commits em PT-BR no imperativo; tags criadas manualmente pelo dono do projeto.
+- Nomes de código em inglês; documentos em PT-BR; interface em PT-BR e inglês.
+
+## Privacidade
+
+Sem conta, sem anúncios, sem rastreadores e sem analytics. Apelidos gerados por listas. O chat existe só na reunião, não é gravado e terá revisão jurídica (LGPD e ECA Digital) antes da publicação.
+
+## Licença
+
+A definir pelo dono do projeto.

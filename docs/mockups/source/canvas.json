@@ -1,0 +1,188 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "CelCasa.dc.html": {
+      "h": 844,
+      "title": "Sem TV · Opção A · aba Casa",
+      "w": 390,
+      "x": 470,
+      "y": 3124
+    },
+    "CelEliminado.dc.html": {
+      "h": 844,
+      "title": "Celular 6 · Eliminado (sombra)",
+      "w": 390,
+      "x": 2350,
+      "y": 1920
+    },
+    "CelEspiar.dc.html": {
+      "h": 844,
+      "title": "Celular · Vigia espiando",
+      "w": 390,
+      "x": 1360,
+      "y": 4328
+    },
+    "CelPapel.dc.html": {
+      "h": 844,
+      "title": "Celular 1 · Seu papel (em segredo)",
+      "w": 390,
+      "x": 0,
+      "y": 1920
+    },
+    "CelResultado.dc.html": {
+      "h": 844,
+      "title": "Reunião · resultado no celular (sem TV)",
+      "w": 390,
+      "x": 1880,
+      "y": 3124
+    },
+    "CelReuniaoChat.dc.html": {
+      "h": 844,
+      "title": "Reunião · chat por tempo fixo",
+      "w": 390,
+      "x": 1410,
+      "y": 3124
+    },
+    "CelSala.dc.html": {
+      "h": 844,
+      "title": "Celular 2 · Na sala: portas e tarefas",
+      "w": 390,
+      "x": 470,
+      "y": 1920
+    },
+    "CelSalaTabs.dc.html": {
+      "h": 844,
+      "title": "Sem TV · Opção A · aba Sala (alarme sempre visível)",
+      "w": 390,
+      "x": 0,
+      "y": 3124
+    },
+    "CelTarefa.dc.html": {
+      "h": 844,
+      "title": "Celular 3 · Tarefa-puzzle com dica",
+      "w": 390,
+      "x": 940,
+      "y": 1920
+    },
+    "CelTraquinas.dc.html": {
+      "h": 844,
+      "title": "Celular 4 · Painel do Traquinas",
+      "w": 390,
+      "x": 1410,
+      "y": 1920
+    },
+    "CelTudoEmUma.dc.html": {
+      "h": 844,
+      "title": "Sem TV · Opção B · tudo em uma tela",
+      "w": 390,
+      "x": 940,
+      "y": 3124
+    },
+    "CelVoto.dc.html": {
+      "h": 844,
+      "title": "Celular 5 · Votação",
+      "w": 390,
+      "x": 1880,
+      "y": 1920
+    },
+    "Main.dc.html": {
+      "h": 720,
+      "title": "Visão geral: como é uma partida",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "Mapa.dc.html": {
+      "h": 720,
+      "title": "A Mansão: mapa de salas",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "MesaJogo.dc.html": {
+      "h": 720,
+      "title": "Mesa 1 · Casa em jogo (só informação pública)",
+      "w": 1280,
+      "x": 0,
+      "y": 840
+    },
+    "MesaReuniao.dc.html": {
+      "h": 720,
+      "title": "Mesa 2 · Reunião e resultado da votação",
+      "w": 1280,
+      "x": 1435,
+      "y": 840
+    },
+    "Papeis.dc.html": {
+      "h": 720,
+      "title": "Papéis especiais da v1",
+      "w": 1280,
+      "x": 0,
+      "y": 4328
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-07T21:20:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "t1": {
+      "kind": "title1",
+      "maxW": 2640,
+      "text": "Quem Bagunçou?: a TV é opcional, os celulares bastam",
+      "w": 240,
+      "x": 0,
+      "y": -240
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 2740,
+      "text": "No celular: seu papel, sua sala e suas tarefas, só você vê",
+      "w": 240,
+      "x": 0,
+      "y": 1680
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 2740,
+      "text": "Sem TV: tudo no celular (Opção A com abas ou Opção B em uma tela) e a reunião com chat",
+      "w": 240,
+      "x": 0,
+      "y": 2884
+    },
+    "t4": {
+      "kind": "title1",
+      "maxW": 2740,
+      "text": "Papéis especiais da v1: Vigia, Zeladora e Escorregadio",
+      "w": 240,
+      "x": 0,
+      "y": 4088
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Mapa.dc.html",
+    "MesaJogo.dc.html",
+    "MesaReuniao.dc.html",
+    "CelPapel.dc.html",
+    "CelSala.dc.html",
+    "CelTarefa.dc.html",
+    "CelTraquinas.dc.html",
+    "CelVoto.dc.html",
+    "CelEliminado.dc.html",
+    "CelSalaTabs.dc.html",
+    "CelCasa.dc.html",
+    "CelTudoEmUma.dc.html",
+    "CelReuniaoChat.dc.html",
+    "CelResultado.dc.html",
+    "Papeis.dc.html",
+    "CelEspiar.dc.html"
+  ],
+  "pages": [],
+  "title": "Quem Bagunçou? – fluxo e mockups"
+}

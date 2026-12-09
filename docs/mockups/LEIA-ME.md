@@ -1,0 +1,55 @@
+# Mockups de Quem Bagunçou?
+
+Esta pasta guarda os mockups da v1: `png/` (uma imagem por tela, em 2x), `00-visao-geral.png` (todas as telas em uma imagem), `Quem-Bagunçou-mockups.pdf` (todas as telas em um só arquivo) e `source/` (código-fonte dos mockups: arquivos `.dc.html` e `canvas.json`).
+
+Os mockups são **referência visual**, não especificação. Em qualquer conflito, valem as regras (`docs/who-made-the-mess-rules.md`) e a especificação técnica.
+
+## Telas incluídas (17)
+
+| Arquivo | Formato | Conteúdo |
+| --- | --- | --- |
+| `Main` (`png/01-Fluxo-geral.png`) | 1280 × 720 | Fluxo geral e quadro de telas |
+| `Mapa` (`png/02-Mapa-da-Mansao.png`) | 1280 × 720 | A Mansão: 9 salas, 10 portas, 2 passagens secretas, níveis |
+| `MesaJogo` (`png/03-Mesa-jogo.png`) | 1280 × 720 | Mesa (TV) durante a partida: só informação pública |
+| `MesaReuniao` (`png/04-Mesa-reuniao.png`) | 1280 × 720 | Mesa durante a reunião |
+| `Papeis` (`png/05-Papeis.png`) | 1280 × 720 | Papéis, número de Traquinas e papéis especiais |
+| `CelPapel` (`png/06-Cel-papel.png`) | 390 × 844 | Papel em segredo (segure para ver) |
+| `CelSala` (`png/07-Cel-sala.png`) | 390 × 844 | Sala atual: pessoas, estações, portas |
+| `CelTarefa` (`png/08-Cel-tarefa.png`) | 390 × 844 | Tarefa-puzzle com dica |
+| `CelTraquinas` (`png/09-Cel-traquinas.png`) | 390 × 844 | Painel do Traquinas (susto, travessuras) |
+| `CelVoto` (`png/10-Cel-voto.png`) | 390 × 844 | Votação |
+| `CelEliminado` (`png/11-Cel-eliminado.png`) | 390 × 844 | Sombra (eliminado) |
+| `CelSalaTabs` (`png/12-Cel-aba-sala.png`) | 390 × 844 | Modo só celulares: aba Sala |
+| `CelCasa` (`png/13-Cel-aba-casa.png`) | 390 × 844 | Modo só celulares: aba Casa (pontos, jogadores, avisos) |
+| `CelTudoEmUma` (`png/14-Cel-opcao-B-registro.png`) | 390 × 844 | Opção B (tudo em uma tela), **só registro**, não será implementada |
+| `CelReuniaoChat` (`png/15-Cel-reuniao-chat.png`) | 390 × 844 | Reunião com chat |
+| `CelResultado` (`png/16-Cel-resultado.png`) | 390 × 844 | Resultado da votação |
+| `CelEspiar` (`png/17-Cel-espiar.png`) | 390 × 844 | Vigia espiando uma sala |
+
+## Diferenças entre os mockups e as regras
+
+- **Nível:** o nível pertence à **sala** (Fácil 1 ponto, Médio 2, Difícil 3). Nenhum mockup deve mostrar nível de jogador. Se algum texto sugerir isso, ignore.
+- **Pontos e tempos** nos mockups são valores **iniciais** e serão calibrados (regras, seção 18).
+- **Nomes de pessoas** (Ana, Bruno, Carla...) são exemplos fictícios; o jogo usa apelidos gerados por listas.
+- **Fichas de pessoa:** 8 desenhadas (círculo, quadrado arredondado, triângulo, losango, hexágono, octógono, escudo, cruz). Faltam 4 para 12 pessoas (pentágono, estrela, coração, divisa), a definir na Etapa 8.
+- **Opção B** (tudo em uma tela do celular) está desenhada só para registro. A decisão é a **Opção A** (3 abas: Sala · Tarefas · Casa).
+- **Recursos de CSS:** os mockups usam `clip-path`, `inset` e `gap` por rapidez. Na implementação, desenhe as fichas e ícones em **SVG** e evite esses recursos na tela da mesa (Smart TVs antigas).
+- **Fontes:** Fredoka (títulos) e Nunito (texto), carregadas do Google Fonts nos mockups. Na implementação, hospede as fontes junto do app (sem chamar terceiros em produção, por privacidade e por funcionar sem internet externa).
+- **Nome e logo:** "Quem Bagunçou?" é provisório (pílula "Nome em verificação (INPI)" nos mockups). Os mockups **não** mostram o logo; o logo aprovado está em `docs/brand/`. Na Etapa 5, aplique-o nos cabeçalhos (mesa e lobby) e no PWA.
+
+## Telas que faltam (desenhar na Etapa 5 e aprovar)
+
+- Lobby do celular (apelido, opções do anfitrião, bots) e lobby da mesa (QR e código de 6 caracteres).
+- Revelação do papel **Traquinas** (parceiros) e do papel de Morador, com a contagem inicial.
+- Fim da partida (vitória de cada lado, motivo, revelação dos papéis).
+- Tela do **Hall** com o sino; tela de **reportar achado** (sombra encontrada).
+- Estado de **porta trancada** (botão desabilitado, com contagem).
+- Visão de **Apagão** ("Alguém" no lugar dos nomes) para Moradores e para Traquinas.
+- Interfaces de **conserto**: fusíveis (segurar 4 s) e válvula (segurar 3 s, duas ao mesmo tempo na Pane).
+- **Quadro de presença** (Biblioteca).
+- Chat **somente leitura** para eliminados; estado de chat desligado e de "só frases prontas".
+- Fluxo da **tarefa de fachada** (Traquinas) e feedback de **tarefa concluída** (pontos ganhos).
+- Estado de **espera da dica** (10 s) e de **trocar o puzzle** (15 s).
+- Interfaces dos **8 tipos de puzzle** (os mockups mostram só um exemplo de tarefa).
+- Estado de **conexão perdida**, **bot assumiu** e **servidor cheio**.
+- Versões em **inglês** e telas de **tablet** (celular na horizontal).
