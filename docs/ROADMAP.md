@@ -116,6 +116,7 @@ Como jogar e o que avaliar: [`docs/feel-prototype.md`](feel-prototype.md). Além
 - O servidor guarda tudo e envia só `viewFor` e eventos filtrados por destinatário. Teste de vazamento nas mensagens.
 - Desconexão: bot assume após cerca de 20 s, volta da pessoa. Mesa desconectada e reconectada. `resync`.
 - Contador de uso e mensagem "servidor cheio" (plano gratuito). Medir duração e requisições reais por partida e **ajustar as estimativas da spec, seção 9**.
+- **Plano gratuito confirmado (09/12/2026).** Conferir o limite de CPU do plano (por requisição, mensagem e alarme) na documentação oficial e medir no Worker o pior caso de gerar um puzzle (Encanamento difícil, cerca de 21 ms na máquina de desenvolvimento). Se não couber, ajustar `puzzleParams` (regras, pontos em aberto 12 e 25).
 - Proteção contra tentativas de adivinhar o código da sala. Limite de mensagens calibrado para tempo real.
 
 **Pronto quando:** E2E com a mesa e vários celulares (e também só celulares) cobrindo criar sala, entrar, lobby, jogar até o fim, desconexão com bot assumindo e volta, mesa que cai e volta; teste de que ação sem permissão é recusada; teste de que nenhuma mensagem contém papel, posição, tarefas ou descansos alheios, semente ou segredo de puzzle; teste com 12 conexões; medição do uso do plano gratuito registrada.

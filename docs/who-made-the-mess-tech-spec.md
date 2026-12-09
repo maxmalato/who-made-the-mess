@@ -285,6 +285,7 @@ Os dados do mapa (`MansionMap`), dos níveis por sala, das estações, dos nomes
 - **Hibernação:** use a API de hibernação de WebSocket. **Durante uma partida a sala fica acordada** (por causa dos alarmes e das ações); no lobby parado e depois do fim, ela hiberna. Encerre a sala (apague o alarme) logo que a partida acaba ou todos saem.
 - **Plano gratuito (Workers Free), conferido em 08/12/2026:** 100.000 requisições/dia; **13.000 GB-s de duração/dia**; só Durable Objects com SQLite; mensagens WebSocket recebidas contam na razão de **20 para 1** (enviadas e pings não contam); cada objeto é cobrado como 128 MB; ao passar de qualquer limite, as operações daquele tipo falham até o reinício às **00:00 UTC (21:00 em Brasília)**.
 - **Estimativas (hipóteses; medir na Etapa 6):** duração ≈ 13.000 GB-s ÷ 0,128 GB ≈ 101.000 s de sala acordada por dia ≈ **80 a 110 partidas por dia**; requisições ≈ 150 a 250 por partida ≈ **400 a 600 partidas por dia**; escritas no banco desprezíveis. **O gargalo é a duração.** Plano pago do Workers (cerca de US$ 5/mês; confirmar na página de preços) resolve se o jogo crescer.
+- **Plano escolhido (09/12/2026):** plano gratuito. Na Etapa 6, conferir também o **limite de CPU** por requisição, mensagem WebSocket e alarme na documentação oficial e medir no Worker o pior caso de gerar um puzzle (relatório da Etapa 3: cerca de 21 ms para um Encanamento difícil e 11 ms para um Sudoku difícil, na máquina de desenvolvimento). Se não couber, ajustar `puzzleParams` ou gerar a instância fora do caminho da ação.
 - **Plano de contenção:** contador de uso; se a criação de sala falhar por limite, mostrar "servidor cheio, tente em alguns minutos" (e não um erro genérico); limitar salas simultâneas e lobbies parados.
 
 ## 10. Desconexão e bots
@@ -294,7 +295,7 @@ Máquina de estados por assento humano, do `kit`: `connected` → `away` → `bo
 `packages/bots`, funções puras sobre `SeatView`:
 
 - `botMove(view, seat, skill, now)`: devolve uma ação ou `null` (esperar). Determinística para o mesmo estado, tempo e semente de decisão.
-- **Bot Morador:** escolhe a próxima tarefa mais próxima, anda pelo caminho mais curto, "resolve" a tarefa em tempo proporcional ao nível (sem implementar o puzzle: usa o tempo mediano), conserta fusíveis e válvulas quando há alarme, vota Pular ou em quem esteve na sala de um achado (heurística simples).
+- **Bot Morador:** escolhe a próxima tarefa mais próxima, anda pelo caminho mais curto, resolve a tarefa com o solucionador público do puzzle, em tempo proporcional ao nível (Etapa 3), conserta fusíveis e válvulas quando há alarme, vota Pular ou em quem esteve na sala de um achado (heurística simples).
 - **Bot Traquinas:** dá susto quando está a sós com um Morador e o descanso permite (com `scareChance`); usa travessuras por probabilidade; faz tarefas de fachada; vota em um Morador (nunca em parceiro).
 - Os bots usam **só** a própria visão. O bot é régua de equilíbrio mecânico; **não** simula conversa nem confiança.
 
