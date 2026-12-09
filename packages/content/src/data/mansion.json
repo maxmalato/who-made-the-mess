@@ -1,0 +1,184 @@
+{
+  "rooms": [
+    {
+      "id": "attic",
+      "level": "hard",
+      "grid": [0, 0],
+      "stations": [
+        {
+          "id": "attic-trunks",
+          "room": "attic",
+          "kind": "puzzle"
+        },
+        {
+          "id": "attic-boxes",
+          "room": "attic",
+          "kind": "puzzle"
+        },
+        {
+          "id": "attic-valve",
+          "room": "attic",
+          "kind": "valve"
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "level": "easy",
+      "grid": [0, 1],
+      "stations": [
+        {
+          "id": "library-shelves",
+          "room": "library",
+          "kind": "puzzle"
+        },
+        {
+          "id": "library-desk",
+          "room": "library",
+          "kind": "puzzle"
+        },
+        {
+          "id": "library-presence-board",
+          "room": "library",
+          "kind": "presenceBoard"
+        }
+      ]
+    },
+    {
+      "id": "guestRoom",
+      "level": "medium",
+      "grid": [0, 2],
+      "stations": [
+        {
+          "id": "guestRoom-bed",
+          "room": "guestRoom",
+          "kind": "puzzle"
+        },
+        {
+          "id": "guestRoom-wardrobe",
+          "room": "guestRoom",
+          "kind": "puzzle"
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "level": "medium",
+      "grid": [1, 0],
+      "stations": [
+        {
+          "id": "kitchen-stove",
+          "room": "kitchen",
+          "kind": "puzzle"
+        },
+        {
+          "id": "kitchen-pantry",
+          "room": "kitchen",
+          "kind": "puzzle"
+        }
+      ]
+    },
+    {
+      "id": "hall",
+      "level": "easy",
+      "grid": [1, 1],
+      "stations": [
+        {
+          "id": "hall-coat-rack",
+          "room": "hall",
+          "kind": "puzzle"
+        },
+        {
+          "id": "hall-bell",
+          "room": "hall",
+          "kind": "bell"
+        }
+      ]
+    },
+    {
+      "id": "diningRoom",
+      "level": "medium",
+      "grid": [1, 2],
+      "stations": [
+        {
+          "id": "diningRoom-table",
+          "room": "diningRoom",
+          "kind": "puzzle"
+        },
+        {
+          "id": "diningRoom-cupboard",
+          "room": "diningRoom",
+          "kind": "puzzle"
+        }
+      ]
+    },
+    {
+      "id": "basement",
+      "level": "hard",
+      "grid": [2, 0],
+      "stations": [
+        {
+          "id": "basement-boiler",
+          "room": "basement",
+          "kind": "puzzle"
+        },
+        {
+          "id": "basement-fuses",
+          "room": "basement",
+          "kind": "fuses"
+        }
+      ]
+    },
+    {
+      "id": "conservatory",
+      "level": "easy",
+      "grid": [2, 1],
+      "stations": [
+        {
+          "id": "conservatory-plants",
+          "room": "conservatory",
+          "kind": "puzzle"
+        },
+        {
+          "id": "conservatory-fountain",
+          "room": "conservatory",
+          "kind": "puzzle"
+        }
+      ]
+    },
+    {
+      "id": "garage",
+      "level": "hard",
+      "grid": [2, 2],
+      "stations": [
+        {
+          "id": "garage-workbench",
+          "room": "garage",
+          "kind": "puzzle"
+        },
+        {
+          "id": "garage-valve",
+          "room": "garage",
+          "kind": "valve"
+        }
+      ]
+    }
+  ],
+  "doors": [
+    ["attic", "library"],
+    ["guestRoom", "library"],
+    ["hall", "kitchen"],
+    ["diningRoom", "hall"],
+    ["basement", "conservatory"],
+    ["conservatory", "garage"],
+    ["hall", "library"],
+    ["conservatory", "hall"],
+    ["diningRoom", "guestRoom"],
+    ["basement", "kitchen"]
+  ],
+  "secretPassages": [
+    ["attic", "basement"],
+    ["garage", "guestRoom"]
+  ],
+  "startRoom": "hall"
+}

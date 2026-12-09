@@ -1,0 +1,132 @@
+{
+  "players": {
+    "min": 5,
+    "max": 12
+  },
+  "tricksterCountByPlayers": {
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 2,
+    "9": 2,
+    "10": 2,
+    "11": 3,
+    "12": 3
+  },
+  "partyDurationsMs": {
+    "default": 720000,
+    "options": [600000, 720000, 900000]
+  },
+  "walkMs": 2000,
+  "secretPassageMs": 1000,
+  "startProtectionMs": 45000,
+  "scare": {
+    "cooldownMs": 30000,
+    "afterMeetingCooldownMs": 20000
+  },
+  "bell": {
+    "usesPerSeat": 1
+  },
+  "meeting": {
+    "openingMs": 3000,
+    "chatMs": 90000,
+    "voteMs": 30000,
+    "resultMs": 10000,
+    "cancelsEffects": true
+  },
+  "tasks": {
+    "perResident": {
+      "easy": 2,
+      "medium": 2,
+      "hard": 2
+    },
+    "decoyMs": 3000,
+    "maxSameTypePerSeat": 2
+  },
+  "puzzleTypes": ["wires", "lights", "sliding", "pipes", "sudoku", "sequence", "vault", "words"],
+  "points": {
+    "easy": 1,
+    "medium": 2,
+    "hard": 3
+  },
+  "hints": {
+    "freeCount": 1,
+    "waitMs": 10000,
+    "pointPenalty": 1,
+    "minPoints": 1,
+    "offerAfterMistakes": 3,
+    "idleMs": 20000
+  },
+  "swapPuzzleWaitMs": 15000,
+  "pranks": {
+    "blackout": {
+      "durationMs": 30000,
+      "cooldownMs": 45000
+    },
+    "doorLock": {
+      "durationMs": 20000,
+      "cooldownMs": 40000
+    },
+    "breakdown": {
+      "deadlineMs": 45000,
+      "cooldownMs": 90000,
+      "maxPerMatch": 2,
+      "blockedLastMs": 60000
+    },
+    "secretPassage": {
+      "cooldownMs": 10000
+    }
+  },
+  "repair": {
+    "fusesHoldMs": 4000,
+    "valveHoldMs": 3000
+  },
+  "presenceBoard": {
+    "viewMs": 5000,
+    "cooldownMs": 20000
+  },
+  "abilities": {
+    "peek": {
+      "viewMs": 5000,
+      "cooldownMs": 40000
+    },
+    "quickHands": {
+      "repairFactor": 0.5
+    }
+  },
+  "specials": {
+    "watcher": {
+      "minPlayers": 5
+    },
+    "caretaker": {
+      "minPlayers": 6
+    },
+    "sneaky": {
+      "minPlayers": 6,
+      "minTricksters": 2
+    }
+  },
+  "chat": {
+    "maxLength": 120,
+    "minIntervalMs": 1500,
+    "phrases": [
+      {
+        "id": "i-was-in",
+        "args": ["room"]
+      },
+      {
+        "id": "saw-in",
+        "args": ["seat", "room"]
+      },
+      {
+        "id": "i-think",
+        "args": ["seat"]
+      },
+      {
+        "id": "saw-nothing",
+        "args": []
+      }
+    ]
+  },
+  "maxNotices": 20
+}
