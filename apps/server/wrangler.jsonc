@@ -1,0 +1,14 @@
+// Configuração do Worker. Sem credenciais aqui: segredos só no painel da Cloudflare
+// ou com `wrangler secret`. Nenhum deploy é feito pelo CI.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "who-made-the-mess",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": false },
+  "durable_objects": {
+    "bindings": [{ "name": "ROOM", "class_name": "Room" }],
+  },
+  // Plano gratuito: só Durable Objects com SQLite.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+}
