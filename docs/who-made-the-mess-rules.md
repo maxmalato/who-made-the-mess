@@ -192,7 +192,7 @@ Só **Traquinas vivos** usam travessuras. Todos os valores são **(inicial)**.
 1. **Abertura (3 s):** o aviso mostra quem chamou (sino ou achado). Todos os vivos voltam ao **Hall** ao fim da reunião; o relógio da festa e todos os cronômetros **pausam** durante a reunião (os cronômetros são deslocados pelo tempo da reunião).
 2. **Discussão com chat (90 s)** **(inicial)**: todos os vivos escrevem no chat; os eliminados só leem. A turma também pode falar em voz alta, se estiver junta.
 3. **Votação (30 s):** entra **automaticamente** quando o tempo do chat acaba. Cada pessoa viva vota em alguém ou em **Pular**. Quem não votar conta como Pular.
-4. **Resultado (10 s):** mostra os totais (quem votou em quem aparece só no celular de cada um; a TV mostra só o total). O mais votado é **eliminado**; empate ou maioria de Pular = ninguém. Se a revelação estiver ligada, o papel aparece ("Era Traquinas!") e o número de Traquinas restantes.
+4. **Resultado (10 s):** mostra os totais (quem votou em quem aparece só no celular de cada um; a TV mostra só o total). O mais votado é **eliminado**. **Pular conta como candidato:** se Pular for o mais votado, ou se houver empate no topo, ninguém é eliminado. Se a revelação estiver ligada, o papel aparece ("Era Traquinas!") e o número de Traquinas restantes.
 5. **Volta ao jogo:** todos no Hall, descansos de susto em 20 s, travessuras em andamento canceladas **(a testar)**.
 
 ### 8.2 Chat
@@ -219,11 +219,12 @@ Só **Traquinas vivos** usam travessuras. Todos os valores são **(inicial)**.
 
 - **Moradores vencem** quando a casa chega a 100% dos pontos **ou** quando todos os Traquinas foram eliminados.
 - **Traquinas vencem** quando o número de Traquinas vivos é **maior ou igual** ao de Moradores vivos, **ou** uma Pane não é consertada a tempo, **ou** o relógio da festa zera com a casa abaixo de 100%.
+- **Ordem de precedência (decidida em 09/12/2026):** (1) num mesmo instante, os prazos vencidos são aplicados antes de qualquer ação; (2) os prazos são aplicados um de cada vez, em ordem de tempo (no mesmo ms, a Pane antes do relógio da festa), e a vitória é conferida depois de cada um; (3) dentro da conferência, a ordem é: todos os Traquinas eliminados, casa 100%, igualdade, Pane, relógio. Se as condições dos dois lados valessem juntas, venceriam os Moradores (não deve acontecer; há teste de propriedade).
 - A tela final mostra os papéis de todos, os pontos, as eliminações e o que cada um fez (linha do tempo simples). **Revanche:** mesma sala, novos papéis e sorteios.
 
 ## 11. Papéis especiais (v1)
 
-Opcionais, ligados no lobby. Cada papel aparece no máximo 1 vez por partida. Distribuição **(inicial)**: com 6 ou mais pessoas entram Vigia e Zeladora (Moradores) e, se houver Traquinas suficientes, o Escorregadio; com 5 pessoas, só o Vigia. Habilidades são **dados** (`AbilityDef`: lado, descanso, usos, efeito), então novos papéis entram sem mexer no motor.
+Opcionais, ligados no lobby. Cada papel aparece no máximo 1 vez por partida. Distribuição **(inicial)**: com 6 ou mais pessoas entram Vigia e Zeladora (Moradores) e, se houver pelo menos **2 Traquinas** (decidido em 09/12/2026; valor em dados, a testar com 1 na simulação), o Escorregadio; com 5 pessoas, só o Vigia. Habilidades são **dados** (`AbilityDef`: lado, descanso, usos, efeito), então novos papéis entram sem mexer no motor.
 
 | Papel | Lado | Habilidade (inicial) |
 | --- | --- | --- |
@@ -331,12 +332,12 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
 10. **Nome e tema:** consulta ao INPI e revisão jurídica (seção 15).
 11. **Os 12 símbolos de pessoa:** definir os 4 que faltam (Etapa 8).
 12. **Hospedagem gratuita:** a duração das salas acordadas é o gargalo do plano gratuito (spec, seção 14); medir na Etapa 6.
-13. **Votação, "maioria de Pular" (Etapa 1):** não está claro se é a maior quantidade de votos ou mais da metade (ex.: Pular 3, Ana 2, Bruno 2). Proposta: Pular conta como candidato; se Pular for o mais votado ou houver empate no topo, ninguém é eliminado.
-14. **Ordem de precedência da vitória (Etapa 1):** a spec pede ordem "documentada e testada", mas não a define (ex.: a última tarefa fecha 100% no mesmo ms em que a Pane vence; igualdade e casa 100% no mesmo instante).
-15. **Nome do símbolo da pessoa (Etapa 1):** na spec, `Seat.token` é o símbolo (forma, cor e letra), mas "token" também é o token de autenticação do assento. Proposta: chamar o símbolo de `badge`.
-16. **Válvulas no tipo da Pane (Etapa 1):** `breakdown.held` usa as chaves fixas `'attic' | 'garage'`, o que contradiz "mapa em dados". Proposta: chave por `StationId` das válvulas.
-17. **Mínimo de 3 pessoas e partidas só com bots (Etapa 1):** o sandbox e a simulação precisam de partidas só com bots. Proposta: o mínimo de pessoas é validado no lobby (`kit`), não no motor.
-18. **Escorregadio "se houver Traquinas suficientes" (Etapa 1):** falta o número mínimo de Traquinas (2 ou mais?).
+13. ~~Votação, "maioria de Pular"~~ **Decidido em 09/12/2026** (registro de decisões).
+14. ~~Ordem de precedência da vitória~~ **Decidido em 09/12/2026** (seção 10 e registro de decisões).
+15. ~~Nome do símbolo da pessoa~~ **Decidido em 09/12/2026:** `badge` (registro de decisões).
+16. ~~Válvulas no tipo da Pane~~ **Decidido em 09/12/2026:** chave por `StationId` (registro de decisões).
+17. ~~Mínimo de 3 pessoas e partidas só com bots~~ **Decidido em 09/12/2026:** validado no lobby (`kit`), não no motor.
+18. ~~Escorregadio "se houver Traquinas suficientes"~~ **Decidido em 09/12/2026:** mínimo de 2 Traquinas, em dados (seção 11).
 19. **`kit` dos outros projetos (Etapa 6):** a spec diz que o `kit` vem do `five-weave`, do `senhorio-web` e do `village-flood`, mas esses repositórios não estão acessíveis nas sessões deste projeto. Decidir entre dar acesso de leitura a eles ou escrever o `kit` a partir da spec.
 20. **TV mínima suportada (Etapa 7):** o build tem alvo `es2017`, mas o runtime do Svelte 5 usa `Proxy`, que não tem polyfill: TVs muito antigas não rodam a mesa. Definir a TV (sistema e versão do navegador) mínima e os aparelhos de teste.
 21. **Textos a alinhar na viabilidade:** "Partida: 10 a 15 minutos" (viabilidade) e "8 a 14 minutos" (regras, duração mediana); "ajuda de colega" como "v1.1" (viabilidade) e "depois da v1" (regras).
@@ -346,6 +347,8 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
 
 Decisão nova entra no topo, com data e motivo.
 
+- **09/12/2026 — Pontos em aberto 13 a 18 (Etapa 1).** (13) Pular conta como candidato: Pular mais votado ou empate no topo = ninguém eliminado. (14) Ordem de precedência da vitória na seção 10. (15) O símbolo da pessoa (forma, cor e letra) chama-se `badge` no código, para não confundir com o token de autenticação do assento. (16) O estado da Pane guarda as válvulas pelo `StationId`, e não por sala fixa. (17) O mínimo de 3 pessoas é validado no lobby (`kit`); o motor aceita partidas só com bots (sandbox e simulação). (18) O Escorregadio exige pelo menos 2 Traquinas (valor em dados). Motivo: remover ambiguidades antes do motor; propostas do Claude aprovadas pelo dono do projeto.
+- **09/12/2026 — Validador de schema.** Zod 4, só no pacote `content` (o motor continua sem dependências). Motivo: biblioteca conhecida e mantida, sem dependências, licença MIT.
 - **09/12/2026 — Stack confirmada (Etapa 0).** TypeScript 6 estrito, Svelte 5, Vite 8 com PWA, pnpm 11, Vitest 4, fast-check, Playwright, axe-core, ESLint 10, Prettier 3 e Cloudflare Workers + Durable Objects (wrangler 4). Motivo: a proposta da spec, com as versões mais novas compatíveis entre si (TypeScript 7 e Vitest 5 ainda não são aceitos por ferramentas da stack). Sem arquivo de licença por enquanto (todos os direitos reservados); E2E de fumaça no CI desde a Etapa 0. Detalhes em `CLAUDE.md`.
 - **08/12/2026 — Logo provisório.** Conceito A, "Casa torta": casa inclinada com um "?" no lugar da janela e faíscas rosa e azul, em amarelo sobre azul-noite (arquivos em `docs/brand/`). Motivo: leitura direta de "A Mansão" e do nome em forma de pergunta. Provisório, como o nome: entra na consulta ao INPI e na revisão jurídica.
 - **08/12/2026 — Nome e tema.** Nome **Quem Bagunçou?**, tema **A Mansão** (nome de código `who-made-the-mess`). Motivo: nome curto, em forma de pergunta, que combina com a barra "Casa arrumada" e não depende do tema. Sujeito a INPI e revisão jurídica.

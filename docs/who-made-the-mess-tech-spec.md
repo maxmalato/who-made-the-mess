@@ -70,7 +70,7 @@ interface MansionMap {              // dado, em packages/content
 }
 interface StationDef { id: StationId; room: RoomId; kind: 'puzzle' | 'bell' | 'presenceBoard' | 'fuses' | 'valve' }
 
-interface Seat { id: SeatId; kind: 'human' | 'bot'; nickname: string; token: string /* símbolo: forma, cor, letra */ }
+interface Seat { id: SeatId; kind: 'human' | 'bot'; nickname: string; badge: number /* símbolo: forma, cor, letra (decidido em 09/12/2026) */ }
 
 interface Task { station: StationId; level: Level; basePoints: number; done: boolean; hintsUsed: number; earned: number; decoy: boolean }
 
@@ -91,7 +91,7 @@ interface Finding { room: RoomId; victim: SeatId }          // sombra ainda não
 type Effect =
   | { kind: 'blackout'; expiresAt: number }
   | { kind: 'doorLock'; door: [RoomId, RoomId]; expiresAt: number }
-  | { kind: 'breakdown'; deadline: number; held: Partial<Record<'attic' | 'garage', { seat: SeatId; since: number }>> }
+  | { kind: 'breakdown'; deadline: number; held: Partial<Record<StationId, { seat: SeatId; since: number }>> }   // chave pela estação da válvula (09/12/2026)
 
 interface Meeting {
   caller: SeatId; reason: 'bell' | 'finding'; findingVictim?: SeatId
@@ -185,8 +185,8 @@ Todas puras, sem I/O, sem `Date`, sem `Math.random`. Aleatoriedade só pelo PRNG
 - `totalPoints(players)`, `pointsFor(task)` (pontos do nível menos desconto de dica, com mínimo de 1).
 - `neighbors(map, room, effects)`: portas livres, considerando `doorLock`. `canScare(state, actor, target, now)`: Traquinas vivo, alvo Morador vivo na mesma sala, descanso e início protegido respeitados.
 - `visiblePeople(state, viewer)`: quem o assento enxerga na própria sala; "alguém" para Moradores durante o Apagão; sombra enxerga como um vivo.
-- `checkWin(state)`: Moradores com `earned === total` ou todos os Traquinas eliminados; Traquinas com `tricksterAlive >= residentAlive`, Pane vencida ou relógio zerado. Ordem de precedência dos testes documentada e testada.
-- `tallyVotes(votes)`: mais votado; empate ou Pular maioria = ninguém.
+- `checkWin(state)`: Moradores com `earned === total` ou todos os Traquinas eliminados; Traquinas com `tricksterAlive >= residentAlive`, Pane vencida ou relógio zerado. Ordem de precedência dos testes documentada e testada (regras, seção 10: todos os Traquinas eliminados, casa 100%, igualdade, Pane, relógio; prazos antes de ações no mesmo ms).
+- `tallyVotes(votes)`: mais votado, com Pular contando como candidato; Pular mais votado ou empate no topo = ninguém.
 - `applyHintCost(task)`, `chooseHintKind(telemetry, puzzleState)` (tabela da seção 6.4 das regras).
 
 **`newGame(config, seed, now)`:** valida o número de pessoas; calcula `tricksterCount`; sorteia papéis, especiais e tarefas; sorteia os tipos de puzzle por estação; todos no Hall; define `protectedUntil` e `partyEndsAt`; devolve estado e evento de início.
