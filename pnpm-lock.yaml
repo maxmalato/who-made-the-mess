@@ -65,9 +65,15 @@ importers:
 
   apps/web:
     dependencies:
+      '@who-made-the-mess/bots':
+        specifier: workspace:*
+        version: link:../../packages/bots
       '@who-made-the-mess/content':
         specifier: workspace:*
         version: link:../../packages/content
+      '@who-made-the-mess/engine':
+        specifier: workspace:*
+        version: link:../../packages/engine
     devDependencies:
       '@axe-core/playwright':
         specifier: ^4.14.1
@@ -98,6 +104,10 @@ importers:
         version: 4.1.12(vite@8.4.1(esbuild@0.28.2)(terser@5.51.4))
 
   packages/bots:
+    dependencies:
+      '@who-made-the-mess/engine':
+        specifier: workspace:*
+        version: link:../engine
     devDependencies:
       fast-check:
         specifier: 'catalog:'
