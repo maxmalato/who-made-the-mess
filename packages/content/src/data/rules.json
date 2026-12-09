@@ -45,6 +45,114 @@
     "maxSameTypePerSeat": 2
   },
   "puzzleTypes": ["wires", "lights", "sliding", "pipes", "sudoku", "sequence", "vault", "words"],
+  "puzzleParams": {
+    "wires": {
+      "easy": {
+        "pairs": 3
+      },
+      "medium": {
+        "pairs": 4
+      },
+      "hard": {
+        "pairs": 5
+      }
+    },
+    "lights": {
+      "easy": {
+        "size": 3,
+        "presses": 2
+      },
+      "medium": {
+        "size": 4,
+        "presses": 4
+      },
+      "hard": {
+        "size": 5,
+        "presses": 6
+      }
+    },
+    "sliding": {
+      "easy": {
+        "size": 3,
+        "scramble": 8
+      },
+      "medium": {
+        "size": 3,
+        "scramble": 20
+      },
+      "hard": {
+        "size": 4,
+        "scramble": 24
+      }
+    },
+    "pipes": {
+      "easy": {
+        "size": 3
+      },
+      "medium": {
+        "size": 4
+      },
+      "hard": {
+        "size": 5
+      }
+    },
+    "sudoku": {
+      "easy": {
+        "size": 4,
+        "boxRows": 2,
+        "boxCols": 2,
+        "givens": 8
+      },
+      "medium": {
+        "size": 6,
+        "boxRows": 2,
+        "boxCols": 3,
+        "givens": 20
+      },
+      "hard": {
+        "size": 6,
+        "boxRows": 2,
+        "boxCols": 3,
+        "givens": 14
+      }
+    },
+    "sequence": {
+      "easy": {
+        "pads": 4,
+        "steps": 4
+      },
+      "medium": {
+        "pads": 4,
+        "steps": 6
+      },
+      "hard": {
+        "pads": 4,
+        "steps": 8
+      }
+    },
+    "vault": {
+      "easy": {
+        "digits": 3
+      },
+      "medium": {
+        "digits": 4
+      },
+      "hard": {
+        "digits": 5
+      }
+    },
+    "words": {
+      "easy": {
+        "letters": 4
+      },
+      "medium": {
+        "letters": 5
+      },
+      "hard": {
+        "letters": 6
+      }
+    }
+  },
   "points": {
     "easy": 1,
     "medium": 2,

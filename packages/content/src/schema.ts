@@ -24,6 +24,32 @@ const doorSchema = z
   .tuple([roomId, roomId])
   .refine(([a, b]) => a < b, 'A porta deve ter as salas em ordem alfabética e diferentes.')
 
+/** Parâmetros de um tipo nos três níveis, com limites que o gerador aguenta. */
+const levels = <T extends z.ZodType>(shape: T) =>
+  z.object({ easy: shape, medium: shape, hard: shape })
+const between = (min: number, max: number) => z.number().int().min(min).max(max)
+const sudokuLevel = z
+  .object({
+    size: between(4, 9),
+    boxRows: between(1, 9),
+    boxCols: between(1, 9),
+    givens: between(0, 81),
+  })
+  .refine((p) => p.boxRows * p.boxCols === p.size, 'Sudoku: caixa deve ter size casas.')
+  .refine((p) => p.givens < p.size * p.size, 'Sudoku: dados demais.')
+
+export const puzzleParamsSchema = z.object({
+  wires: levels(z.object({ pairs: between(2, 8) })),
+  lights: levels(z.object({ size: between(2, 6), presses: between(1, 36) })),
+  // O solucionador do Deslizante (IDA*) tem limite de busca: até 4×4.
+  sliding: levels(z.object({ size: between(2, 4), scramble: between(1, 60) })),
+  pipes: levels(z.object({ size: between(2, 7) })),
+  sudoku: levels(sudokuLevel),
+  sequence: levels(z.object({ pads: between(2, 9), steps: between(1, 16) })),
+  vault: levels(z.object({ digits: between(1, 8) })),
+  words: levels(z.object({ letters: between(3, 8) })),
+})
+
 export const mansionMapSchema: z.ZodType<MansionMap> = z
   .object({
     rooms: z.array(
@@ -99,6 +125,7 @@ export const rulesDataSchema: z.ZodType<RulesData> = z
         z.enum(['wires', 'lights', 'sliding', 'pipes', 'sudoku', 'sequence', 'vault', 'words']),
       )
       .min(1),
+    puzzleParams: puzzleParamsSchema,
     points: z.object({
       easy: z.number().int().positive(),
       medium: z.number().int().positive(),
@@ -169,5 +196,31 @@ export const rulesDataSchema: z.ZodType<RulesData> = z
     const phraseIds = rules.chat.phrases.map((p) => p.id)
     if (new Set(phraseIds).size !== phraseIds.length) {
       ctx.addIssue({ code: 'custom', message: 'Frase pronta repetida.' })
+    }
+  })
+
+/**
+ * Lista curada de Palavras (spec, seção 6): por número de letras, só A a Z maiúsculas (sem
+ * acento nem cedilha), sem repetir e sem duas palavras anagramas (a resposta é única).
+ */
+export const wordListSchema = z
+  .record(z.string().regex(/^[0-9]+$/), z.array(z.string().regex(/^[A-Z]+$/)).min(1))
+  .superRefine((list, ctx) => {
+    for (const [length, words] of Object.entries(list)) {
+      const seen = new Map<string, string>()
+      for (const word of words) {
+        if (word.length !== Number(length)) {
+          ctx.addIssue({ code: 'custom', message: `"${word}" não tem ${length} letras.` })
+        }
+        if (new Set(word).size === 1) {
+          ctx.addIssue({ code: 'custom', message: `"${word}" tem uma letra só.` })
+        }
+        const key = [...word].sort().join('')
+        const other = seen.get(key)
+        if (other !== undefined) {
+          ctx.addIssue({ code: 'custom', message: `"${other}" e "${word}" são anagramas.` })
+        }
+        seen.set(key, word)
+      }
     }
   })

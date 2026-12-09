@@ -73,6 +73,8 @@ export interface RulesData {
     maxSameTypePerSeat: number
   }
   puzzleTypes: PuzzleType[]
+  /** Parâmetros de cada tipo em cada nível (tamanhos, quantidades). */
+  puzzleParams: Record<PuzzleType, Record<Level, Readonly<Record<string, number>>>>
   points: Record<Level, number>
   hints: {
     freeCount: number

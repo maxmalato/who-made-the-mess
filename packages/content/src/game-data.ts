@@ -2,7 +2,8 @@
 import type { GameData } from '@who-made-the-mess/engine'
 import mansionJson from './data/mansion.json' with { type: 'json' }
 import rulesJson from './data/rules.json' with { type: 'json' }
-import { mansionMapSchema, rulesDataSchema } from './schema.ts'
+import wordsJson from './data/words.json' with { type: 'json' }
+import { mansionMapSchema, rulesDataSchema, wordListSchema } from './schema.ts'
 
 /** Valida dados arbitrários. Lança um erro do Zod com a lista de problemas. */
 export function parseGameData(input: { rules: unknown; map: unknown }): GameData {
@@ -11,3 +12,6 @@ export function parseGameData(input: { rules: unknown; map: unknown }): GameData
 
 /** Dados oficiais da v1 (A Mansão), já validados. */
 export const gameData: GameData = parseGameData({ rules: rulesJson, map: mansionJson })
+
+/** Palavras do puzzle Palavras, por número de letras (lista curada, validada). */
+export const wordList: Readonly<Record<string, readonly string[]>> = wordListSchema.parse(wordsJson)
