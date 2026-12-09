@@ -4,7 +4,7 @@ import type { GameEvent } from './api.ts'
 import { allStations } from './map.ts'
 import { Draft } from './ops.ts'
 import type { GameState, Player, PuzzleRecord } from './types.ts'
-import { clone } from './util.ts'
+import { cloneState } from './util.ts'
 
 interface Due {
   at: number
@@ -157,7 +157,7 @@ export function advance(
   state: GameState,
   now: number,
 ): { ok: true; state: GameState; events: GameEvent[] } {
-  const d = new Draft(clone(state))
+  const d = new Draft(cloneState(state))
   runDue(d, now)
   return { ok: true, state: d.s, events: d.events }
 }

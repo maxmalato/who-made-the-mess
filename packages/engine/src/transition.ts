@@ -26,7 +26,7 @@ import type {
   StationKind,
   Task,
 } from './types.ts'
-import { clone } from './util.ts'
+import { cloneState } from './util.ts'
 
 const ROOM_IDS: readonly RoomId[] = [
   'attic',
@@ -63,7 +63,7 @@ export function sanitizeChatText(text: string): string {
 export function transition(state: GameState, seat: SeatId, action: Action, ctx: Ctx): Result {
   if (ctx.now < state.now) return { ok: false, reason: 'clock-backwards' }
   if (!state.players[seat]) return { ok: false, reason: 'unknown-seat' }
-  const d = new Draft(clone(state))
+  const d = new Draft(cloneState(state))
   runDue(d, ctx.now)
   try {
     need(d.s.phase !== 'finished', 'game-finished')
