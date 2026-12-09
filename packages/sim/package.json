@@ -10,7 +10,13 @@
   },
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "puzzle:report": "node src/puzzle-report-cli.mjs"
+  },
+  "dependencies": {
+    "@who-made-the-mess/content": "workspace:*",
+    "@who-made-the-mess/engine": "workspace:*",
+    "@who-made-the-mess/puzzles": "workspace:*"
   },
   "devDependencies": {
     "typescript": "catalog:",

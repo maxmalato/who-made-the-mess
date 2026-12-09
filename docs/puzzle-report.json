@@ -1,0 +1,671 @@
+{
+  "seeds": 2000,
+  "rows": [
+    {
+      "type": "wires",
+      "level": "easy",
+      "params": {
+        "pairs": 3
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 3,
+        "p90": 3,
+        "max": 3
+      },
+      "estimatedS": {
+        "median": 13.8,
+        "p90": 13.8
+      },
+      "targetS": 20,
+      "generateMs": {
+        "p95": 0.01,
+        "max": 3.19
+      },
+      "solveMs": {
+        "p95": 0,
+        "max": 0.31
+      }
+    },
+    {
+      "type": "wires",
+      "level": "medium",
+      "params": {
+        "pairs": 4
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 4,
+        "p90": 4,
+        "max": 4
+      },
+      "estimatedS": {
+        "median": 17,
+        "p90": 17
+      },
+      "targetS": 40,
+      "generateMs": {
+        "p95": 0,
+        "max": 0.45
+      },
+      "solveMs": {
+        "p95": 0,
+        "max": 0.3
+      }
+    },
+    {
+      "type": "wires",
+      "level": "hard",
+      "params": {
+        "pairs": 5
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 5,
+        "p90": 5,
+        "max": 5
+      },
+      "estimatedS": {
+        "median": 20.3,
+        "p90": 20.3
+      },
+      "targetS": 60,
+      "generateMs": {
+        "p95": 0,
+        "max": 0.04
+      },
+      "solveMs": {
+        "p95": 0,
+        "max": 0.8
+      }
+    },
+    {
+      "type": "lights",
+      "level": "easy",
+      "params": {
+        "size": 3,
+        "presses": 2
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 2,
+        "p90": 2,
+        "max": 2
+      },
+      "estimatedS": {
+        "median": 17,
+        "p90": 17
+      },
+      "targetS": 20,
+      "generateMs": {
+        "p95": 0,
+        "max": 0.35
+      },
+      "solveMs": {
+        "p95": 0.04,
+        "max": 0.43
+      }
+    },
+    {
+      "type": "lights",
+      "level": "medium",
+      "params": {
+        "size": 4,
+        "presses": 4
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 4,
+        "p90": 4,
+        "max": 4
+      },
+      "estimatedS": {
+        "median": 29,
+        "p90": 29
+      },
+      "targetS": 40,
+      "generateMs": {
+        "p95": 0,
+        "max": 0.14
+      },
+      "solveMs": {
+        "p95": 0.08,
+        "max": 0.37
+      }
+    },
+    {
+      "type": "lights",
+      "level": "hard",
+      "params": {
+        "size": 5,
+        "presses": 6
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 6,
+        "p90": 6,
+        "max": 6
+      },
+      "estimatedS": {
+        "median": 41,
+        "p90": 41
+      },
+      "targetS": 60,
+      "generateMs": {
+        "p95": 0,
+        "max": 0.13
+      },
+      "solveMs": {
+        "p95": 0.18,
+        "max": 0.4
+      }
+    },
+    {
+      "type": "sliding",
+      "level": "easy",
+      "params": {
+        "size": 3,
+        "scramble": 8
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 8,
+        "p90": 8,
+        "max": 8
+      },
+      "estimatedS": {
+        "median": 23.2,
+        "p90": 23.2
+      },
+      "targetS": 20,
+      "generateMs": {
+        "p95": 0,
+        "max": 0.5
+      },
+      "solveMs": {
+        "p95": 0.03,
+        "max": 0.31
+      }
+    },
+    {
+      "type": "sliding",
+      "level": "medium",
+      "params": {
+        "size": 3,
+        "scramble": 20
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 18,
+        "p90": 20,
+        "max": 20
+      },
+      "estimatedS": {
+        "median": 47.2,
+        "p90": 52
+      },
+      "targetS": 40,
+      "generateMs": {
+        "p95": 0.01,
+        "max": 0.47
+      },
+      "solveMs": {
+        "p95": 0.22,
+        "max": 2.32
+      }
+    },
+    {
+      "type": "sliding",
+      "level": "hard",
+      "params": {
+        "size": 4,
+        "scramble": 24
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 22,
+        "p90": 24,
+        "max": 24
+      },
+      "estimatedS": {
+        "median": 56.8,
+        "p90": 61.6
+      },
+      "targetS": 60,
+      "generateMs": {
+        "p95": 0.01,
+        "max": 0.32
+      },
+      "solveMs": {
+        "p95": 0.9,
+        "max": 6.76
+      }
+    },
+    {
+      "type": "pipes",
+      "level": "easy",
+      "params": {
+        "size": 3
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 5,
+        "p90": 10,
+        "max": 17
+      },
+      "estimatedS": {
+        "median": 16.3,
+        "p90": 27.5
+      },
+      "targetS": 20,
+      "generateMs": {
+        "p95": 0.03,
+        "max": 1.34
+      },
+      "solveMs": {
+        "p95": 0.04,
+        "max": 3.45
+      }
+    },
+    {
+      "type": "pipes",
+      "level": "medium",
+      "params": {
+        "size": 4
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 8,
+        "p90": 14,
+        "max": 23
+      },
+      "estimatedS": {
+        "median": 23,
+        "p90": 36.5
+      },
+      "targetS": 40,
+      "generateMs": {
+        "p95": 0.1,
+        "max": 1.27
+      },
+      "solveMs": {
+        "p95": 0.16,
+        "max": 3.1
+      }
+    },
+    {
+      "type": "pipes",
+      "level": "hard",
+      "params": {
+        "size": 5
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 10,
+        "p90": 16,
+        "max": 27
+      },
+      "estimatedS": {
+        "median": 27.5,
+        "p90": 41
+      },
+      "targetS": 60,
+      "generateMs": {
+        "p95": 1.17,
+        "max": 21.24
+      },
+      "solveMs": {
+        "p95": 1.94,
+        "max": 16.35
+      }
+    },
+    {
+      "type": "sudoku",
+      "level": "easy",
+      "params": {
+        "size": 4,
+        "boxRows": 2,
+        "boxCols": 2,
+        "givens": 8
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 8,
+        "p90": 8,
+        "max": 8
+      },
+      "estimatedS": {
+        "median": 38.6,
+        "p90": 38.6
+      },
+      "targetS": 20,
+      "generateMs": {
+        "p95": 0.34,
+        "max": 3.42
+      },
+      "solveMs": {
+        "p95": 0.07,
+        "max": 2.58
+      }
+    },
+    {
+      "type": "sudoku",
+      "level": "medium",
+      "params": {
+        "size": 6,
+        "boxRows": 2,
+        "boxCols": 3,
+        "givens": 20
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 16,
+        "p90": 16,
+        "max": 16
+      },
+      "estimatedS": {
+        "median": 72.2,
+        "p90": 72.2
+      },
+      "targetS": 40,
+      "generateMs": {
+        "p95": 2.25,
+        "max": 5.48
+      },
+      "solveMs": {
+        "p95": 0.45,
+        "max": 3.29
+      }
+    },
+    {
+      "type": "sudoku",
+      "level": "hard",
+      "params": {
+        "size": 6,
+        "boxRows": 2,
+        "boxCols": 3,
+        "givens": 14
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 22,
+        "p90": 22,
+        "max": 22
+      },
+      "estimatedS": {
+        "median": 97.4,
+        "p90": 97.4
+      },
+      "targetS": 60,
+      "generateMs": {
+        "p95": 4.44,
+        "max": 10.62
+      },
+      "solveMs": {
+        "p95": 0.68,
+        "max": 3.22
+      }
+    },
+    {
+      "type": "sequence",
+      "level": "easy",
+      "params": {
+        "pads": 4,
+        "steps": 4
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 4,
+        "p90": 4,
+        "max": 4
+      },
+      "estimatedS": {
+        "median": 9.8,
+        "p90": 9.8
+      },
+      "targetS": 20,
+      "generateMs": {
+        "p95": 0,
+        "max": 0.21
+      },
+      "solveMs": {
+        "p95": 0,
+        "max": 0.64
+      }
+    },
+    {
+      "type": "sequence",
+      "level": "medium",
+      "params": {
+        "pads": 4,
+        "steps": 6
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 6,
+        "p90": 6,
+        "max": 6
+      },
+      "estimatedS": {
+        "median": 13.7,
+        "p90": 13.7
+      },
+      "targetS": 40,
+      "generateMs": {
+        "p95": 0,
+        "max": 0.5
+      },
+      "solveMs": {
+        "p95": 0,
+        "max": 0.09
+      }
+    },
+    {
+      "type": "sequence",
+      "level": "hard",
+      "params": {
+        "pads": 4,
+        "steps": 8
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 8,
+        "p90": 8,
+        "max": 8
+      },
+      "estimatedS": {
+        "median": 17.6,
+        "p90": 17.6
+      },
+      "targetS": 60,
+      "generateMs": {
+        "p95": 0,
+        "max": 0.7
+      },
+      "solveMs": {
+        "p95": 0,
+        "max": 0.03
+      }
+    },
+    {
+      "type": "vault",
+      "level": "easy",
+      "params": {
+        "digits": 3
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 4,
+        "p90": 4,
+        "max": 4
+      },
+      "estimatedS": {
+        "median": 42.2,
+        "p90": 42.2
+      },
+      "targetS": 20,
+      "generateMs": {
+        "p95": 0,
+        "max": 0.31
+      },
+      "solveMs": {
+        "p95": 0.01,
+        "max": 1.6
+      }
+    },
+    {
+      "type": "vault",
+      "level": "medium",
+      "params": {
+        "digits": 4
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 4,
+        "p90": 4,
+        "max": 4
+      },
+      "estimatedS": {
+        "median": 42.2,
+        "p90": 42.2
+      },
+      "targetS": 40,
+      "generateMs": {
+        "p95": 0,
+        "max": 0.1
+      },
+      "solveMs": {
+        "p95": 0.01,
+        "max": 0.57
+      }
+    },
+    {
+      "type": "vault",
+      "level": "hard",
+      "params": {
+        "digits": 5
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 4,
+        "p90": 4,
+        "max": 4
+      },
+      "estimatedS": {
+        "median": 42.2,
+        "p90": 42.2
+      },
+      "targetS": 60,
+      "generateMs": {
+        "p95": 0,
+        "max": 0.27
+      },
+      "solveMs": {
+        "p95": 0.01,
+        "max": 0.66
+      }
+    },
+    {
+      "type": "words",
+      "level": "easy",
+      "params": {
+        "letters": 4
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 2,
+        "p90": 3,
+        "max": 4
+      },
+      "estimatedS": {
+        "median": 23.2,
+        "p90": 32.8
+      },
+      "targetS": 20,
+      "generateMs": {
+        "p95": 0,
+        "max": 0.37
+      },
+      "solveMs": {
+        "p95": 0.02,
+        "max": 2.47
+      }
+    },
+    {
+      "type": "words",
+      "level": "medium",
+      "params": {
+        "letters": 5
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 3,
+        "p90": 4,
+        "max": 5
+      },
+      "estimatedS": {
+        "median": 32.8,
+        "p90": 42.4
+      },
+      "targetS": 40,
+      "generateMs": {
+        "p95": 0,
+        "max": 0.19
+      },
+      "solveMs": {
+        "p95": 0.02,
+        "max": 0.63
+      }
+    },
+    {
+      "type": "words",
+      "level": "hard",
+      "params": {
+        "letters": 6
+      },
+      "seeds": 2000,
+      "failures": 0,
+      "steps": {
+        "median": 3,
+        "p90": 4,
+        "max": 6
+      },
+      "estimatedS": {
+        "median": 32.8,
+        "p90": 42.4
+      },
+      "targetS": 60,
+      "generateMs": {
+        "p95": 0,
+        "max": 0.14
+      },
+      "solveMs": {
+        "p95": 0.02,
+        "max": 1.08
+      }
+    }
+  ]
+}
