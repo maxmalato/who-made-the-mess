@@ -4,9 +4,9 @@
   import { gameData, type Locale } from '@who-made-the-mess/content'
   import { LanConnection } from './connection.svelte.ts'
   import { defaultOptions } from './host.ts'
-  import { makeText } from './text.ts'
+  import { makeText } from '../game/text.ts'
   import Controls from './ui/Controls.svelte'
-  import Table from './ui/Table.svelte'
+  import TableScreen from '../ui/table/TableScreen.svelte'
   import './style.css'
 
   let { locale }: { locale: Locale } = $props()
@@ -31,7 +31,7 @@
   />
   {#if conn.lobby}
     <h2>Assentos</h2>
-    <ul class="seats">
+    <ul class="seats sb-ui">
       {#each conn.lobby.seats as s (s.seat)}
         <li>
           {s.nickname}:
@@ -55,7 +55,7 @@
     </p>
   {/if}
   {#if conn.lobby?.started}
-    <Table {conn} {tx} />
+    <div class="tv"><TableScreen {conn} {tx} /></div>
   {/if}
 </main>
 
@@ -76,5 +76,14 @@
   }
   .note {
     color: #b9c0ee;
+  }
+  .tv {
+    width: 100%;
+    max-width: 1280px;
+    height: min(720px, 56vw);
+    margin-bottom: 16px;
+    border: 3px solid #4a5496;
+    border-radius: 12px;
+    overflow: hidden;
   }
 </style>

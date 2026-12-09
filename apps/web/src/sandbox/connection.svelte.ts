@@ -1,55 +1,9 @@
 // Conexões das telas do sandbox: local (mesmo navegador) ou em rede local (canal do Vite).
 // As telas só leem `update` (a visão filtrada que o anfitrião mandou) e enviam ações.
-import type { Action, GameEvent, RejectReason, SeatId, Viewer } from '@who-made-the-mess/engine'
-import type { SandboxHost, SandboxOptions, Update } from './host.ts'
+import type { Action, RejectReason, SeatId, Viewer } from '@who-made-the-mess/engine'
+import { Connection, type Update } from '../game/connection.svelte.ts'
+import type { SandboxHost, SandboxOptions } from './host.ts'
 import { LAN_EVENT, type LanRequest, type Lobby } from './lan.ts'
-
-/** Tempo real, atualizado 5 vezes por segundo, para as contagens regressivas. */
-export const ticker = $state({ real: performance.now() })
-setInterval(() => {
-  ticker.real = performance.now()
-}, 200)
-
-export interface LogEntry {
-  id: number
-  event: GameEvent
-}
-
-const LOG_SIZE = 30
-
-export abstract class Connection {
-  update = $state<Update | null>(null)
-  reject = $state<{ reason: RejectReason; real: number } | null>(null)
-  log = $state<LogEntry[]>([])
-  private receivedAt = 0
-  private nextLogId = 1
-
-  abstract act(action: Action): void
-
-  /** Instante de jogo estimado agora (o relógio do anfitrião, extrapolado). */
-  now(): number {
-    const u = this.update
-    if (!u) return 0
-    const c = u.clock
-    if (c.paused) return c.now
-    return Math.floor(c.now + Math.max(0, ticker.real - this.receivedAt) * c.speed)
-  }
-
-  receive(update: Update): void {
-    const restarted = this.update !== null && update.view.now < this.update.view.now
-    this.update = update
-    this.receivedAt = performance.now()
-    if (restarted) this.log = []
-    if (update.events.length > 0) {
-      const entries = update.events.map((event) => ({ id: this.nextLogId++, event }))
-      this.log = [...entries.reverse(), ...this.log].slice(0, LOG_SIZE)
-    }
-  }
-
-  rejected(reason: RejectReason): void {
-    this.reject = { reason, real: performance.now() }
-  }
-}
 
 /** Tela ligada direto a um anfitrião no mesmo navegador (página do sandbox). */
 export class LocalConnection extends Connection {
@@ -109,7 +63,11 @@ export class LanConnection extends Connection {
     hot.on(LAN_EVENT.update, (update: Update) => this.receive(update))
     hot.on(LAN_EVENT.rejected, (data: { reason: RejectReason }) => this.rejected(data.reason))
     // Ao reconectar (servidor reiniciado ou Wi-Fi), pede o assento de novo.
-    hot.on('vite:ws:connect', () => this.hello())
+    hot.on('vite:ws:connect', () => {
+      this.online = true
+      this.hello()
+    })
+    hot.on('vite:ws:disconnect', () => (this.online = false))
     this.hello()
   }
 

@@ -3,8 +3,8 @@
   // própria visão (o servidor do sandbox filtra com viewFor e eventsFor).
   import type { Locale } from '@who-made-the-mess/content'
   import { LanConnection } from './connection.svelte.ts'
-  import { makeText } from './text.ts'
-  import Phone from './ui/Phone.svelte'
+  import { makeText } from '../game/text.ts'
+  import PhoneScreen from '../ui/phone/PhoneScreen.svelte'
   import './style.css'
 
   let { locale }: { locale: Locale } = $props()
@@ -16,10 +16,10 @@
 <main class="sandbox">
   {#if you && you !== 'table'}
     <h1 class="sr-only">{tx.t('appName')}</h1>
-    <Phone {conn} {tx} />
+    <div class="full"><PhoneScreen {conn} {tx} haptics /></div>
   {:else if conn.lobby}
     <h1>Escolha o seu assento</h1>
-    <div class="seats">
+    <div class="seats sb-ui">
       {#each conn.lobby.seats as s (s.seat)}
         <button class="primary" disabled={s.claimed} onclick={() => conn.claim(s.seat)}>
           {s.nickname}{s.claimed ? ' (ocupado)' : ''}
@@ -42,6 +42,11 @@
   }
   .sandbox {
     padding: 8px;
+  }
+  .full {
+    height: 100vh;
+    height: 100dvh;
+    margin: -8px;
   }
   .seats {
     display: flex;

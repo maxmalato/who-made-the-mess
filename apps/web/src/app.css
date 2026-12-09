@@ -1,17 +1,41 @@
-/* Base visual provisória (tokens da spec, seção 11.1). As fontes Fredoka e Nunito
-   serão hospedadas junto do app na Etapa 5. */
+/* Base visual (spec, seção 11.1). Tokens dos mockups em variáveis; peças em SVG.
+   Para Smart TVs antigas (tela da mesa), evite `gap` em flexbox, `inset`, `aspect-ratio`,
+   `:is()` e `clip-path` (spec, seção 2): aqui o espaçamento usa margens.
+   Fontes: Fredoka (títulos) e Nunito (texto) serão hospedadas junto do app quando aprovadas;
+   até lá vale a lista de fontes do sistema (nada é baixado de terceiros). */
+:root {
+  --bg: #161a33;
+  --panel: #232a52;
+  --panel-2: #2e3768;
+  --border: #4a5496;
+  --door: #7c87d6;
+  --accent-2: #5ed3f3;
+  --text: #fff4dc;
+  --text-2: #d9ddfb;
+  --text-3: #b9c0ee;
+  --yellow: #ffc857;
+  --green: #7be0a4;
+  --alarm: #ff7a59;
+  --pink: #f472b6;
+  --easy: #7be0a4;
+  --medium: #5ed3f3;
+  --hard: #ff8a7a;
+  --ink: #161a33;
+  --cream: #fff4dc;
+  --cream-2: #e9dfc0;
+  --radius: 20px;
+  --font-title: Fredoka, 'Trebuchet MS', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-text: Nunito, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
 html,
 body {
   margin: 0;
-  background: #161a33;
-  color: #fff4dc;
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
-  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 *,
@@ -20,9 +44,129 @@ body {
   box-sizing: border-box;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-title);
+  line-height: 1.15;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
 :focus-visible {
-  outline: 3px solid #5ed3f3;
+  outline: 3px solid var(--accent-2);
   outline-offset: 2px;
+}
+
+/* ---------- Peças comuns ---------- */
+
+.btn {
+  display: inline-block;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 3px solid var(--door);
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.btn-primary {
+  min-height: 56px;
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 1.2rem;
+}
+.btn-danger {
+  border-color: var(--pink);
+  background: var(--pink);
+  color: var(--ink);
+}
+.btn-ghost {
+  border-style: dashed;
+  border-color: var(--border);
+  background: transparent;
+  color: var(--text-3);
+}
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+.card {
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.card + .card {
+  margin-top: 12px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px 4px 6px;
+  border-radius: 999px;
+  background: var(--panel);
+  font-weight: 800;
+}
+.pill > * + * {
+  margin-left: 8px;
+}
+
+.muted {
+  color: var(--text-3);
+}
+.label {
+  color: var(--yellow);
+  font-family: var(--font-title);
+  font-weight: 700;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.bar {
+  height: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--panel-2);
+}
+.bar > .fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--green);
+  transition: width 0.4s ease;
+}
+
+ul.plain,
+ol.plain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

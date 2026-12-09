@@ -29,11 +29,10 @@ import {
   type RejectReason,
   type RngState,
   type SeatId,
-  type SeatView,
-  type TableView,
   type Viewer,
 } from '@who-made-the-mess/engine'
 import { createPuzzleRegistry } from '@who-made-the-mess/puzzles'
+import type { ClockState, Update } from '../game/connection.svelte.ts'
 
 /** Nomes fictícios para os assentos do sandbox (CLAUDE.md, dados de exemplo). */
 export const SANDBOX_NAMES = [
@@ -77,20 +76,7 @@ export function defaultOptions(data: GameData): SandboxOptions {
   }
 }
 
-export interface ClockState {
-  /** Instante do jogo no momento do envio. */
-  now: number
-  speed: number
-  paused: boolean
-}
-
-export interface Update {
-  view: TableView | SeatView
-  events: GameEvent[]
-  clock: ClockState
-  bot: boolean
-  options: SandboxOptions
-}
+export type { ClockState, Update } from '../game/connection.svelte.ts'
 
 /** Relógio e temporizador reais, injetáveis para teste. */
 export interface Timers {
@@ -252,7 +238,7 @@ export class SandboxHost {
       events: eventsFor(events, viewer),
       clock: this.clockState(),
       bot: viewer !== 'table' && this.bots.has(viewer),
-      options: this.options,
+      settings: { chatMode: this.options.chatMode, hostSeat: this.state.config.hostSeat },
     }
   }
 

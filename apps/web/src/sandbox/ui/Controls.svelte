@@ -19,7 +19,7 @@
   const seconds = (ms: number): number => Math.round(ms / 1000)
 </script>
 
-<section class="controls" aria-label="Controles do sandbox">
+<section class="controls sb-ui" aria-label="Controles do sandbox">
   <div class="row">
     <label>Assentos <input type="number" {min} {max} bind:value={options.seats} /></label>
     <label>Semente <input type="number" min="1" bind:value={options.seed} /></label>

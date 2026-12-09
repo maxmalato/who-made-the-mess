@@ -7,10 +7,10 @@
   import { onDestroy } from 'svelte'
   import { LocalConnection } from './connection.svelte.ts'
   import { SandboxHost, defaultOptions, type ClockState } from './host.ts'
-  import { makeText } from './text.ts'
+  import { makeText } from '../game/text.ts'
   import Controls from './ui/Controls.svelte'
-  import Phone from './ui/Phone.svelte'
-  import Table from './ui/Table.svelte'
+  import PhoneScreen from '../ui/phone/PhoneScreen.svelte'
+  import TableScreen from '../ui/table/TableScreen.svelte'
   import './style.css'
 
   let { locale }: { locale: Locale } = $props()
@@ -66,21 +66,22 @@
   {#key game}
     {#if table}
       <h2>Mesa</h2>
-      <Table conn={table} {tx} />
+      <div class="tv"><TableScreen conn={table} {tx} /></div>
       <h2>Celulares</h2>
       <div class="phones">
         {#each phones as p (p.seat)}
-          <div class="slot">
-            <label class="botswitch">
+          {@const nick = host.state?.config.seats.find((x) => x.id === p.seat)?.nickname ?? p.seat}
+          <section class="slot" aria-label="Celular de {nick}" data-seat={p.seat}>
+            <label class="botswitch sb-ui">
               <input
                 type="checkbox"
                 checked={p.bot}
                 onchange={(e) => host.setBot(p.seat, e.currentTarget.checked)}
               />
-              bot joga este assento
+              bot joga este assento ({nick})
             </label>
-            <Phone conn={p.conn} {tx} />
-          </div>
+            <div class="frame"><PhoneScreen conn={p.conn} {tx} /></div>
+          </section>
         {/each}
       </div>
     {/if}
@@ -107,12 +108,27 @@
     align-items: flex-start;
   }
   .slot {
-    width: 380px;
-    margin: 0 12px 12px 0;
+    width: 390px;
+    margin: 0 16px 16px 0;
+  }
+  .frame {
+    height: 780px;
+    overflow: hidden;
+    border: 3px solid #4a5496;
+    border-radius: 28px;
   }
   .botswitch {
     display: block;
     margin-bottom: 4px;
     color: #b9c0ee;
+  }
+  .tv {
+    width: 100%;
+    max-width: 1280px;
+    height: min(720px, 56vw);
+    margin-bottom: 16px;
+    border: 3px solid #4a5496;
+    border-radius: 12px;
+    overflow: hidden;
   }
 </style>

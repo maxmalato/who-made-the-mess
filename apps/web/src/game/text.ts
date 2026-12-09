@@ -1,4 +1,4 @@
-// Atalhos de texto das telas do sandbox. Todo texto do jogo vem do i18n do `content`.
+// Atalhos de texto das telas. Todo texto do jogo vem do i18n do `content`.
 import { t, tf, type Locale, type MessageKey } from '@who-made-the-mess/content'
 import type {
   ChatMessage,
@@ -35,7 +35,11 @@ export function makeText(locale: Locale) {
     levelPoints: (l: Level, n: number): string => `${k(`level.${l}`)} · ${points(n)}`,
     puzzle: (p: PuzzleType): string => k(`puzzle.${p}`),
     /** Frase pronta com os marcadores trocados por reticências (rótulo do seletor). */
-    phraseLabel: (id: string): string => k(`phrase.${id}`).replace(/\{\w+\}/g, '…'),
+    // "Vi {seat} {inRoom}." vira "Vi …" (o botão abre a escolha dos complementos).
+    phraseLabel: (id: string): string =>
+      k(`phrase.${id}`)
+        .replace(/(\{\w+\}[\s.]*)+/g, '… ')
+        .trim(),
     prank: (p: PrankType): string => k(`prank.${p}`),
     side: (s: Side): string => k(`side.${s}`),
     special: (s: SpecialRole): string => k(`special.${s}`),
@@ -52,6 +56,32 @@ export function nameOf(view: PublicView, seat: SeatId | null): string {
 /** Segundos inteiros que faltam (nunca negativo). */
 export function secondsLeft(until: number, now: number): number {
   return Math.max(0, Math.ceil((until - now) / 1000))
+}
+
+/** Relógio da festa com dois dígitos nos minutos ("07:12"). */
+export function partyClockText(ms: number): string {
+  const total = Math.max(0, Math.ceil(ms / 1000))
+  const m = Math.floor(total / 60)
+  const s = total % 60
+  return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`
+}
+
+/** Festa que falta agora (o relógio só anda durante o jogo). */
+export function partyRemaining(view: PublicView, now: number): number {
+  return view.phase === 'playing'
+    ? Math.max(0, view.partyRemainingMs - (now - view.now))
+    : view.partyRemainingMs
+}
+
+/** Porcentagem inteira da casa arrumada. */
+export function housePercent(view: PublicView): number {
+  const { earned, total } = view.houseProgress
+  return total > 0 ? Math.floor((100 * earned) / total) : 0
+}
+
+/** Ficha de um assento (pela lista pública). */
+export function badgeOf(view: PublicView, seat: SeatId | null): number {
+  return view.roster.find((r) => r.seat === seat)?.badge ?? 0
 }
 
 export function clockText(ms: number): string {
