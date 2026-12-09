@@ -154,4 +154,5 @@ export const words: PuzzleDef<WordsInst, WordsView, WordsState, WordsMove> = {
       st.revealed[i] === null && !st.attempts.some((a) => a.marks[i] === 'ok') ? [i] : [],
     ),
   restart: (_inst, st) => st,
+  local: null,
 }

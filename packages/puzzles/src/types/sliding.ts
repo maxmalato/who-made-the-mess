@@ -142,4 +142,8 @@ export const sliding: PuzzleDef<SlidingInst, SlidingInst, SlidingState, SlidingM
   region: (inst, st) =>
     st.board.flatMap((tile, i) => (tile !== 0 && tile !== solved(inst.size)[i] ? [i] : [])),
   restart: (inst) => ({ board: [...inst.board] }),
+  local: {
+    apply: (view, st, move) => sliding.apply(view, st, move),
+    isSolved: (view, st) => sliding.isSolved(view, st),
+  },
 }

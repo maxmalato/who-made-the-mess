@@ -80,4 +80,8 @@ export const wires: PuzzleDef<WiresInst, WiresInst, WiresState, WiresMove> = {
   restart: (inst, st) => ({
     links: st.links.map((r, i) => (isCorrect(inst, st, i) ? r : null)),
   }),
+  local: {
+    apply: (view, st, move) => wires.apply(view, st, move),
+    isSolved: (view, st) => wires.isSolved(view, st),
+  },
 }

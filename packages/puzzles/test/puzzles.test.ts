@@ -7,6 +7,7 @@ import {
   PUZZLE_DEFS,
   createPuzzleRegistry,
   hasUniqueSolution,
+  localPuzzle,
   type AnyPuzzleDef,
   type PuzzleDeps,
 } from '../src/index.ts'
@@ -74,6 +75,32 @@ describe.each(CASES)('$type ($level)', ({ type, level }) => {
           // Com segredo, o cliente nunca "manda o estado final".
           expect(engine.verify(inst, json(solved))).toBe(false)
         }
+      }),
+      { numRuns: runs(type) },
+    )
+  })
+
+  it('o celular joga só com a parte pública e o servidor confere o resultado', () => {
+    fc.assert(
+      fc.property(seed, (s) => {
+        const engine = registry[type]
+        const inst = engine.generate(level, s, PARAMS[type][level])
+        const view = json(engine.publicView(inst))
+        const local = localPuzzle(type)
+        let st = json(engine.initial(inst))
+        if (engine.kind === 'server-secret') {
+          // Com segredo, o cliente não aplica nada: a próxima tentativa vai ao servidor.
+          const [guess] = local.solve(view, st) ?? []
+          expect(local.move(view, st, guess)).toBeNull()
+          return
+        }
+        for (const move of local.solve(view, st) ?? []) {
+          st = local.move(view, st, json(move))
+          expect(st).not.toBeNull()
+          if (local.isSolved(view, st)) break
+        }
+        expect(local.isSolved(view, st)).toBe(true)
+        expect(engine.verify(inst, json(st))).toBe(true)
       }),
       { numRuns: runs(type) },
     )

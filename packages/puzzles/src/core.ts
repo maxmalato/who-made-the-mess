@@ -49,6 +49,14 @@ export interface PuzzleDef<Inst, View, St, Move> {
   region(inst: Inst, st: St): number[]
   /** Um "ponto bom" para recomeçar. */
   restart(inst: Inst, st: St): St
+  /**
+   * Tipos jogados no cliente: jogar e conferir só com a parte pública (tela e bots).
+   * `null` nos tipos com segredo (cada tentativa vai ao servidor).
+   */
+  readonly local: {
+    apply(view: View, st: St, move: Move): St | null
+    isSolved(view: View, st: St): boolean
+  } | null
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- registro heterogêneo

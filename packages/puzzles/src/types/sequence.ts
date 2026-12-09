@@ -55,4 +55,8 @@ export const sequence: PuzzleDef<SequenceInst, SequenceInst, SequenceState, Sequ
   }),
   region: (_inst, st) => [st.input.length],
   restart: () => ({ input: [] }),
+  local: {
+    apply: (view, st, move) => sequence.apply(view, st, move),
+    isSolved: (view, st) => sequence.isSolved(view, st),
+  },
 }

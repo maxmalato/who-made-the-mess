@@ -53,6 +53,14 @@ function step(size: number, cell: number, dir: number): number | null {
 const openings = (view: PipesView, st: PipesState, cell: number): number =>
   rotate(view.shapes[cell] as number, st.rot[cell] as number)
 
+/** Gira a casa uma vez no sentido horário. */
+function turnCell(view: PipesView, st: PipesState, move: PipesMove): PipesState | null {
+  if (move.cell >= view.size * view.size) return null
+  const rot = st.rot.slice()
+  rot[move.cell] = ((rot[move.cell] as number) + 1) % 4
+  return { rot }
+}
+
 /** A água chega da entrada até a saída? */
 function connected(view: PipesView, st: PipesState): boolean {
   const { size } = view
@@ -192,12 +200,7 @@ export const pipes: PuzzleDef<PipesInst, PipesView, PipesState, PipesMove> = {
     return rot ? { rot } : null
   },
   parseMove: (raw) => (isRecord(raw) && isInt(raw.cell, 0, 99) ? { cell: raw.cell } : null),
-  apply(inst, st, move) {
-    if (move.cell >= inst.size * inst.size) return null
-    const rot = st.rot.slice()
-    rot[move.cell] = ((rot[move.cell] as number) + 1) % 4
-    return { rot }
-  },
+  apply: (inst, st, move) => turnCell(inst, st, move),
   isSolved: (inst, st) => connected(inst, st),
   progress(inst, st) {
     if (connected(inst, st)) return 1
@@ -220,6 +223,7 @@ export const pipes: PuzzleDef<PipesInst, PipesView, PipesState, PipesMove> = {
   },
   region: (inst) => [inst.source * inst.size, inst.sink * inst.size + inst.size - 1],
   restart: (inst) => ({ rot: [...inst.start] }),
+  local: { apply: turnCell, isSolved: connected },
 }
 
 /** A casa `cell` (posição `i` do caminho gerado) já tem as aberturas certas? */

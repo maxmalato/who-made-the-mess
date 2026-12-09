@@ -121,4 +121,8 @@ export const lights: PuzzleDef<LightsInst, LightsInst, LightsState, LightsMove> 
   },
   region: (_inst, st) => st.grid.flatMap((on, i) => (on ? [i] : [])),
   restart: (inst) => ({ grid: [...inst.grid] }),
+  local: {
+    apply: (view, st, move) => lights.apply(view, st, move),
+    isSolved: (view, st) => lights.isSolved(view, st),
+  },
 }

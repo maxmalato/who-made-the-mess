@@ -120,4 +120,5 @@ export const vault: PuzzleDef<VaultInst, VaultView, VaultState, VaultMove> = {
     vaultBounds({ digits: inst.code.length }, st).flatMap(([lo, hi], i) => (lo === hi ? [] : [i])),
   // Nada a limpar: as respostas anteriores continuam valendo.
   restart: (_inst, st) => st,
+  local: null,
 }

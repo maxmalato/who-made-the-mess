@@ -95,6 +95,15 @@ function complete(v: SudokuView, grid: readonly number[]): boolean {
   return grid.every((n, cell) => n !== 0 && peers(v, cell).every((p) => grid[p] !== n))
 }
 
+/** Escreve (ou apaga) um número numa casa que não é dado fixo. */
+function fill(view: SudokuView, st: SudokuState, move: SudokuMove): SudokuState | null {
+  if (move.cell >= view.size * view.size || move.value > view.size) return null
+  if (view.givens[move.cell] !== 0) return null
+  const grid = st.grid.slice()
+  grid[move.cell] = move.value
+  return { grid }
+}
+
 export const sudoku: PuzzleDef<SudokuInst, SudokuView, SudokuState, SudokuMove> = {
   type: 'sudoku',
   kind: 'client-verifiable',
@@ -135,13 +144,7 @@ export const sudoku: PuzzleDef<SudokuInst, SudokuView, SudokuState, SudokuMove> 
     isRecord(raw) && isInt(raw.cell, 0, 99) && isInt(raw.value, 0, 9)
       ? { cell: raw.cell, value: raw.value }
       : null,
-  apply(inst, st, move) {
-    if (move.cell >= inst.size * inst.size || move.value > inst.size) return null
-    if (inst.givens[move.cell] !== 0) return null
-    const grid = st.grid.slice()
-    grid[move.cell] = move.value
-    return { grid }
-  },
+  apply: (inst, st, move) => fill(inst, st, move),
   isSolved: (inst, st) => complete(inst, st.grid),
   progress(inst, st) {
     const open = inst.givens.filter((g) => g === 0).length
@@ -178,4 +181,5 @@ export const sudoku: PuzzleDef<SudokuInst, SudokuView, SudokuState, SudokuMove> 
   restart: (inst, st) => ({
     grid: st.grid.map((n, i) => (n === inst.solution[i] ? n : 0)),
   }),
+  local: { apply: fill, isSolved: (view, st) => complete(view, st.grid) },
 }

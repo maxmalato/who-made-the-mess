@@ -32,6 +32,27 @@ export function createPuzzleRegistry(deps: PuzzleDeps): PuzzleRegistry {
   return Object.fromEntries(entries) as PuzzleRegistry
 }
 
+/** Jogar no cliente (tela e bots): só com a parte pública. Dados opacos, como no motor. */
+export interface LocalPuzzle {
+  /** Nova jogada; `null` se não vale. Tipos com segredo: sempre `null` (vai ao servidor). */
+  move(view: unknown, state: unknown, raw: unknown): unknown
+  isSolved(view: unknown, state: unknown): boolean
+  /** Próximas jogadas do solucionador (nos tipos com segredo, a próxima tentativa coerente). */
+  solve(view: unknown, state: unknown): unknown[] | null
+}
+
+export function localPuzzle(type: PuzzleType): LocalPuzzle {
+  const def: AnyPuzzleDef = PUZZLE_DEFS[type]
+  return {
+    move(view, state, raw) {
+      const move = def.parseMove(raw)
+      return move === null || def.local === null ? null : def.local.apply(view, state, move)
+    },
+    isSolved: (view, state) => def.local?.isSolved(view, state) ?? false,
+    solve: (view, state) => def.solve(view, state),
+  }
+}
+
 export { Rand, toEngine, type AnyPuzzleDef, type PuzzleDef, type PuzzleDeps } from './core.ts'
 export * from './types/lights.ts'
 export * from './types/pipes.ts'
