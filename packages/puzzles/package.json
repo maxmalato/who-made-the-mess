@@ -12,6 +12,9 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
+  "dependencies": {
+    "@who-made-the-mess/engine": "workspace:*"
+  },
   "devDependencies": {
     "fast-check": "catalog:",
     "typescript": "catalog:",
