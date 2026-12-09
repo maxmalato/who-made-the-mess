@@ -85,7 +85,7 @@ E2E local: se o ambiente já tiver um Chromium e não puder baixar navegadores, 
 | Node | 24 LTS no CI (`.nvmrc`), `>=22.12` local | |
 | pnpm | 11 (`packageManager`) | Versões únicas em `catalog:` no `pnpm-workspace.yaml`. O pnpm 11 recusa versões publicadas há menos de 1 dia (`minimumReleaseAge`): **não** adicione exceções; use a versão anterior. Scripts de instalação só para os pacotes em `allowBuilds`. |
 | TypeScript | 6.0 | A 7.x ainda não é aceita pelo typescript-eslint e pelo svelte-check. Rever quando forem compatíveis. |
-| Vitest | 4.1 | A 5.x ainda não é aceita pelo `@cloudflare/vitest-pool-workers` (testes do Worker na Etapa 6). Rever depois. |
+| Vitest | 4.1 | Testes do Worker com `@cloudflare/vitest-plugin` (substituto oficial do `@cloudflare/vitest-pool-workers`, descontinuado), que roda no workerd. Rever a 5.x quando o plugin aceitar. |
 | Svelte 5, Vite 8, vite-plugin-pwa 2 | | SPA sem SvelteKit. Build com alvo `es2017` (Smart TV). |
 | fast-check 4, Playwright, @axe-core/playwright | | |
 | ESLint 10 (flat config, typescript-eslint `strict`, eslint-plugin-svelte), Prettier 3 | | |

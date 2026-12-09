@@ -22,7 +22,7 @@ Os números abertos (pontos por nível, custo da dica, número de Traquinas, dur
 | 3 – Puzzles | Concluída (09/12/2026; escolhas a testar no ponto em aberto 25 das regras) | `v0.4-puzzles` |
 | 4 – Bots e simulação (portão do dono) | Concluída (09/12/2026; aprovada pelo dono; equilíbrio de 5 a 8 assentos no ponto em aberto 26) | `v0.5-sim` |
 | 5 – Telas (mesa e celular, em sandbox) | Concluída (09/12/2026; telas aprovadas pelo dono) | `v0.6-ui` |
-| 6 – Servidor e salas | Em andamento (09/12/2026) | `v0.7-server` |
+| 6 – Servidor e salas | Pronta para revisão (09/12/2026); falta o teste de CPU na Cloudflare (dono do projeto) | `v0.7-server` |
 | 7 – Mesa na TV, PWA e aparelhos | Não iniciada | `v0.8-tv-pwa` |
 | 8 – Acabamento | Não iniciada | `v0.9-polish` |
 | 9 – Partidas reais e publicação | Não iniciada | `v1.0` |
@@ -124,6 +124,8 @@ Como jogar e o que avaliar: [`docs/feel-prototype.md`](feel-prototype.md). Além
 - Proteção contra tentativas de adivinhar o código da sala. Limite de mensagens calibrado para tempo real.
 
 **Pronto quando:** E2E com a mesa e vários celulares (e também só celulares) cobrindo criar sala, entrar, lobby, jogar até o fim, desconexão com bot assumindo e volta, mesa que cai e volta; teste de que ação sem permissão é recusada; teste de que nenhuma mensagem contém papel, posição, tarefas ou descansos alheios, semente ou segredo de puzzle; teste com 12 conexões; medição do uso do plano gratuito registrada; teste na Cloudflare de gerar cada tipo e nível de puzzle dentro do limite de CPU do plano gratuito.
+
+**Feito (09/12/2026, aguardando revisão do dono do projeto):** `packages/protocol` (código de sala, mensagens cliente/servidor com validação), `packages/kit` (`RoomCore` puro e agnóstico de jogo: assentos, tokens só como hash, lobby, início com pelo menos 3 pessoas, queda, bot que assume em 20 s e volta da pessoa, mesa que cai e volta, limite de mensagens) e `apps/server` (Worker que serve o app e as rotas `/api`, Durable Object `Room` por sala, contador de uso `Usage` com "servidor cheio", rate limit por IP). A sala fica acordada só durante a partida, grava nos eventos-chave e a cada 30 s, e tem alarme de segurança e expiração. Cliente web online: início (criar sala como mesa ou celular), entrar por código ou QR, lobby real, partida, reconexão com o token guardado no aparelho, avisos da sala e telas de erro. Testes: kit (Vitest), servidor no workerd (`@cloudflare/vitest-plugin`: fluxo, ação sem permissão recusada, vazamento nos dois modos, bot assume, substituição de conexão, limite, expiração, gravação e servidor cheio) e E2E online com `wrangler dev` (partida só com celulares até o fim, mesa com queda do celular e da mesa e volta, 12 conexões e a 13ª recusada; vazamento conferido em todas as mensagens recebidas; axe-core). Medição do plano gratuito registrada na spec, seção 9: a duração continua sendo o gargalo (cerca de 94 partidas por dia no pior caso razoável), e o teto do contador ficou em 90 partidas por dia. **Falta:** o teste na Cloudflare do tempo de CPU (gerar puzzle difícil; o pior passo no Node foi de 13,9 ms), que precisa da conta do dono do projeto (passo a passo na spec, seção 9).
 
 ## Etapa 7 – Mesa na TV, PWA e aparelhos
 

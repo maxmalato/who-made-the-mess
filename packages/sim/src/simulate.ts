@@ -73,6 +73,8 @@ export interface GameMetrics {
   /** Pontos feitos por sombras (Moradores já eliminados) e total da casa. */
   shadePoints: number
   totalPoints: number
+  /** Ações aceitas (cada uma é uma mensagem enviada por um celular; medição da Etapa 6). */
+  actions: number
 }
 
 const LEVEL_OF = (s: GameState, station: string): Level | undefined =>
@@ -129,6 +131,7 @@ export function simulateGame(cfg: SimConfig): GameMetrics {
     houseFraction: 0,
     shadePoints: 0,
     totalPoints: state.houseProgress.total,
+    actions: 0,
   }
   const firstOpen = new Map<string, number>()
   let alonePairs = new Set<string>()
@@ -223,6 +226,7 @@ export function simulateGame(cfg: SimConfig): GameMetrics {
       if (!out.action) continue
       const r = transition(state, seat, out.action, ctx(t))
       if (r.ok) {
+        m.actions++
         observe(state, r.state)
         state = r.state
       }

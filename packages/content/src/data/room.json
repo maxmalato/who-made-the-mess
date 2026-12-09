@@ -15,6 +15,6 @@
   },
   "usage": {
     "maxRoomsPerDay": 300,
-    "maxGamesPerDay": 150
+    "maxGamesPerDay": 90
   }
 }

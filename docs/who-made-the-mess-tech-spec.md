@@ -271,26 +271,73 @@ Os dados do mapa (`MansionMap`), dos níveis por sala, das estações, dos nomes
 
 ## 8. Protocolo e salas
 
-- Reaproveitar o protocolo do `kit`: código de sala **sempre de 6 caracteres**, token de assento guardado como hash SHA-256, limite de mensagens por conexão (em tempo real, calibrar: **mais alto** que os 40 por 10 s dos jogos em turnos, por causa dos puzzles; a regra do Trama de Cinco não basta), expiração de 12 h, assento de mesa com token próprio.
-- **Fluxo:** a sala é criada pela **mesa** (se `canShowTable(window.screen)`) ou pelo **celular do anfitrião** (modo sem TV). A mesa mostra código, endereço curto e **QR sempre**. Cada celular entra com o código (`join`), recebe apelido e token. O primeiro assento é o anfitrião.
-- **Lobby (fase `lobby`):** `set-options` (duração, papéis especiais, modo do chat, revelação), `add-bot`, `remove-bot`, `reroll-nickname`, `start`. O servidor valida o número de pessoas e chama `newGame`. Novos assentos só entram no lobby.
-- **Partida:** `action` (de qualquer assento vivo ou sombra, conforme a regra), `state` (resultado de `viewFor` mais os eventos filtrados por destinatário), `resync` (visão completa na reconexão) e eventos de desconexão (`seat-away`, `bot-took-over`, `player-returned`, `table-away`, `table-back`).
-- **Agrupamento:** o servidor agrupa atualizações em janelas de **50 a 100 ms** (recomendação da Cloudflare) e só envia quando algo muda; **não há** envio periódico de posição.
-- O servidor guarda o estado completo e **só envia `viewFor`**. Nenhuma mensagem, log ou erro pode conter papel, posição, tarefas ou descansos alheios, nem a semente, nem o segredo de um puzzle.
-- A semente é gerada no servidor. Sem contas, só apelido gerado por listas. Nada de dado pessoal em logs.
+Implementado na Etapa 6 (`packages/protocol`, `packages/kit` e `apps/server`). Valores em `packages/content/src/data/room.json` (todos **(inicial)**).
+
+- **Código de sala:** 6 caracteres do alfabeto `23456789ABCDEFGHJKMNPQRSTUVWXYZ` (sem 0/O, 1/I/L), sorteado no servidor com `crypto.getRandomValues` (amostragem com rejeição). A entrada aceita minúsculas e normaliza.
+- **Tokens:** 32 bytes aleatórios em base64url (43 caracteres), guardados no servidor **só como hash SHA-256** e comparados em tempo constante. O token vai na **primeira mensagem** do WebSocket (`hello`), nunca na URL. No aparelho, fica no `localStorage` por sala e papel (`seat` ou `table`) e vence em 12 h.
+- **Rotas (mesma origem do app):** `POST /api/rooms` cria a sala (`{ mode, locale }` → `{ code, token }`); `GET /api/rooms/:code/ws` abre o WebSocket; `GET /health`. O app é servido como **arquivos estáticos do mesmo Worker** (sem CORS). As rotas de API conferem `Origin` (mesma origem) e o formato do código antes de chegar à sala.
+- **Fluxo:** a sala é criada pela **mesa** (se `canShowTable(window.screen)`; o criador recebe o token da mesa) ou pelo **celular do anfitrião** (modo só celulares; o criador já entra como assento 1). A mesa mostra código, endereço e **QR sempre** (`#/join/CODIGO`). Cada celular entra com `hello { token: null }` e recebe `welcome` com o assento, o apelido sorteado e o token. O primeiro assento é o anfitrião. Novos assentos só entram no lobby; depois, só quem tem token volta.
+- **Mensagens do cliente:** `hello { v, token }`, `lobby { cmd }` (`set-options`, `add-bot`, `remove-bot`, `reroll-nickname`, `start`, `leave`), `action { action }` (validada por forma em `parseAction` e depois pelo motor) e `resync`. Mensagens do servidor: `welcome`, `lobby` (`LobbyState`), `state` (resultado de `viewFor` + eventos filtrados + avisos da sala + `room` + `bot` + `serverNow`), `rejected { reason }` e `error { code }` (fatal; a conexão fecha).
+- **Início:** o anfitrião começa com pelo menos `seats.min` assentos e **`minHumans` pessoas** (3, contando a partir do modo; o resto pode ser bot). O servidor sorteia a semente e chama `newGame`.
+- **Agrupamento:** o servidor junta as mudanças em janelas de **75 ms** (`batchMs`) e só envia quando algo muda; **não há** envio periódico de posição.
+- **Limites:** por conexão, **150 mensagens a cada 10 s** (acima disso, `rejected`; no dobro, a conexão fecha com `rate-limited`) e mensagem de no máximo 16 KB. Por IP (chave = hash do IP), o binding de rate limit da Cloudflare: **10 criações de sala e 30 entradas por minuto** (aproximado e por local, conforme a documentação). Versão do protocolo no `hello`: diferente → `error version` (o app pede para recarregar).
+- O servidor guarda o estado completo e **só envia `viewFor`**. Nenhuma mensagem, log ou erro contém papel, posição, tarefas ou descansos alheios, nem a semente, nem o segredo de um puzzle, nem texto do chat. O teste de vazamento roda no servidor (Vitest com workerd) e no E2E online, nos dois modos.
+- Sem contas, só apelido gerado por listas (`nicknames.json`: 24 animais × 24 características, PT-BR e EN, concordância de gênero em PT). Nada de dado pessoal em logs.
 
 ## 9. Servidor, tempo e hospedagem
 
-- **Um Durable Object por sala.** O estado vive em memória e é gravado no armazenamento SQLite **só em eventos-chave** e a cada cerca de 30 s (para sobreviver a reinício). A cada mudança de estado, o servidor chama `nextDeadline` e agenda o **alarme** do objeto para esse instante; ao disparar, roda `advance(now)` e envia o resultado. O relógio vem do servidor; o do cliente só serve para exibir contagens (corrigido por `serverNow` no `resync`).
-- **Hibernação:** use a API de hibernação de WebSocket. **Durante uma partida a sala fica acordada** (por causa dos alarmes e das ações); no lobby parado e depois do fim, ela hiberna. Encerre a sala (apague o alarme) logo que a partida acaba ou todos saem.
-- **Plano gratuito (Workers Free), conferido em 08/12/2026:** 100.000 requisições/dia; **13.000 GB-s de duração/dia**; só Durable Objects com SQLite; mensagens WebSocket recebidas contam na razão de **20 para 1** (enviadas e pings não contam); cada objeto é cobrado como 128 MB; ao passar de qualquer limite, as operações daquele tipo falham até o reinício às **00:00 UTC (21:00 em Brasília)**.
-- **Estimativas (hipóteses; medir na Etapa 6):** duração ≈ 13.000 GB-s ÷ 0,128 GB ≈ 101.000 s de sala acordada por dia ≈ **80 a 110 partidas por dia**; requisições ≈ 150 a 250 por partida ≈ **400 a 600 partidas por dia**; escritas no banco desprezíveis. **O gargalo é a duração.** Plano pago do Workers (cerca de US$ 5/mês; confirmar na página de preços) resolve se o jogo crescer.
-- **Plano escolhido (09/12/2026):** plano gratuito. Na Etapa 6, conferir também o **limite de CPU** por requisição, mensagem WebSocket e alarme na documentação oficial e medir no Worker o pior caso de gerar um puzzle (relatório da Etapa 3: cerca de 21 ms para um Encanamento difícil e 11 ms para um Sudoku difícil, na máquina de desenvolvimento). Se não couber, ajustar `puzzleParams` ou gerar a instância fora do caminho da ação.
-- **Plano de contenção:** contador de uso; se a criação de sala falhar por limite, mostrar "servidor cheio, tente em alguns minutos" (e não um erro genérico); limitar salas simultâneas e lobbies parados.
+- **Um Durable Object `Room` por sala** (SQLite). O núcleo da sala (`RoomCore`, no `kit`) é puro e testado sem Cloudflare; o objeto só cuida de conexões, relógio e armazenamento.
+- **Tempo:** durante a partida, a sala usa um `setTimeout` até `nextWake` (o menor entre `nextDeadline` do motor e a próxima jogada de bot) e roda `tick(now)`. Assim, as ações não gravam nada no banco. O relógio é sempre o do servidor (`Date.now()`); o cliente só extrapola as contagens a partir de `serverNow`.
+- **Gravação:** o estado completo é gravado (uma chave) nos **eventos-chave** (início, reunião, resultado, fim, mudanças do lobby) e a cada **30 s** (`persistEveryMs`). Cada gravação reagenda um **alarme de segurança** para daqui a 60 s: se a sala reiniciar no meio da partida, o alarme a acorda e o jogo continua do último ponto gravado (quem estava conectado fica "fora do ar" até voltar). Enquanto a sala está acordada, o alarme é empurrado para frente e não dispara.
+- **Hibernação:** WebSocket com a API de hibernação. O ping do cliente (a cada 20 s) é respondido por `setWebSocketAutoResponse`, sem acordar a sala. **No lobby e depois do fim, a sala hiberna** (não há temporizador pendente). Durante a partida, ela fica acordada por causa do temporizador.
+- **Expiração:** lobby parado por 30 min, sala terminada depois de 10 min, sala abandonada (partida sem nenhuma conexão por 2 min) e, em qualquer caso, **12 h** depois de criada. Ao expirar, a sala fecha as conexões e apaga tudo (`deleteAll`).
+- **Contador de uso:** um Durable Object `Usage` conta salas criadas e partidas começadas por dia UTC. Acima de `maxRoomsPerDay` ou `maxGamesPerDay`, a criação ou o início responde `server-full` e o app mostra "servidor cheio".
+
+### Plano gratuito: limites (documentação oficial, conferida em 09/12/2026)
+
+| Item | Limite no Workers Free | Observação |
+| --- | --- | --- |
+| Requisições de Durable Object | 100.000/dia | Inclui abrir WebSocket, chamadas RPC e **alarmes**. Mensagens WebSocket **recebidas** contam na razão de **20 para 1**; as enviadas e os pings do protocolo não contam. |
+| Duração | 13.000 GB-s/dia | Objeto cobrado como 128 MB. Conta o tempo acordado; o tempo em que a sala poderia hibernar não conta. Respostas automáticas (`setWebSocketAutoResponse`) não somam duração. |
+| SQLite | 5 milhões de linhas lidas e 100.000 escritas/dia | Cada `put` e cada `setAlarm` contam como escrita. |
+| CPU | 10 ms por invocação no Workers Free | A página de limites dos Durable Objects cita 30 s por requisição/mensagem e diz que os objetos têm "os mesmos limites por invocação dos Workers". **Não está claro** se o objeto no plano gratuito fica com 10 ms; medir na Cloudflare (abaixo). Passar do limite dá o erro 1102. |
+| Arquivos estáticos | Grátis e sem limite | Só as rotas `run_worker_first` (`/api/*`, `/health`) passam pelo Worker. |
+| Reinício | 00:00 UTC (21:00 em Brasília) | Acima do limite, as operações daquele tipo falham até o reinício. |
+
+### Medições (Etapa 6, 09/12/2026)
+
+Simulação com bots (`simulateGame`, 20 partidas por tamanho, sementes fixas; o contador `actions` é o número de ações aceitas, que é o número de mensagens de jogo enviadas pelos celulares):
+
+| Assentos | Duração da partida, média (máx.) | Ações por partida, média (máx.) | Ações por assento por minuto |
+| --- | --- | --- | --- |
+| 5 | 409 s (559 s) | 260 (385) | 7,7 |
+| 8 | 508 s (674 s) | 412 (601) | 6,1 |
+| 12 | 721 s (921 s) | 721 (1.016) | 5,0 |
+
+Os bots resolvem rápido e acabam a casa antes do relógio. Com pessoas, a conta usa o pior caso razoável: festa de 12 min (padrão) mais 2 reuniões de cerca de 2 min 13 s (3 + 90 + 30 + 10 s), mais 1 min de lobby acordado e 30 s no fim ≈ **18 min (cerca de 1.080 s) acordada**.
+
+CPU por passo do motor no Node (máquina de desenvolvimento, 12 assentos, 10 partidas, 11.597 passos, incluindo a decisão dos bots): mediana 0,10 ms, p99 1,5 ms, **máximo 13,9 ms** (gerar um puzzle difícil ao abrir a estação). Montar as 13 visões de um passo: mediana 0,05 ms, máximo 2,5 ms.
+
+### Estimativa por partida (12 assentos, pior caso razoável)
+
+| Recurso | Conta | Por partida | Partidas/dia no plano gratuito |
+| --- | --- | --- | --- |
+| Duração | 1.080 s × 0,128 GB | ≈ 138 GB-s | ≈ **94** |
+| Requisições | 13 conexões + ~10 reconexões + 1 criação + 1 alarme + (≈ 1.000 ações + ≈ 650 pings + ≈ 300 de chat e lobby) ÷ 20 | ≈ 125 | ≈ 800 |
+| Linhas escritas | (≈ 36 gravações a cada 30 s + ≈ 15 eventos-chave) × 2 | ≈ 100 | ≈ 1.000 |
+
+Os pings contam aqui como mensagens recebidas (a documentação não deixa claro se respostas automáticas contam como requisição; a conta é conservadora). **O gargalo continua sendo a duração.** Por isso, `maxGamesPerDay` passou de 150 para **90 (inicial)**: o contador recusa partidas novas antes do limite, e as partidas em andamento terminam. `maxRoomsPerDay` fica em 300 (sala que não começa hiberna e custa pouco).
+
+### A medir na Cloudflare (precisa da conta do dono do projeto)
+
+1. Publicar numa conta de teste (`pnpm --filter @who-made-the-mess/server exec wrangler deploy`) e jogar uma partida de 12 assentos (pessoas + bots), abrindo estações de nível difícil (Encanamento e Sudoku).
+2. No painel (Workers & Pages → `who-made-the-mess` → Metrics), conferir o **tempo de CPU** por invocação e se houve erro 1102. Em paralelo, `wrangler tail --format json` mostra `cpuTime` de cada evento.
+3. Em Durable Objects → Metrics, conferir a duração (GB-s), as requisições e as linhas escritas da partida e comparar com a estimativa acima.
+4. Se o pior caso passar de 10 ms: reduzir `puzzleParams` do nível difícil (dados, não código) ou gerar a instância fora do caminho da ação (ver o registro de decisões). Não trocar de plano sem o dono do projeto.
 
 ## 10. Desconexão e bots
 
-Máquina de estados por assento humano, do `kit`: `connected` → `away` → `bot-controlled` (após cerca de **20 s**) → `returning` → `connected` (no próximo momento seguro). Eventos `bot-took-over` e `player-returned` alimentam os avisos. Na reunião, voto ausente conta como Pular. A mesa desconectada **não** pausa a partida; `table-away` e `table-back` só geram aviso. **(a testar)**
+Situação de cada assento humano, no `kit` (`RoomCore`): `connected` → `away` (a conexão caiu) → `bot` (depois de **20 s**, `botTakeoverMs`; o bot joga pelo assento com a mesma política da simulação, decidindo a cada cerca de 1,5 s) → `connected` (a pessoa volta com o mesmo token e retoma na hora; enquanto o bot joga, as ações dela são recusadas com `bot-controlled`). Uma conexão nova com o mesmo token substitui a antiga (`error replaced`). Eventos `bot-took-over` e `player-returned` alimentam os avisos. Na reunião, voto ausente conta como Pular. A mesa desconectada **não** pausa a partida; `table-away` e `table-back` só geram aviso. **(a testar)**
 
 `packages/bots`, funções puras sobre `SeatView`:
 

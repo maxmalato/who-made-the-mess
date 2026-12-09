@@ -6,7 +6,7 @@
 
 Jogo de **dedução social em tempo real** para o navegador, tema **A Mansão**. De 5 a 12 assentos (pessoas ou bots), para todas as idades (8+).
 
-> **Situação:** Etapa 3 (puzzles) concluída: os 8 tipos de puzzle em 3 níveis estão prontos, com dica sob medida, e já dá para jogá-los no sandbox de desenvolvimento, sozinho ou com pessoas na mesma Wi-Fi (veja [`docs/feel-prototype.md`](docs/feel-prototype.md)). Relatório de dificuldade em [`docs/puzzle-report.md`](docs/puzzle-report.md). Etapa 4 (bots e simulação) concluída: relatório da simulação em [`docs/sim-report.md`](docs/sim-report.md), cenários de calibração em [`docs/sim-calibration.md`](docs/sim-calibration.md) e análise em [`docs/sim-analysis.md`](docs/sim-analysis.md). Etapa 5 (telas da mesa e do celular, em sandbox) concluída: todas as telas, inclusive as que faltavam nos mockups, podem ser vistas na galeria de telas (`#/screens`). Próximo passo: servidor e salas (Etapa 6) (veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" é **provisório** e depende de consulta ao INPI e de revisão jurídica.
+> **Situação:** Etapa 3 (puzzles) concluída: os 8 tipos de puzzle em 3 níveis estão prontos, com dica sob medida, e já dá para jogá-los no sandbox de desenvolvimento, sozinho ou com pessoas na mesma Wi-Fi (veja [`docs/feel-prototype.md`](docs/feel-prototype.md)). Relatório de dificuldade em [`docs/puzzle-report.md`](docs/puzzle-report.md). Etapa 4 (bots e simulação) concluída: relatório da simulação em [`docs/sim-report.md`](docs/sim-report.md), cenários de calibração em [`docs/sim-calibration.md`](docs/sim-calibration.md) e análise em [`docs/sim-analysis.md`](docs/sim-analysis.md). Etapa 5 (telas da mesa e do celular, em sandbox) concluída: todas as telas, inclusive as que faltavam nos mockups, podem ser vistas na galeria de telas (`#/screens`). Etapa 6 (servidor e salas) pronta para revisão: o jogo já roda online, com salas por código e QR, só com celulares ou com mesa, reconexão e bot que assume quem cai; falta o teste de CPU na Cloudflare (veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" é **provisório** e depende de consulta ao INPI e de revisão jurídica.
 
 ## Como é o jogo
 
@@ -75,6 +75,13 @@ Ferramentas de desenvolvimento (só no `vite dev`, fora do build):
 - Galeria de telas: `pnpm --filter @who-made-the-mess/web dev` e abra `http://localhost:5173/#/screens` (cada tela do jogo com um estado real do motor, em PT-BR e inglês, no celular, no tablet deitado e na mesa).
 - Sozinho: `pnpm --filter @who-made-the-mess/web dev` e abra `http://localhost:5173/#/sandbox` (mesa e todos os celulares lado a lado, com bots, pausa e velocidade).
 - Com pessoas na mesma Wi-Fi: `pnpm --filter @who-made-the-mess/web dev:lan`; a mesa abre `#/host` e cada celular abre `#/play`. Use só em rede de confiança. Detalhes em [`docs/feel-prototype.md`](docs/feel-prototype.md).
+
+Servidor (Etapa 6), sem publicar nada:
+
+- Jogo online completo, localmente: `pnpm --filter @who-made-the-mess/web build` e depois `pnpm --filter @who-made-the-mess/server dev` (o `wrangler dev` serve o app e as salas em `http://localhost:8787`).
+- Telas com recarga rápida e o servidor local: rode o `wrangler dev` acima e, em outro terminal, `pnpm --filter @who-made-the-mess/web dev`; o Vite repassa `/api` para `http://localhost:8787` (ou para `WORKER_URL`, veja `.env.example`).
+- E2E online: `pnpm e2e` inclui o projeto `online`, que sobe o `wrangler dev` na porta 8788 e joga partidas com vários navegadores (só celulares, mesa com queda e volta, 12 conexões).
+- Publicar (`wrangler deploy`) é tarefa do dono do projeto, com as credenciais fora do repositório. O CI só roda `wrangler deploy --dry-run`.
 
 ## Como contribuir (fluxo do projeto)
 
