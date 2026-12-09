@@ -182,7 +182,7 @@ O estado guarda `now` (instante do último passo aplicado); `viewFor(state, view
 Todas puras, sem I/O, sem `Date`, sem `Math.random`. Aleatoriedade só pelo PRNG do estado (por exemplo `mulberry32` ou `sfc32` com semente; confirmar).
 
 - `assignRoles(seats, rules, rng)`, `assignTasks(map, players, rules, rng)` (2 fáceis + 2 médias + 2 difíceis, 6 estações diferentes por Morador, 6 tarefas de fachada por Traquinas), `drawStationPuzzleTypes(map, rules, rng)` (duas estações da mesma sala sem repetir tipo; uma pessoa com no máximo 2 do mesmo tipo entre as 6 tarefas).
-- `totalPoints(players)`, `pointsFor(task)` (pontos do nível menos desconto de dica, com mínimo de 1).
+- `totalPoints(players)`, `pointsFor(task)` (pontos do nível menos o desconto de dica `hints.pointPenalty`, com mínimo de 1; hoje o desconto é 0, decisão de 09/12/2026).
 - `neighbors(map, room, effects)`: portas livres, considerando `doorLock`. `canScare(state, actor, target, now)`: Traquinas vivo, alvo Morador vivo na mesma sala, descanso e início protegido respeitados.
 - `visiblePeople(state, viewer)`: quem o assento enxerga na própria sala; "alguém" para Moradores durante o Apagão; sombra enxerga como um vivo.
 - `checkWin(state)`: Moradores com `earned === total` ou todos os Traquinas eliminados; Traquinas com `tricksterAlive >= residentAlive`, Pane vencida ou relógio zerado. Ordem de precedência dos testes documentada e testada (regras, seção 10: todos os Traquinas eliminados, casa 100%, igualdade, Pane, relógio; prazos antes de ações no mesmo ms).
@@ -219,7 +219,7 @@ interface PuzzleDef<Inst, St, Move> {
 - **Geração:** a partir da solução (Luzes: embaralhar por toques a partir do estado resolvido; Deslizante: embaralhar por movimentos válidos; Fios e Encanamento: construir a solução e embaralhar; Sudoku mini: gerar grade completa e remover dados mantendo solução **única**; Sequência: sequência aleatória; Cofre e Palavras: segredo sorteado). Nunca há puzzle impossível.
 - **`client-verifiable`:** o cliente recebe `initial`, joga localmente e envia `puzzle-submit` com o estado final; o servidor roda `verify`. Poucas mensagens por tarefa.
 - **`server-secret`** (Cofre, Palavras): o segredo **nunca** sai do servidor; cada tentativa é uma mensagem `puzzle-move` e a resposta traz só o resultado daquela tentativa.
-- **Dica:** `chooseHintKind(telemetry)` (telemetria enviada pelo cliente: erros, tempo parado, repetições) escolhe entre lembrete, acerto de posição, "falta um passo" e "recomeçar". O servidor aplica o custo (primeira grátis; depois espera de 10 s e −1 ponto). A telemetria só afeta a ajuda: um cliente que minta apenas recebe dica menos útil.
+- **Dica:** `chooseHintKind(telemetry)` (telemetria enviada pelo cliente: erros, tempo parado, repetições) escolhe entre lembrete, acerto de posição, "falta um passo" e "recomeçar". O servidor aplica o custo (primeira grátis; depois espera de 10 s, sem tirar pontos). A telemetria só afeta a ajuda: um cliente que minta apenas recebe dica menos útil.
 - **Parâmetros por nível** (tamanhos, quantidades) vivem em dados (`PuzzleParams`).
 - **Palavras:** lista PT-BR curada e adequada a crianças em `packages/content`, com revisão manual; sem palavras ofensivas. **(a testar)**
 - **Relatório de dificuldade:** `packages/sim` roda o solucionador em lote e mede passos mínimos e tempo estimado por tipo e nível, base para calibrar os pontos.
@@ -236,10 +236,10 @@ interface RulesData {
   walkMs: 2000; secretPassageMs: 1000; startProtectionMs: 45000
   scare: { cooldownMs: 30000; afterMeetingCooldownMs: 20000 }
   bell: { usesPerSeat: 1 }
-  meeting: { openingMs: 3000; chatMs: 90000; voteMs: 30000; resultMs: 10000; cancelsEffects: true }
+  meeting: { openingMs: 3000; chatMs: 90000; voteMs: 30000; resultMs: 10000; cancelsEffects: true; endVoteWhenAllVoted: true }
   tasks: { perResident: { easy: 2; medium: 2; hard: 2 }; decoyPerTrickster: 6; decoyMs: 3000 }
   points: { easy: 1; medium: 2; hard: 3 }
-  hints: { freeCount: 1; waitMs: 10000; pointPenalty: 1; minPoints: 1; offerAfterMistakes: 3; idleMs: 20000 }
+  hints: { freeCount: 1; waitMs: 10000; pointPenalty: 0; minPoints: 1; offerAfterMistakes: 3; idleMs: 20000 }
   swapPuzzleWaitMs: 15000
   pranks: {
     blackout: { durationMs: 30000; cooldownMs: 45000 }
@@ -329,7 +329,7 @@ Os mockups usam `clip-path` por rapidez; a implementação usa SVG (seção 2).
 
 ## 12. Testes
 
-- **Unidade:** `assignRoles`, `assignTasks` (2 + 2 + 2, 6 estações diferentes, fachada para Traquinas), `drawStationPuzzleTypes` (sem repetir na sala, no máximo 2 do mesmo tipo por pessoa), `canScare` (mesma sala, descanso, início protegido, alvo vivo), `visiblePeople` (Apagão, sombra), `checkWin` (todas as condições e a ordem de precedência), `tallyVotes` (empate, Pular), caminhada e portas trancadas, passagens secretas, Apagão/Porta/Pane (incluindo as duas válvulas ao mesmo tempo e a falha por prazo), reunião (fases, deslocamento de relógio e prazos, voltar ao Hall, cancelar efeitos), chat (limite, ritmo, só vivos escrevem, modos, silenciar), pontos (barra, desconto de dica com mínimo de 1, "duas pessoas na mesma estação"), dica (cada tipo de ajuda), `advance` com vários prazos vencidos de uma vez.
+- **Unidade:** `assignRoles`, `assignTasks` (2 + 2 + 2, 6 estações diferentes, fachada para Traquinas), `drawStationPuzzleTypes` (sem repetir na sala, no máximo 2 do mesmo tipo por pessoa), `canScare` (mesma sala, descanso, início protegido, alvo vivo), `visiblePeople` (Apagão, sombra), `checkWin` (todas as condições e a ordem de precedência), `tallyVotes` (empate, Pular), fim antecipado da votação (todos votaram; não encerra com sombra ainda não achada), caminhada e portas trancadas, passagens secretas, Apagão/Porta/Pane (incluindo as duas válvulas ao mesmo tempo e a falha por prazo), reunião (fases, deslocamento de relógio e prazos, voltar ao Hall, cancelar efeitos), chat (limite, ritmo, só vivos escrevem, modos, silenciar), pontos (barra, desconto de dica com mínimo de 1, "duas pessoas na mesma estação"), dica (cada tipo de ajuda), `advance` com vários prazos vencidos de uma vez.
 - **Propriedades (fast-check):**
   - `transition` e `advance` nunca mutam a entrada;
   - mesma semente e mesmas ações com o mesmo relógio falso geram o mesmo resultado (replay);

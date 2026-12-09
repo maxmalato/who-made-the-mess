@@ -169,7 +169,7 @@ A TV é **opcional**: o jogo roda só com celulares. Sem TV, o celular mostra ta
 | Está perto de resolver | "Falta um passo", sem mostrar qual |
 | Repete a mesma jogada em laço | Sugere limpar e recomeçar de um ponto bom |
 
-- **Custo (inicial, a testar):** a 1ª dica é grátis; da 2ª em diante, espera de 10 s e **−1 ponto** na tarefa (mínimo 1). Assim a dica nunca é "de graça" para sempre, mas ajuda quem trava.
+- **Custo (inicial, a testar):** a 1ª dica é grátis; da 2ª em diante, espera de 10 s e **−1 ponto** na tarefa (mínimo 1). Assim a dica nunca é "de graça" para sempre, mas ajuda quem trava. *(Atualização de 09/12/2026: o desconto de 1 ponto saiu; a dica paga custa só a espera. Veja as regras, seção 6.4.)*
 - **Quando oferecer sozinho:** depois de **3 erros** (definição de "erro" por tipo: tentativas sem acerto total no Cofre, toques desperdiçados no Luzes, tempo parado no Deslizante), o botão pisca.
 - A dica vem sempre do servidor; o cliente nunca recebe a solução.
 - **Ideia para a v1.1, "ajuda de colega":** quem está na mesma sala pode ver o seu puzzle e fazer 1 jogada. Cria interação, mas um Traquinas pode "ajudar" errado de propósito, e isso é um bom drama social. Precisa de teste.

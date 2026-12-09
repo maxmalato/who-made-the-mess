@@ -23,10 +23,10 @@ O jogo é **em tempo real** (não por turnos). Cada celular mostra só a **sala 
 | Informação escondida | Papéis, posições, tarefas de cada pessoa, descansos e a identidade de quem levou susto (até ser achado). O que é público: barra de pontos, relógio, alarmes, avisos da casa, quem já foi eliminado (conhecido) e a reunião. |
 | Tarefas | 6 por Morador: **2 fáceis, 2 médias, 2 difíceis**. O **nível pertence à sala**. O tipo de puzzle é **sorteado a cada partida**. Seção 6. |
 | Pontos | Fácil 1, médio 2, difícil 3 **(inicial, a calibrar)**. A barra "Casa arrumada" soma pontos. Cada pessoa tem **a sua própria instância** da estação; os pontos contam por tarefa atribuída. |
-| Dicas | **Dica sob medida:** o servidor escolhe a ajuda segundo o que a pessoa faz; a 1ª é grátis, as seguintes custam espera e −1 ponto. Pode **sair** do puzzle sem perder o progresso. Seção 6.4. |
+| Dicas | **Dica sob medida:** o servidor escolhe a ajuda segundo o que a pessoa faz; a 1ª é grátis, as seguintes custam uma espera de 10 s (sem perder pontos). Pode **sair** do puzzle sem perder o progresso. Seção 6.4. |
 | Susto | Só na mesma sala, com descanso de 30 s. Quem estiver na sala vê quem foi. Quem leva o susto vira **sombra**. Seção 5. |
 | Reunião | Sino (Hall, 1 uso por pessoa) ou achado de sombra. **Chat com tempo fixo (90 s) e depois votação (30 s).** Seção 8. |
-| Eliminado | Vira **sombra**: ninguém o vê, continua fazendo as tarefas (contam para a casa), **não vota, não fala e não escreve** nas reuniões (só lê). Seção 9. |
+| Eliminado | Vira **sombra**: ninguém o vê, continua fazendo as tarefas (contam para a casa), **não vota, não fala e não escreve** nas reuniões (só lê), não conserta, não usa o quadro de presença nem espia **(a testar na simulação)**. Seção 9. |
 | Revelação | Quem for eliminado na votação tem o papel revelado ("Era Traquinas!" ou "Era Morador"), com opção de desligar no lobby. |
 | Papéis especiais | Opcionais, ligados no lobby: **Vigia** e **Zeladora** (Moradores) e **Escorregadio** (Traquinas). Cada um no máximo 1 vez por partida. Seção 11. |
 | Chat | Só na reunião, por tempo fixo, **efêmero** (nada é guardado), texto puro, até 120 caracteres, com frases prontas e modos no lobby. Seção 8.2. |
@@ -103,7 +103,7 @@ Os dados do mapa (níveis, estações, portas, passagens) ficam em arquivo de da
 ### 5.2 Tarefas e pontos
 
 - Uma tarefa se faz **na estação** (a pessoa toca a estação na sala e o puzzle abre). Fazer tarefa **não** é invisível: quem estiver na sala vê quem está "trabalhando".
-- Ao concluir, a pessoa ganha os pontos do nível da sala (menos descontos de dica, seção 6.4) e a barra "Casa arrumada" sobe. Cada tarefa vale uma única vez para cada pessoa, mesmo que duas pessoas tenham tarefa na mesma estação.
+- Ao concluir, a pessoa ganha os pontos do nível da sala (a dica não tira pontos, seção 6.4) e a barra "Casa arrumada" sobe. Cada tarefa vale uma única vez para cada pessoa, mesmo que duas pessoas tenham tarefa na mesma estação.
 - A barra mostra **pontos feitos ÷ total** e é pública.
 
 ### 5.3 O susto
@@ -165,7 +165,7 @@ Um botão só, "Preciso de ajuda". O **servidor** escolhe a ajuda segundo o que 
 | Está perto de resolver | "Falta um passo", sem dizer qual |
 | Repete a mesma jogada em laço | Sugere limpar e recomeçar de um ponto bom |
 
-- **Custo (inicial, a testar):** a **1ª dica é grátis**; da 2ª em diante, a dica chega depois de uma **espera de 10 s** (o puzzle fica parado) e a tarefa perde **1 ponto** (mínimo de 1 ponto por tarefa).
+- **Custo (inicial, a testar):** a **1ª dica é grátis**; da 2ª em diante, a dica chega depois de uma **espera de 10 s** (o puzzle fica parado). A tarefa **não perde pontos** (decidido em 09/12/2026): assim, 100% da casa quer dizer "todas as tarefas feitas", e o custo da dica é o tempo, que é o que decide contra o relógio da festa. O desconto em pontos continua nos dados (`hints.pointPenalty`, hoje 0) e só pode voltar se antes for definido como fica o total da casa.
 - **Quando o botão pisca:** depois de 3 erros (a definição de "erro" é de cada tipo: tentativa sem acerto total no Cofre, toques desperdiçados no Luzes, tempo parado no Deslizante).
 - A dica vem sempre do servidor; o cliente nunca recebe a solução.
 - **Ideia para depois da v1, "ajuda de colega":** quem está na mesma sala vê o puzzle e faz 1 jogada. Um Traquinas pode "ajudar" errado; é bom drama social, mas precisa de teste.
@@ -191,7 +191,7 @@ Só **Traquinas vivos** usam travessuras. Todos os valores são **(inicial)**.
 
 1. **Abertura (3 s):** o aviso mostra quem chamou (sino ou achado). Todos os vivos voltam ao **Hall** ao fim da reunião; o relógio da festa e todos os cronômetros **pausam** durante a reunião (os cronômetros são deslocados pelo tempo da reunião).
 2. **Discussão com chat (90 s)** **(inicial)**: todos os vivos escrevem no chat; os eliminados só leem. A turma também pode falar em voz alta, se estiver junta.
-3. **Votação (30 s):** entra **automaticamente** quando o tempo do chat acaba. Cada pessoa viva vota em alguém ou em **Pular**. Quem não votar conta como Pular.
+3. **Votação (30 s):** entra **automaticamente** quando o tempo do chat acaba. Cada pessoa viva vota em alguém ou em **Pular**; o voto não pode ser trocado. Dá para votar em qualquer pessoa que aparece "na partida" (inclusive uma sombra ainda não achada, para não revelar quem está eliminado). Quem não votar conta como Pular. **A votação acaba antes dos 30 s quando todos que aparecem "na partida" já votaram** (decidido em 09/12/2026). Se houver uma sombra ainda não achada, ela não vota e a votação vai até o fim do prazo: acabar com "7 de 8" revelaria a eliminação.
 4. **Resultado (10 s):** mostra os totais (quem votou em quem aparece só no celular de cada um; a TV mostra só o total). O mais votado é **eliminado**. **Pular conta como candidato:** se Pular for o mais votado, ou se houver empate no topo, ninguém é eliminado. Se a revelação estiver ligada, o papel aparece ("Era Traquinas!") e o número de Traquinas restantes.
 5. **Volta ao jogo:** todos no Hall, descansos de susto em 20 s, travessuras em andamento canceladas **(a testar)**.
 
@@ -209,7 +209,7 @@ Só **Traquinas vivos** usam travessuras. Todos os valores são **(inicial)**.
 
 ## 9. Eliminado e sombra
 
-- **Quem é eliminado** (por susto achado, por voto ou por susto não achado) vira **sombra**: ninguém o vê andando; ele continua podendo **andar, assistir ao jogo e terminar as próprias tarefas** (os pontos contam para a casa); **não vota, não escreve e não fala** nas reuniões (só lê) e não usa sino nem achado. Combinação de honra: não soprar dicas por voz.
+- **Quem é eliminado** (por susto achado, por voto ou por susto não achado) vira **sombra**: ninguém o vê andando; ele continua podendo **andar, assistir ao jogo e terminar as próprias tarefas** (os pontos contam para a casa); **não vota, não escreve e não fala** nas reuniões (só lê), não usa sino nem achado, **não conserta** fusíveis nem válvulas, **não usa o quadro de presença e não espia** (confirmado em 09/12/2026). **A testar na simulação (Etapa 4):** se as tarefas da sombra derem vantagem demais aos Moradores, ajusta-se nos dados (descanso do susto, número de Traquinas, duração da festa); a alternativa seguinte seria a tarefa da sombra valer menos pontos. Combinação de honra: não soprar dicas por voz.
 - A sombra vê só o que um vivo veria na sala onde está, sem spoilers extras.
 - **Moradores vivos** (que contam na igualdade) são os que não foram eliminados.
 - Um Traquinas eliminado perde o susto e as travessuras e passa a ser sombra como qualquer outro (as tarefas de fachada continuam sem valer ponto).
@@ -322,7 +322,7 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
 
 1. **Graça do modelo em salas.** É a maior incerteza: sem movimento contínuo, o jogo pode parecer morno. O **protótipo de sensação** (Etapa 2) é o portão. Plano B: rodadas simultâneas.
 2. **Valores dos pontos** (1/2/3) e do total: calibrar por tempo mediano medido.
-3. **Dica sob medida:** confirmar o custo (1ª grátis; depois espera de 10 s e −1 ponto) e a "ajuda de colega" (depois da v1).
+3. **Dica sob medida:** confirmar o custo (1ª grátis; depois espera de 10 s, sem perder pontos) e a "ajuda de colega" (depois da v1).
 4. **Susto não achado e igualdade:** se o jogo acaba por igualdade sem ninguém achar a sombra, a tela final precisa explicar a linha do tempo.
 5. **Mínimo de 3 pessoas** e jogos com muitos bots (a testar).
 6. **Reunião cancela travessuras** e sino desativado na Pane (a testar).
@@ -342,25 +342,17 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
 20. **TV mínima suportada (Etapa 7):** o build tem alvo `es2017`, mas o runtime do Svelte 5 usa `Proxy`, que não tem polyfill: TVs muito antigas não rodam a mesa. Definir a TV (sistema e versão do navegador) mínima e os aparelhos de teste.
 21. **Textos a alinhar na viabilidade:** "Partida: 10 a 15 minutos" (viabilidade) e "8 a 14 minutos" (regras, duração mediana); "ajuda de colega" como "v1.1" (viabilidade) e "depois da v1" (regras).
 22. **Escolhas técnicas recomendadas, a aprovar quando forem usadas:** validador de schema Zod 4 (Etapa 1); PRNG `sfc32` (Etapa 1); QR com `qrcode-generator` (Etapas 6 e 7); fontes Fredoka e Nunito hospedadas com o app via @fontsource (Etapa 5); alfabeto do código da sala `ABCDEFGHJKMNPQRSTUVWXYZ23456789` (Etapa 6).
-23. **Desconto de dica e casa 100% (Etapa 3):** com o desconto de dica, os pontos feitos ficam abaixo do total mesmo com todas as tarefas concluídas, e a barra nunca chegaria a 100%. Na Etapa 1, a vitória por tarefas é "todas as tarefas reais concluídas" (igual a 100% quando não há desconto). Decidir na Etapa 3: o total desconta as dicas, ou a vitória continua sendo "todas as tarefas feitas"?
-24. **Escolhas de implementação da Etapa 1, a confirmar no protótipo de sensação (Etapa 2):** os documentos não diziam; o motor faz assim, e mudar é simples:
-    - **Sombra** anda e faz as próprias tarefas, mas não conserta (fusíveis e válvulas), não usa o quadro de presença nem espia.
-    - **Quadro de presença:** os números são ao vivo durante os 5 s, e a pessoa não pode andar nem abrir estação enquanto olha ("fica parado").
-    - **Travessuras:** só uma de cada tipo por vez na casa; o descanso é de cada Traquinas. Traquinas pode segurar fusíveis e válvulas (fingir que ajuda).
-    - **Andar** fecha o puzzle aberto (o progresso fica guardado a partir da Etapa 3), solta o conserto e interrompe a tarefa de fachada.
-    - **Pane com a Zeladora:** se uma das duas pessoas nas válvulas for a Zeladora, o tempo de segurar cai pela metade.
-    - **Votação:** o voto não pode ser trocado; a votação não acaba antes dos 30 s, mesmo com todos tendo votado; dá para votar em qualquer pessoa que aparece "na partida" (inclusive uma sombra ainda não achada, para não revelar quem está eliminado).
-    - **Chat desligado:** a fase de discussão continua (para a conversa por voz), só sem mensagens.
-    - **Silenciar:** o anfitrião silencia até o fim da partida (não há "tirar o silêncio").
-    - **Reunião:** quem estava andando para; os vivos voltam ao Hall no fim e as sombras ficam onde estavam; achados que ninguém avisou continuam nas salas.
-    - **Descanso inicial do susto** termina junto com o início protegido.
-    - **Filtro de palavras do chat** fica no servidor (Etapa 6), não no motor.
-    - A ação `ready` da spec ("viu o papel") e a fase `lobby` ficam fora do motor: o lobby é do `kit` (Etapa 6).
+23. ~~Desconto de dica e casa 100%~~ **Decidido em 09/12/2026:** a dica paga custa só a espera de 10 s, sem tirar pontos (`hints.pointPenalty: 0`). 100% da casa = todas as tarefas feitas (seção 6.4).
+24. ~~Escolhas de implementação da Etapa 1~~ **Decidido em 09/12/2026** (registro de decisões). Continuam **a testar**:
+    - **Sombra faz as próprias tarefas** (e não conserta, não usa o quadro de presença nem espia): medir na simulação (Etapa 4) se dá vantagem demais aos Moradores (seção 9).
+    - **Sensação no protótipo (Etapa 2):** quadro de presença ao vivo e "fica parado"; uma travessura de cada tipo por vez, descanso de cada Traquinas e Traquinas podendo segurar fusíveis e válvulas; Zeladora na Pane (tempo de segurar pela metade); votação (voto definitivo, encerramento quando todos votam, voto em qualquer pessoa "na partida").
+    - Ficam como estão: andar fecha o puzzle aberto (progresso guardado a partir da Etapa 3), solta o conserto e interrompe a tarefa de fachada; com o chat desligado, a fase de discussão continua (conversa por voz); o anfitrião silencia até o fim da partida; na reunião, quem andava para, os vivos voltam ao Hall, as sombras ficam onde estavam e os achados não avisados continuam nas salas; o descanso inicial do susto termina junto com o início protegido; o filtro de palavras do chat fica no servidor (Etapa 6); a ação `ready` e a fase `lobby` ficam no `kit` (Etapa 6).
 
 ## 19. Registro de decisões
 
 Decisão nova entra no topo, com data e motivo.
 
+- **09/12/2026 — Pontos em aberto 23 e 24 (Etapa 1).** (23) A dica paga custa só a espera de 10 s, sem tirar pontos (`hints.pointPenalty: 0`), para que 100% da casa seja "todas as tarefas feitas"; uma única dica paga não tira mais a vitória por tarefas. (24) A sombra anda, assiste e faz as próprias tarefas, e não conserta, não usa o quadro de presença nem espia; o equilíbrio fica em aberto para a simulação (Etapa 4). As demais escolhas de implementação da Etapa 1 foram confirmadas; quadro de presença, travessuras, Zeladora na Pane e votação voltam a ser avaliados no protótipo de sensação (Etapa 2). Mudança: a votação acaba quando todos que aparecem "na partida" já votaram (`meeting.endVoteWhenAllVoted`), mas vai até o fim do prazo se houver sombra ainda não achada, para não revelar a eliminação. Motivo: barra honesta e fácil de entender, ninguém fica de fora depois do susto e reunião mais ágil sem vazar informação; propostas do Claude aprovadas pelo dono do projeto.
 - **09/12/2026 — Pontos em aberto 13 a 18 (Etapa 1).** (13) Pular conta como candidato: Pular mais votado ou empate no topo = ninguém eliminado. (14) Ordem de precedência da vitória na seção 10. (15) O símbolo da pessoa (forma, cor e letra) chama-se `badge` no código, para não confundir com o token de autenticação do assento. (16) O estado da Pane guarda as válvulas pelo `StationId`, e não por sala fixa. (17) O mínimo de 3 pessoas é validado no lobby (`kit`); o motor aceita partidas só com bots (sandbox e simulação). (18) O Escorregadio exige pelo menos 2 Traquinas (valor em dados). Motivo: remover ambiguidades antes do motor; propostas do Claude aprovadas pelo dono do projeto.
 - **09/12/2026 — Validador de schema.** Zod 4, só no pacote `content` (o motor continua sem dependências). Motivo: biblioteca conhecida e mantida, sem dependências, licença MIT.
 - **09/12/2026 — Stack confirmada (Etapa 0).** TypeScript 6 estrito, Svelte 5, Vite 8 com PWA, pnpm 11, Vitest 4, fast-check, Playwright, axe-core, ESLint 10, Prettier 3 e Cloudflare Workers + Durable Objects (wrangler 4). Motivo: a proposta da spec, com as versões mais novas compatíveis entre si (TypeScript 7 e Vitest 5 ainda não são aceitos por ferramentas da stack). Sem arquivo de licença por enquanto (todos os direitos reservados); E2E de fumaça no CI desde a Etapa 0. Detalhes em `CLAUDE.md`.

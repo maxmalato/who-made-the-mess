@@ -71,7 +71,7 @@ O objetivo é **sentir o jogo antes de investir em telas e puzzles**. Entrega o 
 
 - Interface `PuzzleDef` e os **8 tipos** (Fios, Luzes, Deslizante, Encanamento, Sudoku mini, Sequência, Cofre, Palavras) em **3 níveis**: gerador com semente, estado, `apply`, `isSolved`, `verify`, solucionador e dicas.
 - Palavras com lista PT-BR curada e revisada, adequada a crianças.
-- Dica sob medida: `chooseHintKind` e os custos (primeira grátis; depois 10 s e −1 ponto, mínimo 1).
+- Dica sob medida: `chooseHintKind` e os custos (primeira grátis; depois espera de 10 s, sem tirar pontos; decisão de 09/12/2026).
 - Ligação com o motor: sorteio por estação (sem repetir tipo na sala, no máximo 2 do mesmo tipo por pessoa), instância por (semente da partida, estação, assento), progresso guardado ao sair, trocar o puzzle (mesmo nível, 15 s).
 - Testes (fast-check): sempre resolvível, solucionador resolve, dica nunca piora, Sudoku mini com solução única, Cofre e Palavras sem vazar o segredo.
 - Relatório de dificuldade (passos mínimos e tempo estimado por tipo e nível), base para calibrar pontos.
