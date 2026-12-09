@@ -14,6 +14,19 @@
   let { conn, view, tx, rejectText }: Props = $props()
 
   const SHOW_MS = 3500
+  const nameOf = (seat: string): string => view.roster.find((r) => r.seat === seat)?.nickname ?? '?'
+  /** Avisos da sala (servidor): bot assumiu, alguém voltou, a mesa saiu ou voltou. */
+  const roomToast = $derived.by(() => {
+    const entry = conn.roomLog[0]
+    if (!entry || ticker.real - entry.real > SHOW_MS) return null
+    const n = entry.notice
+    if (n.kind === 'bot-took-over') return tx.tf('notice.botTookOver', { name: nameOf(n.seat) })
+    if (n.kind === 'player-returned')
+      return tx.tf('notice.playerReturned', { name: nameOf(n.seat) })
+    if (n.kind === 'seat-away') return tx.tf('notice.seatAway', { name: nameOf(n.seat) })
+    if (n.kind === 'table-away') return tx.t('notice.tableAway')
+    return tx.t('notice.tableBack')
+  })
   const toast = $derived.by(() => {
     for (const entry of conn.log) {
       if (ticker.real - entry.real > SHOW_MS) break
@@ -42,6 +55,8 @@
 <div class="toasts" aria-live="polite">
   {#if rejectText}
     <p class="toast reject" role="status"><Icon name="scare" /> {rejectText}</p>
+  {:else if roomToast}
+    <p class="toast info" role="status"><Icon name="signal" /> {roomToast}</p>
   {:else if toast}
     <p class="toast {toast.kind}" role="status">
       <Icon name={toast.kind === 'done' ? 'check' : toast.kind === 'scare' ? 'scare' : 'star'} />

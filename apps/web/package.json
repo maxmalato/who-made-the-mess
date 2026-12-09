@@ -20,6 +20,7 @@
     "@who-made-the-mess/bots": "workspace:*",
     "@who-made-the-mess/content": "workspace:*",
     "@who-made-the-mess/engine": "workspace:*",
+    "@who-made-the-mess/protocol": "workspace:*",
     "@who-made-the-mess/puzzles": "workspace:*"
   },
   "devDependencies": {

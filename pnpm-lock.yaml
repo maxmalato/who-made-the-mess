@@ -105,6 +105,9 @@ importers:
       '@who-made-the-mess/engine':
         specifier: workspace:*
         version: link:../../packages/engine
+      '@who-made-the-mess/protocol':
+        specifier: workspace:*
+        version: link:../../packages/protocol
       '@who-made-the-mess/puzzles':
         specifier: workspace:*
         version: link:../../packages/puzzles

@@ -27,4 +27,8 @@ export interface LobbyInfo {
   options: LobbyOptions
   minPlayers: number
   maxPlayers: number
+  /** Mínimo de pessoas de verdade (o servidor confere; ausente na galeria). */
+  minHumans?: number
+  /** O servidor já aceita começar (assentos e pessoas suficientes). */
+  canStart?: boolean
 }

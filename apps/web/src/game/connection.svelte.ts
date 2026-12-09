@@ -9,6 +9,7 @@ import type {
   SeatView,
   TableView,
 } from '@who-made-the-mess/engine'
+import type { RoomNotice, RoomStatus } from '@who-made-the-mess/protocol'
 
 /** Tempo real, atualizado 5 vezes por segundo, para as contagens regressivas. */
 export const ticker = $state({ real: performance.now() })
@@ -39,6 +40,13 @@ export interface Update {
   settings: RoomSettings
 }
 
+/** Aviso da sala (conexões, bots, mesa) com a hora em que chegou. */
+export interface RoomLogEntry {
+  id: number
+  real: number
+  notice: RoomNotice
+}
+
 export interface LogEntry {
   id: number
   /** Tempo real em que o evento chegou (para os avisos rápidos). */
@@ -50,7 +58,10 @@ const LOG_SIZE = 30
 
 export abstract class Connection {
   update = $state<Update | null>(null)
-  reject = $state<{ reason: RejectReason; real: number } | null>(null)
+  reject = $state<{ reason: RejectReason | string; real: number } | null>(null)
+  /** Situação pública da sala no servidor (modo, mesa, bots); `null` no sandbox. */
+  room = $state<RoomStatus | null>(null)
+  roomLog = $state<RoomLogEntry[]>([])
   log = $state<LogEntry[]>([])
   /** Ligado ao anfitrião agora? (falso = conexão perdida, tentando de novo). */
   online = $state(true)
@@ -80,7 +91,15 @@ export abstract class Connection {
     }
   }
 
-  rejected(reason: RejectReason): void {
+  /** Avisos da sala que chegaram junto com uma atualização. */
+  receiveNotices(notices: readonly RoomNotice[]): void {
+    if (notices.length === 0) return
+    const real = performance.now()
+    const entries = notices.map((notice) => ({ id: this.nextLogId++, real, notice }))
+    this.roomLog = [...entries.reverse(), ...this.roomLog].slice(0, LOG_SIZE)
+  }
+
+  rejected(reason: RejectReason | string): void {
     this.reject = { reason, real: performance.now() }
   }
 }

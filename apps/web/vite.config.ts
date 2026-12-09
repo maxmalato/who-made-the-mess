@@ -1,7 +1,7 @@
 /// <reference types="vitest/config" />
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { appName } from '@who-made-the-mess/content'
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, type Plugin, type ProxyOptions } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { sandboxLan } from './dev/sandbox-lan-plugin.ts'
 
@@ -11,7 +11,22 @@ const injectAppName: Plugin = {
   transformIndexHtml: (html) => html.replaceAll('%APP_NAME%', appName),
 }
 
+// Servidor local da Cloudflare (`pnpm --filter @who-made-the-mess/server dev`). Em `vite dev`,
+// /api (HTTP e WebSocket) vai para ele. O Worker só aceita pedidos do próprio site, então o
+// proxy reescreve o Origin para o do Worker.
+const WORKER = process.env['WORKER_URL'] ?? 'http://localhost:8787'
+const workerProxy: ProxyOptions = {
+  target: WORKER,
+  ws: true,
+  changeOrigin: true,
+  configure: (proxy) => {
+    proxy.on('proxyReq', (req) => req.setHeader('origin', WORKER))
+    proxy.on('proxyReqWs', (req) => req.setHeader('origin', WORKER))
+  },
+}
+
 export default defineConfig({
+  server: { proxy: { '/api': workerProxy } },
   build: {
     // Alvo conservador por causa dos navegadores de Smart TV (spec, seção 2). A TV mínima
     // suportada ainda será definida; o teste em TV real acontece na Etapa 7.
@@ -26,7 +41,11 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'favicon.ico', 'icons/icon-180-apple-touch.png'],
       // As fontes (woff2) também ficam guardadas no aparelho; o .woff antigo, não.
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,woff2}'] },
+      // A API (/api) nunca passa pelo service worker.
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,woff2}'],
+        navigateFallbackDenylist: [/^\/api\//],
+      },
       manifest: {
         name: appName,
         short_name: appName,

@@ -17,11 +17,22 @@
     onreroll?: () => void
     onoptions?: (o: LobbyOptions) => void
     onaddbot?: () => void
+    onremovebot?: (index: number) => void
     onstart?: () => void
+    onleave?: () => void
   }
-  let { lobby, tx, isHost, onreroll, onoptions, onaddbot, onstart }: Props = $props()
+  let { lobby, tx, isHost, onreroll, onoptions, onaddbot, onremovebot, onstart, onleave }: Props =
+    $props()
   const me = $derived(lobby.seats.find((s) => s.you) ?? null)
-  const enough = $derived(lobby.seats.length >= lobby.minPlayers)
+  const humans = $derived(lobby.seats.filter((s) => !s.bot).length)
+  const enoughSeats = $derived(lobby.seats.length >= lobby.minPlayers)
+  const enough = $derived(lobby.canStart ?? enoughSeats)
+  const waitText = $derived.by(() => {
+    if (enough) return tx.t('lobby.ready')
+    if (!enoughSeats) return tx.tf('lobby.needMore', { n: lobby.minPlayers - lobby.seats.length })
+    const min = lobby.minHumans ?? 0
+    return tx.tf('lobby.needHumans', { n: Math.max(1, min - humans), min })
+  })
   const full = $derived(lobby.seats.length >= lobby.maxPlayers)
   const CHATS: ChatMode[] = ['free', 'phrasesOnly', 'off']
   const CHAT_KEY = {
@@ -67,6 +78,11 @@
         </span>
         {#if s.host}<span class="tag">{tx.t('lobby.host')}</span>{/if}
         {#if s.bot}<span class="tag"><Icon name="robot" size={16} /> {tx.t('lobby.bot')}</span>{/if}
+        {#if s.bot && isHost && onremovebot}
+          <button class="btn btn-ghost small" onclick={() => onremovebot(i)}>
+            {tx.t('lobby.removeBot')}
+          </button>
+        {/if}
       </li>
     {/each}
   </ul>
@@ -121,11 +137,7 @@
       </button>
     </section>
     <div class="foot">
-      <p class="muted center">
-        {enough
-          ? tx.t('lobby.ready')
-          : tx.tf('lobby.needMore', { n: lobby.minPlayers - lobby.seats.length })}
-      </p>
+      <p class="muted center">{waitText}</p>
       <button class="btn btn-primary btn-block" disabled={!enough} onclick={onstart}>
         {tx.t('lobby.start')}
       </button>
@@ -135,6 +147,9 @@
       <OptionsSummary options={lobby.options} {tx} />
     </section>
     <p class="wait" aria-live="polite">{tx.t('lobby.waitHost')}</p>
+  {/if}
+  {#if onleave}
+    <button class="btn btn-ghost btn-block leave" onclick={onleave}>{tx.t('lobby.leave')}</button>
   {/if}
 </div>
 
@@ -242,6 +257,15 @@
   }
   .center {
     text-align: center;
+  }
+  .small {
+    margin-left: auto;
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 0.9rem;
+  }
+  .leave {
+    margin-top: 16px;
   }
   .wait {
     margin-top: 20px;

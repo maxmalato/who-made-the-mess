@@ -1,0 +1,106 @@
+<script lang="ts">
+  // A sala no servidor: lobby e partida. `role`: este aparelho é a mesa (só o público) ou um
+  // assento. As telas são as mesmas do sandbox; aqui só se liga a conexão de rede a elas.
+  import { onDestroy } from 'svelte'
+  import type { Text } from '../game/text.ts'
+  import { NetConnection } from '../net/net-connection.svelte.ts'
+  import type { LobbyInfo, LobbyOptions } from '../ui/lobby/types.ts'
+  import PhoneLobby from '../ui/lobby/PhoneLobby.svelte'
+  import TableLobby from '../ui/lobby/TableLobby.svelte'
+  import PhoneScreen from '../ui/phone/PhoneScreen.svelte'
+  import TableScreen from '../ui/table/TableScreen.svelte'
+  import RoomProblem from './RoomProblem.svelte'
+
+  interface Props {
+    code: string
+    role: 'table' | 'seat'
+    tx: Text
+  }
+  let { code, role, tx }: Props = $props()
+
+  // A conexão vive enquanto a página da sala estiver aberta (o código não muda nela).
+  // svelte-ignore state_referenced_locally
+  const conn = new NetConnection(code, role)
+  onDestroy(() => conn.close())
+
+  const lobby = $derived(conn.lobby)
+  const info = $derived.by((): LobbyInfo | null => {
+    if (!lobby) return null
+    return {
+      code: lobby.code,
+      joinUrl: `${location.origin}/#/join/${lobby.code}`,
+      seats: lobby.seats.map((s) => ({
+        nickname: s.nickname,
+        badge: s.badge,
+        bot: s.bot,
+        connected: s.connected,
+        host: s.host,
+        you: s.seat === lobby.you,
+      })),
+      options: lobby.options,
+      minPlayers: lobby.minSeats,
+      maxPlayers: lobby.maxSeats,
+      minHumans: lobby.minHumans,
+      canStart: lobby.canStart,
+    }
+  })
+  const isHost = $derived(lobby !== null && lobby.hostSeat !== null && lobby.hostSeat === lobby.you)
+
+  function removeBot(index: number): void {
+    const seat = lobby?.seats[index]
+    if (seat?.bot) conn.lobbyCommand({ type: 'remove-bot', seat: seat.seat })
+  }
+
+  function leave(): void {
+    conn.leave()
+    location.hash = '#/'
+  }
+</script>
+
+{#if conn.error}
+  <RoomProblem error={conn.error} {tx} onplayhere={() => conn.reconnect()} />
+{:else if !lobby || !info}
+  <div class="wait" role="status"><p>{tx.t('home.connecting')}</p></div>
+{:else if lobby.phase === 'lobby'}
+  {#if role === 'table'}
+    <TableLobby lobby={info} {tx} />
+  {:else}
+    <div class="phone-lobby">
+      <PhoneLobby
+        lobby={info}
+        {tx}
+        {isHost}
+        onreroll={() => conn.lobbyCommand({ type: 'reroll-nickname' })}
+        onoptions={(o: LobbyOptions) =>
+          conn.lobbyCommand({ type: 'set-options', options: { ...o } })}
+        onaddbot={() => conn.lobbyCommand({ type: 'add-bot' })}
+        onremovebot={removeBot}
+        onstart={() => conn.lobbyCommand({ type: 'start' })}
+        onleave={leave}
+      />
+    </div>
+  {/if}
+{:else if role === 'table'}
+  <TableScreen {conn} {tx} {code} />
+{:else}
+  <div class="phone"><PhoneScreen {conn} {tx} haptics /></div>
+{/if}
+
+<style>
+  .wait {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    color: var(--text-2);
+  }
+  .phone {
+    height: 100vh;
+    height: 100dvh;
+  }
+  .phone-lobby {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+</style>

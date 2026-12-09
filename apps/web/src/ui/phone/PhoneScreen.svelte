@@ -110,7 +110,12 @@
       <p class="muted">{tx.t('ui.waiting')}</p>
     </div>
   {:else}
-    <ConnectionBanner online={conn.online} bot={update.bot} {tx} />
+    <ConnectionBanner
+      online={conn.online}
+      bot={update.bot}
+      {tx}
+      tableOffline={conn.room?.mode === 'table' && conn.room.tableOnline === false}
+    />
     {#if screen === 'role'}
       <RoleReveal {view} {tx} onready={() => (roleSeen = true)} />
     {:else if screen === 'over'}

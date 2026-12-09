@@ -43,7 +43,7 @@ export function makeText(locale: Locale) {
     prank: (p: PrankType): string => k(`prank.${p}`),
     side: (s: Side): string => k(`side.${s}`),
     special: (s: SpecialRole): string => k(`special.${s}`),
-    reject: (r: RejectReason): string => k(`reject.${r}`),
+    reject: (r: RejectReason | string): string => k(`reject.${r}`) ?? k('reject.unknown'),
   }
 }
 
