@@ -68,6 +68,6 @@ Diferenças da implementação em relação aos mockups (a aprovar):
   de 4,5:1.
 - **Fontes:** enquanto a hospedagem das fontes não for aprovada (dependência nova), o app usa
   as fontes do sistema no lugar de Fredoka e Nunito.
-- **QR do lobby da mesa:** espaço reservado com o código e o endereço; o QR de verdade entra quando
-  o gerador for aprovado (dependência nova).
+- **QR do lobby da mesa:** gerado pelo próprio app (`apps/web/src/lib/qr.ts`, sem dependência), em SVG,
+  com o código e o endereço escritos embaixo.
 - Na mesa, com mais de 8 pessoas, a lista passa para 3 colunas para caber na tela.
