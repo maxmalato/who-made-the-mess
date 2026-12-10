@@ -9,7 +9,7 @@ export type Shot =
   | {
       kind: 'phone'
       conn: StaticConnection
-      tab?: 'room' | 'tasks' | 'house'
+      tab?: 'room' | 'tasks' | 'house' | 'map'
       reveal?: boolean
       peek?: boolean
     }
@@ -29,7 +29,7 @@ export interface Fixture {
   make: () => Shot
 }
 
-const phone = (conn: StaticConnection, tab: 'room' | 'tasks' | 'house' = 'room'): Shot => ({
+const phone = (conn: StaticConnection, tab: 'room' | 'tasks' | 'house' | 'map' = 'room'): Shot => ({
   kind: 'phone',
   conn,
   tab,
@@ -219,6 +219,30 @@ export const FIXTURES: Fixture[] = [
         .do(t, { type: 'prank', prank: 'blackout' })
         .wait(5000)
       return phone(s.conn(s.seat('resident')), 'house')
+    },
+  },
+  {
+    id: 'map',
+    group: 'game',
+    title: 'Aba Mapa (Morador)',
+    isNew: true,
+    make: () => {
+      const s = base()
+      const me = s.seat('resident')
+      return phone(s.place(me, 'kitchen').conn(me), 'map')
+    },
+  },
+  {
+    id: 'map-trickster',
+    group: 'game',
+    title: 'Aba Mapa (Traquinas, com porta trancada)',
+    isNew: true,
+    make: () => {
+      const s = base()
+      const t = s.seat('trickster')
+      s.place(t, 'hall')
+      s.do(t, { type: 'prank', prank: 'doorLock', door: ['hall', 'kitchen'] }).wait(1000)
+      return phone(s.conn(t), 'map')
     },
   },
   {

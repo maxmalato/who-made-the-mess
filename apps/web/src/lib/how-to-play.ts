@@ -145,7 +145,10 @@ export function howToPlay(tx: Text, data: GameData): HowSection[] {
     {
       id: 'screens',
       title: tx.t('how.screens.title'),
-      lines: [tx.tf('how.screens.text', { tab: tx.t('ui.tabHouse') })],
+      lines: [
+        tx.tf('how.screens.text', { tab: tx.t('ui.tabHouse') }),
+        tx.tf('how.screens.map', { tab: tx.t('ui.tabMap') }),
+      ],
     },
   ]
 }

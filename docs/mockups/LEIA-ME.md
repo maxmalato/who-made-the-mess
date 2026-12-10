@@ -32,7 +32,7 @@ Os mockups são **referência visual**, não especificação. Em qualquer confli
 - **Pontos e tempos** nos mockups são valores **iniciais** e serão calibrados (regras, seção 18).
 - **Nomes de pessoas** (Ana, Bruno, Carla...) são exemplos fictícios; o jogo usa apelidos gerados por listas.
 - **Fichas de pessoa:** 8 desenhadas (círculo, quadrado arredondado, triângulo, losango, hexágono, octógono, escudo, cruz). Faltam 4 para 12 pessoas (pentágono, estrela, coração, divisa), a definir na Etapa 8.
-- **Opção B** (tudo em uma tela do celular) está desenhada só para registro. A decisão é a **Opção A** (3 abas: Sala · Tarefas · Casa).
+- **Opção B** (tudo em uma tela do celular) está desenhada só para registro. A decisão é a **Opção A** (3 abas: Sala · Tarefas · Casa; a aba Mapa entrou depois, em 10/12/2026, sem mockup).
 - **Recursos de CSS:** os mockups usam `clip-path`, `inset` e `gap` por rapidez. Na implementação, desenhe as fichas e ícones em **SVG** e evite esses recursos na tela da mesa (Smart TVs antigas).
 - **Fontes:** Fredoka (títulos) e Nunito (texto), carregadas do Google Fonts nos mockups. Na implementação, hospede as fontes junto do app (sem chamar terceiros em produção, por privacidade e por funcionar sem internet externa).
 - **Nome e logo:** "Quem Bagunçou?" é provisório (pílula "Nome em verificação (INPI)" nos mockups). Os mockups **não** mostram o logo; o logo aprovado está em `docs/brand/`. Na Etapa 5, aplique-o nos cabeçalhos (mesa e lobby) e no PWA.

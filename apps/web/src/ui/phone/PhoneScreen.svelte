@@ -1,7 +1,7 @@
 <script lang="ts">
   // Celular de uma pessoa (spec, seção 11): só desenha a própria SeatView e envia ações.
-  // Nunca calcula regra; recusas do motor aparecem como aviso. Opção A: 3 abas no rodapé
-  // (Sala · Tarefas · Casa) e alerta fixo no topo.
+  // Nunca calcula regra; recusas do motor aparecem como aviso. Opção A: abas no rodapé
+  // (Sala · Tarefas · Casa · Mapa) e alerta fixo no topo.
   import type { Snippet } from 'svelte'
   import { gameData } from '@who-made-the-mess/content'
   import type { SeatView } from '@who-made-the-mess/engine'
@@ -12,6 +12,7 @@
   import PuzzleHost from '../puzzles/PuzzleHost.svelte'
   import ConnectionBanner from './ConnectionBanner.svelte'
   import HouseTab from './HouseTab.svelte'
+  import MapTab from './MapTab.svelte'
   import MeetingScreen from './MeetingScreen.svelte'
   import PeekScreen from './PeekScreen.svelte'
   import RoleReveal from './RoleReveal.svelte'
@@ -29,7 +30,7 @@
     /** Pula a revelação do papel (galeria de telas). */
     skipReveal?: boolean
     /** Aba inicial (galeria de telas). */
-    initialTab?: 'room' | 'tasks' | 'house'
+    initialTab?: Tab
     /** Começa com a tela de espiar aberta (galeria de telas). */
     initialPeek?: boolean
     /** Botões embaixo da tela final (jogar de novo, sair), quando a sala é online. */
@@ -45,14 +46,20 @@
     endActions,
   }: Props = $props()
 
-  const TAB_KEY = { room: 'ui.tabRoom', tasks: 'ui.tabTasks', house: 'ui.tabHouse' } as const
+  type Tab = 'room' | 'tasks' | 'house' | 'map'
+  const TAB_KEY = {
+    room: 'ui.tabRoom',
+    tasks: 'ui.tabTasks',
+    house: 'ui.tabHouse',
+    map: 'ui.tabMap',
+  } as const
   const update = $derived(conn.update)
   const view = $derived(update && update.view.kind === 'seat' ? (update.view as SeatView) : null)
   const now = $derived(conn.now())
 
   // Estado só da tela (não é regra): aba, papel já visto, sombra já vista, espiar aberto.
   // svelte-ignore state_referenced_locally
-  let tab = $state<'room' | 'tasks' | 'house'>(initialTab)
+  let tab = $state<Tab>(initialTab)
   // svelte-ignore state_referenced_locally
   let roleSeen = $state(skipReveal)
   let shadeSeen = $state(false)
@@ -150,8 +157,10 @@
           <RoomTab {view} {now} {tx} {conn} onpeek={() => (peekOpen = true)} />
         {:else if tab === 'tasks'}
           <TasksTab {view} {tx} />
-        {:else}
+        {:else if tab === 'house'}
           <HouseTab {view} {tx} />
+        {:else}
+          <MapTab {view} {tx} />
         {/if}
       </div>
       <nav class="tabs" aria-label={tx.t('ui.tabs')}>
@@ -168,6 +177,9 @@
               {newNotices}<span class="sr-only"> {tx.t('ui.newNotices')}</span>
             </span>
           {/if}
+        </button>
+        <button class="btn" aria-pressed={tab === 'map'} onclick={() => (tab = 'map')}>
+          {tx.t('ui.tabMap')}
         </button>
       </nav>
     {/if}
@@ -214,12 +226,15 @@
   }
   .tabs .btn {
     flex: 1;
+    min-width: 0;
     min-height: 56px;
+    padding-right: 4px;
+    padding-left: 4px;
     border-color: var(--border);
-    font-size: 1.1rem;
+    font-size: 1rem;
   }
   .tabs .btn + .btn {
-    margin-left: 8px;
+    margin-left: 6px;
   }
   .tabs .btn[aria-pressed='true'] {
     border-color: var(--text-3);

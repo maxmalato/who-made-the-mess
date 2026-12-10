@@ -30,6 +30,8 @@ describe('Como jogar', () => {
     expect(text).toContain('Sótão ↔ Porão')
     expect(text).toContain('válvulas no Sótão e na Garagem')
     expect(text).toContain('fusíveis no Porão')
+    expect(text).toContain('Na aba Mapa')
+    expect(text).toContain('nunca mostra onde estão as outras pessoas')
   })
 
   it('mostra o número de Traquinas como lista, um item por faixa de jogadores', () => {
