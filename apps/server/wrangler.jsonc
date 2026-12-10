@@ -3,7 +3,9 @@
 // (.github/workflows/deploy.yml), só a partir da main (docs/deploy.md).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "who-made-the-mess",
+  // Nome do Worker: forma o endereço https://quembaguncou.codemalato.workers.dev (pedido do dono
+  // do projeto, 10/12/2026). O nome de código do projeto continua `who-made-the-mess`.
+  "name": "quembaguncou",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": false },

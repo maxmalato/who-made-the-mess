@@ -30,7 +30,7 @@ O token aparece **uma vez só**. Copie direto para o GitHub (passo 2) e não gua
 
 O **Account ID** fica no painel: **Workers & Pages → Overview**, na coluna da direita.
 
-Na primeira vez, o painel pede para escolher o **subdomínio `workers.dev`** da conta (Workers & Pages). O jogo fica em `https://who-made-the-mess.SEU-SUBDOMINIO.workers.dev`.
+Na primeira vez, o painel pede para escolher o **subdomínio `workers.dev`** da conta (Workers & Pages). O endereço `workers.dev` é sempre `nome-do-worker.subdominio-da-conta.workers.dev`. O Worker se chama `quembaguncou` (`apps/server/wrangler.jsonc`) e o subdomínio da conta é `codemalato`, então o jogo fica em **https://quembaguncou.codemalato.workers.dev**.
 
 ## 2. Segredos no GitHub (ambiente `production`)
 
@@ -49,7 +49,7 @@ Os dois são **segredos**, não variáveis: a documentação da Cloudflare manda
 
 ## 3. Publicar
 
-**Actions → Publicar → Run workflow**, com a branch `main`. Ao fim, o passo "Publicar na Cloudflare" mostra o endereço `workers.dev`.
+**Actions → Publicar → Run workflow**, com a branch `main`. O primeiro passo confere as credenciais na própria Cloudflare: se o token está ativo e qual é o subdomínio `workers.dev` da conta (precisa ser `codemalato`). Ele nunca mostra os valores. O último passo confere se o endereço publicado responde.
 
 ## 4. Checar a CPU
 
@@ -57,7 +57,7 @@ Os dois são **segredos**, não variáveis: a documentação da Cloudflare manda
 
 A tabela tem uma linha para cada tipo de invocação: abrir conexão, mensagem do WebSocket, alarme e `fetch`. Os 10 ms do plano gratuito valem com certeza para o Worker. A documentação não diz se valem também para o Durable Object, que tem 30 s por mensagem e por alarme. Se o objeto passar de 10 ms sem estourar, registre o resultado. Se estourar, reduza `puzzleParams` do nível difícil, mudando os dados e não o código (spec, seção 9).
 
-Depois, confira no painel: **Workers & Pages → who-made-the-mess → Metrics** (erros e CPU) e **Durable Objects → Metrics** (duração em GB-s, requisições e linhas escritas da partida). Compare com a estimativa da spec, seção 9.
+Depois, confira no painel: **Workers & Pages → quembaguncou → Metrics** (erros e CPU) e **Durable Objects → Metrics** (duração em GB-s, requisições e linhas escritas da partida). Compare com a estimativa da spec, seção 9.
 
 ## 5. Itens que pedem HTTPS (roteiro de aparelhos)
 
@@ -65,6 +65,7 @@ Com o endereço publicado, faça os itens **(HTTPS)** de `docs/device-test.md`: 
 
 ## Segurança
 
-- O fluxo de publicação só lê o código (`contents: read`), só roda na `main` e só recebe os segredos no passo que publica.
+- O fluxo de publicação só lê o código (`contents: read`), só roda na `main` e só recebe os segredos nos passos que conferem e publicam.
+- **Os logs do GitHub Actions deste repositório são públicos.** Os fluxos nunca imprimem o token, o Account ID nem e-mail (por isso não usam `wrangler whoami`). O GitHub também esconde o valor dos segredos se eles aparecerem.
 - O `wrangler tail` da checagem de CPU fica só na máquina do job. O resumo mostra só números: nenhum endereço, código de sala, log ou erro.
 - Para revogar o acesso: apague o token no painel da Cloudflare (**API Tokens → Roll** ou **Delete**) e o segredo no GitHub.

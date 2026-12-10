@@ -339,7 +339,7 @@ Os pings contam aqui como mensagens recebidas (a documentação não deixa claro
 Automatizado na Etapa 9: o fluxo manual "Checar CPU na Cloudflare" (`.github/workflows/cpu-check.yml`) faz os passos 1 e 2 com uma partida de 12 assentos (3 celulares e 9 bots; os bots abrem estações e o servidor gera os puzzles) e resume o `cpuTime` por tipo de invocação. O resumo mostra só números (`apps/server/scripts/cpu-report.mjs`). Passo a passo em `docs/deploy.md`.
 
 1. Publicar numa conta de teste (`pnpm --filter @who-made-the-mess/server exec wrangler deploy`) e jogar uma partida de 12 assentos (pessoas + bots), abrindo estações de nível difícil (Encanamento e Sudoku).
-2. No painel (Workers & Pages → `who-made-the-mess` → Metrics), conferir o **tempo de CPU** por invocação e se houve erro 1102. Em paralelo, `wrangler tail --format json` mostra `cpuTime` de cada evento.
+2. No painel (Workers & Pages → `quembaguncou` → Metrics), conferir o **tempo de CPU** por invocação e se houve erro 1102. Em paralelo, `wrangler tail --format json` mostra `cpuTime` de cada evento.
 3. Em Durable Objects → Metrics, conferir a duração (GB-s), as requisições e as linhas escritas da partida e comparar com a estimativa acima.
 4. Se o pior caso passar de 10 ms: reduzir `puzzleParams` do nível difícil (dados, não código) ou gerar a instância fora do caminho da ação (ver o registro de decisões). Não trocar de plano sem o dono do projeto.
 

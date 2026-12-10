@@ -8,8 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       url:
-        description: 'Endereço publicado, como https://who-made-the-mess.SEU-SUBDOMINIO.workers.dev'
+        description: 'Endereço publicado'
         required: true
+        default: 'https://quembaguncou.codemalato.workers.dev'
         type: string
       minutes:
         description: Tempo máximo da partida, em minutos
@@ -41,6 +42,12 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
+      - name: Conferir as credenciais da Cloudflare
+        run: bash apps/server/scripts/check-cloudflare.sh
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          EXPECTED_SUBDOMAIN: codemalato
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @who-made-the-mess/web exec playwright install --with-deps chromium
       - name: Jogar e medir
