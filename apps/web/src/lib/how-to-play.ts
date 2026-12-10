@@ -4,10 +4,18 @@
 import type { GameData, RoomId, StationKind } from '@who-made-the-mess/engine'
 import type { Text } from '../game/text.ts'
 
+/** Um parágrafo, ou um parágrafo seguido de uma lista de itens. */
+export type HowLine = string | { text: string; items: string[] }
+
 export interface HowSection {
   id: string
   title: string
-  lines: string[]
+  lines: HowLine[]
+}
+
+/** Texto corrido de uma linha (parágrafo e itens), para buscas e testes. */
+export function lineText(line: HowLine): string {
+  return typeof line === 'string' ? line : [line.text, ...line.items].join(' ')
 }
 
 const sec = (ms: number): number => Math.round(ms / 1000)
@@ -22,8 +30,8 @@ const orList = (tx: Text, items: readonly (string | number)[]): string => list(t
 const andList = (tx: Text, items: readonly (string | number)[]): string =>
   list(tx, items, 'how.and')
 
-/** Faixas de jogadores com o mesmo número de Traquinas: "1 com 5 a 7 jogadores; …". */
-function tricksterRanges(tx: Text, byPlayers: Readonly<Record<string, number>>): string {
+/** Faixas de jogadores com o mesmo número de Traquinas: ["1 com 5 a 7 jogadores;", …]. */
+function tricksterRanges(tx: Text, byPlayers: Readonly<Record<string, number>>): string[] {
   const counts = Object.entries(byPlayers)
     .map(([players, n]) => [Number(players), n] as const)
     .sort((a, b) => a[0] - b[0])
@@ -33,7 +41,9 @@ function tricksterRanges(tx: Text, byPlayers: Readonly<Record<string, number>>):
     if (last && last.n === n && last.to === players - 1) last.to = players
     else ranges.push({ n, from: players, to: players })
   }
-  return ranges.map((r) => tx.tf('how.tricksterRange', r)).join('; ')
+  return ranges.map((r, i) =>
+    tx.tf(i === ranges.length - 1 ? 'how.tricksterRangeLast' : 'how.tricksterRange', r),
+  )
 }
 
 function roomsWith(data: GameData, kind: StationKind): RoomId[] {
@@ -51,11 +61,8 @@ export function howToPlay(tx: Text, data: GameData): HowSection[] {
       title: tx.t('how.goal.title'),
       lines: [
         tx.t('how.goal.text'),
-        tx.tf('how.players', {
-          min: r.players.min,
-          max: r.players.max,
-          list: tricksterRanges(tx, r.tricksterCountByPlayers),
-        }),
+        tx.tf('how.players', { min: r.players.min, max: r.players.max }),
+        { text: tx.t('how.tricksterCount'), items: tricksterRanges(tx, r.tricksterCountByPlayers) },
       ],
     },
     {

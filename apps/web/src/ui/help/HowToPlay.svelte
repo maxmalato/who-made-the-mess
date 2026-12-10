@@ -31,7 +31,16 @@
     {#each sections as s (s.id)}
       <section>
         <h3>{s.title}</h3>
-        {#each s.lines as line, i (i)}<p>{line}</p>{/each}
+        {#each s.lines as line, i (i)}
+          {#if typeof line === 'string'}
+            <p>{line}</p>
+          {:else}
+            <p class="lead">{line.text}</p>
+            <ul>
+              {#each line.items as item, j (j)}<li>{item}</li>{/each}
+            </ul>
+          {/if}
+        {/each}
       </section>
     {/each}
   </div>
@@ -89,6 +98,17 @@
   p {
     margin: 0 0 8px;
     line-height: 1.45;
+  }
+  .lead {
+    margin-bottom: 4px;
+  }
+  ul {
+    margin: 0 0 8px;
+    padding-left: 1.4em;
+    line-height: 1.45;
+  }
+  li {
+    margin-bottom: 2px;
   }
   .foot {
     padding: 8px 16px 16px;

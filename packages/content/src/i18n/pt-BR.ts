@@ -544,8 +544,10 @@ export const ptBR = {
   'how.goal.title': 'A festa',
   'how.goal.text':
     'Uma festa vai começar na mansão, mas alguém anda bagunçando tudo. Cada pessoa recebe um papel em segredo: Morador ou Traquinas.',
-  'how.players': 'De {min} a {max} jogadores (bots completam a sala). Traquinas: {list}.',
-  'how.tricksterRange': '{n} com {from} a {to} jogadores',
+  'how.players': 'De {min} a {max} jogadores (bots completam a sala).',
+  'how.tricksterCount': 'Traquinas:',
+  'how.tricksterRange': '{n} com {from} a {to} jogadores;',
+  'how.tricksterRangeLast': '{n} com {from} a {to} jogadores.',
   'how.residents.title': 'Moradores',
   'how.residents.walk':
     'Toque numa porta para ir à sala vizinha (leva {s} s). Você só vê quem está na mesma sala que você.',

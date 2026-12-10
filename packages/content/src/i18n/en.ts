@@ -531,8 +531,10 @@ export const en: Messages = {
   'how.goal.title': 'The party',
   'how.goal.text':
     'A party is about to start at the mansion, but someone keeps making a mess. Everyone gets a secret role: Resident or Trickster.',
-  'how.players': '{min} to {max} players (bots fill the room). Tricksters: {list}.',
-  'how.tricksterRange': '{n} with {from} to {to} players',
+  'how.players': '{min} to {max} players (bots fill the room).',
+  'how.tricksterCount': 'Tricksters:',
+  'how.tricksterRange': '{n} with {from} to {to} players;',
+  'how.tricksterRangeLast': '{n} with {from} to {to} players.',
   'how.residents.title': 'Residents',
   'how.residents.walk':
     'Tap a door to go to the next room (it takes {s} s). You only see who is in the same room as you.',

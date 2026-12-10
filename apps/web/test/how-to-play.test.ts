@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { gameData } from '@who-made-the-mess/content'
 import type { GameData } from '@who-made-the-mess/engine'
 import { makeText } from '../src/game/text.ts'
-import { howToPlay } from '../src/lib/how-to-play.ts'
+import { howToPlay, lineText } from '../src/lib/how-to-play.ts'
 
 const all = (data: GameData, locale: 'pt-BR' | 'en' = 'pt-BR'): string =>
   howToPlay(makeText(locale), data)
-    .flatMap((s) => [s.title, ...s.lines])
+    .flatMap((s) => [s.title, ...s.lines.map(lineText)])
     .join('\n')
 
 describe('Como jogar', () => {
@@ -22,12 +22,23 @@ describe('Como jogar', () => {
     const text = all(gameData)
     const r = gameData.rules
     expect(text).toContain(`De ${r.players.min} a ${r.players.max} jogadores`)
-    expect(text).toContain('1 com 5 a 7 jogadores; 2 com 8 a 10 jogadores; 3 com 11 a 12 jogadores')
+    expect(text).toContain(
+      'Traquinas: 1 com 5 a 7 jogadores; 2 com 8 a 10 jogadores; 3 com 11 a 12 jogadores.',
+    )
     expect(text).toContain(`por ${r.meeting.chatMs / 1000} s`)
     expect(text).toContain('10, 12 ou 15 minutos')
     expect(text).toContain('Sótão ↔ Porão')
     expect(text).toContain('válvulas no Sótão e na Garagem')
     expect(text).toContain('fusíveis no Porão')
+  })
+
+  it('mostra o número de Traquinas como lista, um item por faixa de jogadores', () => {
+    const goal = howToPlay(makeText('pt-BR'), gameData).find((s) => s.id === 'goal')
+    const list = goal?.lines.find((l) => typeof l !== 'string')
+    expect(list).toEqual({
+      text: 'Traquinas:',
+      items: ['1 com 5 a 7 jogadores;', '2 com 8 a 10 jogadores;', '3 com 11 a 12 jogadores.'],
+    })
   })
 
   it('muda junto quando um valor muda nos dados', () => {
