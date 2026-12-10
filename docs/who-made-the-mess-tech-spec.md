@@ -14,9 +14,14 @@ Fora de escopo da v1: contas, ranking, movimento contínuo em 2D, voz dentro do 
 
 **Confirmada em 09/12/2026** (versões e motivos em `CLAUDE.md`, seção "Stack"). TypeScript estrito, Svelte 5, Vite, `vite-plugin-pwa` (Workbox), pnpm monorepo, Vitest, fast-check, Playwright, axe-core, Cloudflare Workers com um Durable Object por sala (armazenamento SQLite, WebSocket com **API de hibernação**, **alarmes**). Validador de schema para os dados (por exemplo Zod; confirmar). Gerador de QR: biblioteca pequena e mantida (**dependência de produção nova: pedir aprovação**). Sem engine 3D nem canvas: a UI é HTML + SVG.
 
-**Navegadores de Smart TV são antigos** e só importam para a tela da mesa (opcional). Alvo de build conservador (por exemplo `es2017` e CSS com autoprefixer) e **teste em TV real** antes de fechar a etapa da mesa. Na tela da mesa, evite recursos recentes: `gap` em flexbox, `inset`, `aspect-ratio`, `:is()`/`:where()`, `clip-path` para desenhar peças, `structuredClone` e encadeamento opcional sem transpilar. Desenhe fichas de pessoa e ícones em **SVG inline**. Os mockups usam `clip-path`, `inset` e `gap` por rapidez; a implementação não deve copiá-los. **(a testar)**
+**Navegadores de Smart TV são antigos** e só importam para a tela da mesa (opcional). **Alvo mínimo: Chromium 69** (TVs de cerca de 2020, como Tizen 5.5 e webOS 5; definido na Etapa 7, **a testar** em TV real). Antes disso, o navegador nem roda módulos ES com `BigInt`, que o app usa ao carregar. Como isso é garantido:
 
-Funcionalidades de navegador do celular (todas com degradação elegante): **Screen Wake Lock API** (manter a tela ligada na partida; suportada nos principais navegadores desde 2024, **a testar** em iPhone e Android reais), `visibilitychange` e reconexão do WebSocket, **Vibration API** só onde existir (o Safari do iPhone não suporta; nunca depender dela).
+- **JS:** build com alvo `es2017` (o Vite transpila a sintaxe). O runtime do Svelte 5 e o Zod usam APIs mais novas já ao carregar (`globalThis`, `queueMicrotask`, `Object.fromEntries`, `String.prototype.replaceAll`), então `apps/web/src/lib/legacy.ts` traz **polyfills próprios** (sem dependência), importados antes de tudo em `main.ts`.
+- **CSS:** o Svelte 5 escreve os seletores com escopo como `.a li:where(.svelte-x)`, que o Chromium anterior ao 88 descarta. Um plugin PostCSS no `vite.config.ts` troca por `.a li.svelte-x` (como no Svelte 4); a comparação de capturas de todas as telas da galeria antes e depois não mostrou nenhuma diferença. O foco visível usa `:focus` com `:focus:not(:focus-visible)`, porque a TV é navegada pelo controle remoto.
+- **Proibido no CSS** (a regra inteira some na TV): `gap` em flexbox, `inset`, `aspect-ratio`, `:is()`/`:where()`/`:has()`, `min()`/`max()`/`clamp()`, `clip-path` para desenhar peças, `@container`, `@layer`, `color-mix()`, `translate`/`rotate`/`scale` como propriedades; `100dvh` só com fallback em `100vh` antes. Desenhe fichas de pessoa e ícones em **SVG inline**. Os mockups usam alguns desses recursos por rapidez; a implementação não deve copiá-los.
+- **Conferência automática:** `scripts/check-legacy.mjs` roda depois de todo `vite build` (JS precisa ser ES2017 válido; CSS sem os recursos proibidos) e o E2E `online/tv.spec.ts` joga com a mesa num navegador sem as APIs posteriores ao Chromium 69.
+
+Funcionalidades de navegador do celular (todas com degradação elegante): **Screen Wake Lock API** (manter a tela ligada na partida, no celular e na mesa; pedida de novo ao voltar para a página; só com HTTPS; sem ela, o lobby mostra uma dica; suportada nos principais navegadores desde 2024, **a testar** em iPhone e Android reais), `visibilitychange` e reconexão do WebSocket, **Vibration API** só onde existir (o Safari do iPhone não suporta; nunca depender dela).
 
 ## 3. Estrutura sugerida
 
@@ -364,7 +369,9 @@ Regras de UI:
 - Alvos de toque de pelo menos 44 px; botões principais de 56 a 64 px; no puzzle, a área de jogo ocupa a tela e o teclado do celular não cobre os controles (campo do chat fixo no fim, testar com teclado aberto).
 - Alarmes e prazos sempre com **texto + contagem + cor** (nunca só cor). Vibração só onde existir, sempre com alerta visual.
 - Vez, avisos e alarmes em `aria-live`. `prefers-reduced-motion` respeitado. PT-BR e EN. Leitura fácil para 8 anos.
-- Texto da mesa legível a 3 m (corpo de pelo menos 18 px na base 1280 × 720).
+- Texto da mesa legível a 3 m (corpo de pelo menos 18 px na base 1280 × 720; conferido pelo E2E da galeria em todas as telas da mesa).
+- **Endereço curto:** `site/CODIGO` abre a entrada na sala (o app troca para `#/join/CODIGO`). É o que vai no QR (menos denso) e o que a mesa mostra em destaque, junto do código. A mesa aberta num celular (`#/table/CODIGO` em tela pequena) vira entrada como jogador, com aviso.
+- **PWA:** manifesto com `id`, escopo e ícones de 192 e 512 px; o service worker guarda o app (abre sem rede depois da primeira visita); `/api` nunca passa pelo cache. Roteiro de teste em aparelhos reais: `docs/device-test.md`.
 
 ### 11.1 Tokens e peças dos mockups
 

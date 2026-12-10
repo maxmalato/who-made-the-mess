@@ -71,7 +71,8 @@ pnpm build         # vite build (web) e wrangler deploy --dry-run (server, sem p
 pnpm e2e           # Playwright no web (celular e mesa), com axe-core
 pnpm --filter @who-made-the-mess/web dev      # app web em desenvolvimento (sandbox em #/sandbox)
 pnpm --filter @who-made-the-mess/web dev:lan  # protótipo em rede local: mesa em #/host, celulares em #/play
-pnpm --filter @who-made-the-mess/server dev   # Worker local (wrangler dev)
+pnpm --filter @who-made-the-mess/server dev   # Worker local (wrangler dev), serve o build do web em http://localhost:8787
+pnpm --filter @who-made-the-mess/server dev:lan  # o mesmo, aberto na rede local (aparelhos reais: docs/device-test.md)
 ```
 
 Pacotes: `@who-made-the-mess/engine`, `puzzles`, `content`, `protocol`, `kit`, `bots`, `sim`, `web` e `server`. Scripts da simulação, fora do `pnpm test`: `pnpm --filter @who-made-the-mess/sim puzzle:report [sementes]` (relatório de dificuldade dos puzzles, grava `docs/puzzle-report.md`; Etapa 3) `simulate [--games N] [--players 5-12] [--rules '{...}'] [--skill '{...}']` (simulação em lote, grava `docs/sim-report.md`; com `--rules` ou `--skill`, só mostra a tabela), `calibration` (cenários de calibração, grava `docs/sim-calibration.md`) e `simulate:check` (versão reduzida, roda na CI; Etapa 4). Metas da simulação em `packages/content/src/data/sim-targets.json`.
@@ -149,4 +150,4 @@ Limites conferidos em 08/12/2026 (confirmar de novo antes de publicar): 100.000 
 - Alvos de toque de pelo menos 44 px (botões principais de 56 a 64 px), contraste mínimo 4,5:1, foco visível, rótulos claros, avisos e alarmes em `aria-live`, `prefers-reduced-motion` respeitado, vibração só onde existir e sempre com alerta visual. Linguagem de leitura fácil (8 anos). Texto da mesa legível a 3 m.
 - axe-core em todas as telas.
 - A tela da mesa só aparece quando `Math.min(screen.width, screen.height) >= 600` (tela física). Teste em aparelho real: iPhone e Android (Wake Lock, tela apagando, reconexão, teclado do chat), tablet, notebook e **navegador de Smart TV** antes de fechar a etapa de mesa.
-- **Navegadores de Smart TV são antigos:** na tela da mesa, desenhe peças em SVG e evite `gap` em flexbox, `inset`, `aspect-ratio`, `:is()` e `clip-path` para desenhar peças (spec, seção 2). Os mockups usam esses recursos por rapidez; a implementação não deve copiá-los.
+- **Navegadores de Smart TV são antigos** (alvo mínimo: Chromium 69, spec, seção 2): desenhe peças em SVG e não use `gap` em flexbox, `inset`, `aspect-ratio`, `:is()`/`:where()`/`:has()`, `min()`/`max()`/`clamp()` nem `clip-path` para desenhar peças. Os mockups usam esses recursos por rapidez; a implementação não deve copiá-los. O build confere isso (`apps/web/scripts/check-legacy.mjs`) e o `:where()` que o Svelte 5 gera é reescrito por um plugin PostCSS. API de navegador nova no código do app precisa de polyfill em `apps/web/src/lib/legacy.ts` ou de checagem antes de usar.

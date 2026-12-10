@@ -23,7 +23,7 @@ Os números abertos (pontos por nível, custo da dica, número de Traquinas, dur
 | 4 – Bots e simulação (portão do dono) | Concluída (09/12/2026; aprovada pelo dono; equilíbrio de 5 a 8 assentos no ponto em aberto 26) | `v0.5-sim` |
 | 5 – Telas (mesa e celular, em sandbox) | Concluída (09/12/2026; telas aprovadas pelo dono) | `v0.6-ui` |
 | 6 – Servidor e salas | Concluída (10/12/2026); teste de CPU na Cloudflare adiado para antes da publicação | `v0.7-server` |
-| 7 – Mesa na TV, PWA e aparelhos | Em andamento (10/12/2026) | `v0.8-tv-pwa` |
+| 7 – Mesa na TV, PWA e aparelhos | Em andamento (10/12/2026); falta o teste em aparelhos reais (dono do projeto) | `v0.8-tv-pwa` |
 | 8 – Acabamento | Não iniciada | `v0.9-polish` |
 | 9 – Partidas reais e publicação | Não iniciada | `v1.0` |
 
@@ -135,6 +135,8 @@ Como jogar e o que avaliar: [`docs/feel-prototype.md`](feel-prototype.md). Além
 - Alvo de build conservador e teste em **navegador de Smart TV real**, notebook por HDMI, tablet, iPhone e Android reais (tela apagando, reconexão, teclado do chat aberto).
 
 **Pronto quando:** partida completa com uma TV (ou notebook em HDMI) e 4 ou mais celulares, e outra só com celulares, em aparelhos reais, sem erro visual relevante.
+
+**Feito (10/12/2026, falta o teste em aparelhos reais):** alvo mínimo de Smart TV definido (Chromium 69, cerca de 2020) com polyfills próprios para o runtime do Svelte 5 e do Zod (`apps/web/src/lib/legacy.ts`), CSS do Svelte reescrito sem `:where()` (nenhuma diferença nas capturas das telas da galeria) e foco visível que funciona com o controle remoto; o build confere JS em ES2017 e CSS sem recursos novos (`scripts/check-legacy.mjs`). Mesa legível a 3 m (nenhum texto abaixo de 18 px no palco de 1280 × 720, conferido no E2E). Endereço curto `site/CODIGO` no QR e no lobby da mesa, junto do código. Mesa aberta num celular vira entrada como jogador, com aviso. Wake Lock no celular e na mesa durante a partida, com dica quando não há a API. PWA com manifesto completo, app abrindo sem rede depois da primeira visita. Testes: unidade (endereço curto, Wake Lock), E2E (mesa numa "TV antiga" sem as APIs posteriores ao Chromium 69, endereço curto, mesa em celular, manifesto, app sem rede, legibilidade da mesa). `dev:lan` no servidor e roteiro de teste em aparelhos reais em [`docs/device-test.md`](device-test.md). **Falta:** o teste em TV, notebook por HDMI, tablet, iPhone e Android reais (dono do projeto). Wake Lock e instalação do PWA só funcionam com HTTPS, ou seja, numa publicação de teste.
 
 ## Etapa 8 – Acabamento
 

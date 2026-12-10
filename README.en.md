@@ -6,7 +6,7 @@
 
 A **real-time social deduction game** for the web browser, themed **The Mansion**. 5 to 12 seats (people or bots), for all ages (8+).
 
-> **Status:** Stage 3 (puzzles) done: the 8 puzzle types in 3 levels are ready, with tailored hints, and you can already play them in the development sandbox, alone or with people on the same Wi-Fi (see [`docs/feel-prototype.md`](docs/feel-prototype.md), in Portuguese). Difficulty report in [`docs/puzzle-report.md`](docs/puzzle-report.md). Stage 4 (bots and simulation) done: simulation report in [`docs/sim-report.md`](docs/sim-report.md), calibration scenarios in [`docs/sim-calibration.md`](docs/sim-calibration.md) and analysis in [`docs/sim-analysis.md`](docs/sim-analysis.md). Stage 5 (table and phone screens, in the sandbox) done: every screen, including those missing from the mockups, can be seen in the screen gallery (`#/screens`). Stage 6 (server and rooms) done: the game now runs online (locally, with `wrangler dev`), with rooms joined by code and QR, phones only or with a table, reconnection and a bot that takes over for whoever drops; it is not published yet. Next step: table on the TV, PWA and real devices (Stage 7) (see the [roadmap](docs/ROADMAP.md)). The public name is **provisional** and depends on a trademark search (INPI) and a legal review. The documents in `docs/` are written in Brazilian Portuguese.
+> **Status:** Stage 3 (puzzles) done: the 8 puzzle types in 3 levels are ready, with tailored hints, and you can already play them in the development sandbox, alone or with people on the same Wi-Fi (see [`docs/feel-prototype.md`](docs/feel-prototype.md), in Portuguese). Difficulty report in [`docs/puzzle-report.md`](docs/puzzle-report.md). Stage 4 (bots and simulation) done: simulation report in [`docs/sim-report.md`](docs/sim-report.md), calibration scenarios in [`docs/sim-calibration.md`](docs/sim-calibration.md) and analysis in [`docs/sim-analysis.md`](docs/sim-analysis.md). Stage 5 (table and phone screens, in the sandbox) done: every screen, including those missing from the mockups, can be seen in the screen gallery (`#/screens`). Stage 6 (server and rooms) done: the game now runs online (locally, with `wrangler dev`), with rooms joined by code and QR, phones only or with a table, reconnection and a bot that takes over for whoever drops; it is not published yet. Stage 7 (table on the TV, PWA and devices) in progress: the app now runs on Smart TV browsers from Chromium 69 on, with a short room address, screen kept on during the game and a PWA; the real-device test is still pending ([`docs/device-test.md`](docs/device-test.md), in Portuguese; see the [roadmap](docs/ROADMAP.md)). The public name is **provisional** and depends on a trademark search (INPI) and a legal review. The documents in `docs/` are written in Brazilian Portuguese.
 
 ## How the game works
 
@@ -30,6 +30,7 @@ Two ways to play: **phones only** (each phone is that person's room, with 3 tabs
 | [`docs/who-made-the-mess-viabilidade.md`](docs/who-made-the-mess-viabilidade.md) | Feasibility, research and free hosting |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Stages, status and definition of done |
 | [`docs/feel-prototype.md`](docs/feel-prototype.md) | How to play the feel prototype and what to evaluate |
+| [`docs/device-test.md`](docs/device-test.md) | Real-device test plan (Smart TV, laptop, tablet, iPhone, Android) |
 | [`docs/mockups/`](docs/mockups/LEIA-ME.md) | Mockups (PNG, PDF and source) and differences from the rules |
 | [`docs/brand/`](docs/brand/LEIA-ME.md) | Provisional logo (SVG and PNG), favicon and PWA icons |
 
@@ -80,6 +81,7 @@ Server (Stage 6), without publishing anything:
 
 - Full online game, locally: `pnpm --filter @who-made-the-mess/web build`, then `pnpm --filter @who-made-the-mess/server dev` (`wrangler dev` serves the app and the rooms at `http://localhost:8787`).
 - Screens with hot reload plus the local server: run `wrangler dev` as above and, in another terminal, `pnpm --filter @who-made-the-mess/web dev`; Vite forwards `/api` to `http://localhost:8787` (or to `WORKER_URL`, see `.env.example`).
+- Real devices on the same Wi-Fi: `pnpm --filter @who-made-the-mess/web build` and `pnpm --filter @who-made-the-mess/server dev:lan`; the TV opens `http://COMPUTER-IP:8787` (test plan in [`docs/device-test.md`](docs/device-test.md)).
 - Online E2E: `pnpm e2e` includes the `online` project, which starts `wrangler dev` on port 8788 and plays games with several browsers (phones only, table that drops and comes back, 12 connections).
 - Publishing (`wrangler deploy`) is up to the project owner, with credentials kept out of the repository. CI only runs `wrangler deploy --dry-run`.
 
