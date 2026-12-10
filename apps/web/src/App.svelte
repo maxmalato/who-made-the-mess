@@ -3,7 +3,7 @@
   import { isRoomCode } from '@who-made-the-mess/protocol'
   import { makeText } from './game/text.ts'
   import { codeFromPath } from './lib/links.ts'
-  import { canShowTable } from './lib/table.ts'
+  import { canShowTable, currentDevice } from './lib/table.ts'
   import HomePage from './online/HomePage.svelte'
   import JoinPage from './online/JoinPage.svelte'
   import RoomPage from './online/RoomPage.svelte'
@@ -23,7 +23,7 @@
   let tableTooSmall = $state(false)
   function checkRoute(hash: string): string {
     const m = /^#\/table\/([^/?]+)$/.exec(hash)
-    if (!m || canShowTable(window.screen)) return hash
+    if (!m || canShowTable(currentDevice())) return hash
     tableTooSmall = true
     const join = `#/join/${m[1] as string}`
     history.replaceState(null, '', join)

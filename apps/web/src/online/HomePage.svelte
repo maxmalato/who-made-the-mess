@@ -2,14 +2,14 @@
   // Início: criar a mesa (só em tela física grande: TV, tablet ou computador), criar a sala
   // neste aparelho ou entrar com um código. Celular não vê a opção da mesa.
   import type { Text } from '../game/text.ts'
-  import { canShowTable } from '../lib/table.ts'
+  import { canShowTable, currentDevice } from '../lib/table.ts'
   import { createRoom } from '../net/net-connection.svelte.ts'
   import symbol from '../lib/symbol-nobg.svg'
   import HelpButton from '../ui/help/HelpButton.svelte'
   import ServerFull from '../ui/lobby/ServerFull.svelte'
 
   let { tx }: { tx: Text } = $props()
-  const tableOk = canShowTable(window.screen)
+  const tableOk = canShowTable(currentDevice())
   let busy = $state(false)
   let failed = $state<'server' | 'other' | null>(null)
 

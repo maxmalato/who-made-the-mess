@@ -130,7 +130,7 @@ Como jogar e o que avaliar: [`docs/feel-prototype.md`](feel-prototype.md). Além
 ## Etapa 7 – Mesa na TV, PWA e aparelhos
 
 - Mesa em tela grande de verdade: texto legível a 3 m, QR **sempre visível** no lobby da mesa (com o código de 6 caracteres) e endereço curto.
-- `canShowTable(window.screen)`: a opção "criar mesa" só em tela grande; em celular, redireciona com aviso.
+- `canShowTable(currentDevice())`: a opção "criar mesa" só em tela grande que não seja celular (o user agent também conta, porque alguns celulares informam tela grande); em celular, redireciona com aviso.
 - PWA: instalável, ícones, funciona com a rede do local. Wake Lock no celular durante a partida, com degradação elegante.
 - Alvo de build conservador e teste em **navegador de Smart TV real**, notebook por HDMI, tablet, iPhone e Android reais (tela apagando, reconexão, teclado do chat aberto).
 
