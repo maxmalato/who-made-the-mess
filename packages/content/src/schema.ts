@@ -292,8 +292,16 @@ export type NicknameList = z.infer<typeof nicknameListSchema>
  * pessoas, tempo até o bot assumir, expiração (sala, lobby parado, fim, partida abandonada), agrupamento, gravação, limites de mensagem e o
  * teto diário de uso do plano gratuito.
  */
+export const nameLengthSchema = z
+  .object({ min: z.number().int().min(1), max: z.number().int().max(24) })
+  .refine((n) => n.min <= n.max, 'Mínimo maior que o máximo.')
+
+export type NameLength = z.infer<typeof nameLengthSchema>
+
 export const roomParamsSchema = z.object({
   minHumans: z.number().int().min(1),
+  /** Tamanho do nome digitado no lobby (inicial). */
+  nameLength: nameLengthSchema,
   botTakeoverMs: positiveMs,
   botThinkMs: positiveMs,
   roomTtlMs: positiveMs,
@@ -314,3 +322,16 @@ export const roomParamsSchema = z.object({
 })
 
 export type RoomParams = z.infer<typeof roomParamsSchema>
+
+/**
+ * Palavras bloqueadas em nomes (e, depois, no chat). Melhor esforço: `contains` vale dentro de
+ * qualquer parte do texto; `words` só vale como palavra inteira (para não barrar nomes comuns que
+ * contêm essas letras). Tudo em minúsculas, sem acento.
+ */
+const blockedWord = z.string().regex(/^[a-z]{2,}$/)
+export const blockedWordsSchema = z.object({
+  contains: z.array(blockedWord).min(1),
+  words: z.array(blockedWord).min(1),
+})
+
+export type BlockedWords = z.infer<typeof blockedWordsSchema>

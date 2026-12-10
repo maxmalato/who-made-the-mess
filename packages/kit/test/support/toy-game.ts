@@ -80,4 +80,15 @@ export const toyNicknames = {
   traits: 4,
   text: ({ animal, trait }: { animal: number; trait: number }) =>
     `${['Calm', 'Kind', 'Bold', 'Wise'][trait]} ${ANIMALS[animal]}`,
+  /** Conferência simples para os testes: 3 a 10 letras, sem "feio" e sem repetir. */
+  check: (raw: string, taken: readonly string[]) => {
+    const name = raw.trim()
+    if (name.length < 3) return { ok: false as const, reason: 'name-short' as const }
+    if (name.length > 10) return { ok: false as const, reason: 'name-long' as const }
+    if (name.toLowerCase().includes('feio'))
+      return { ok: false as const, reason: 'name-blocked' as const }
+    if (taken.some((t) => t.toLowerCase() === name.toLowerCase()))
+      return { ok: false as const, reason: 'name-taken' as const }
+    return { ok: true as const, name }
+  },
 }

@@ -93,7 +93,7 @@ Server (Stage 6), without publishing anything:
 
 ## Privacy
 
-No accounts, no ads, no trackers, no analytics. Nicknames come from generated lists. Chat exists only during meetings, is not stored, and will get a legal review (LGPD and ECA Digital) before release.
+No accounts, no ads, no trackers, no analytics. Each person types a name or nickname in the lobby (checked on the server, with a profanity filter; it is gone when the room ends). Chat exists only during meetings, is not stored, and will get a legal review (LGPD and ECA Digital) before release.
 
 ## License
 

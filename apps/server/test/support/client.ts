@@ -62,6 +62,22 @@ export class TestClient {
     return c
   }
 
+  /** Pessoa nova que já digita o nome (como no lobby de verdade). */
+  static async player(code: string, token: string | null, name: string): Promise<TestClient> {
+    const c = await TestClient.join(code, token)
+    await c.setName(name)
+    return c
+  }
+
+  /** Digita o nome e espera o lobby com ele. */
+  async setName(name: string): Promise<void> {
+    this.send({ t: 'lobby', cmd: { type: 'set-name', name } })
+    const you = this.welcome.you
+    await this.next('lobby', (m) =>
+      m.lobby.seats.some((s) => s.seat === you && s.nickname === name),
+    )
+  }
+
   send(msg: ClientMessage | Record<string, unknown>): void {
     this.ws.send(JSON.stringify(msg))
   }

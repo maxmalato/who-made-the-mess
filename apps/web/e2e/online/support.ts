@@ -44,6 +44,29 @@ export async function reopen(device: Device, url: string): Promise<void> {
   await device.page.goto(url)
 }
 
+/** Nomes fictícios para os aparelhos dos testes (até 12). */
+export const NAMES = [
+  'Ana',
+  'Bruno',
+  'Carla',
+  'Diego',
+  'Elisa',
+  'Fábio',
+  'Gabi',
+  'Hugo',
+  'Iara',
+  'Joca',
+  'Kiko',
+  'Lia',
+]
+
+/** Digita o nome no lobby e espera ele aparecer como o nome da pessoa. */
+export async function typeName(page: Page, name: string): Promise<void> {
+  await page.getByLabel(pt('lobby.yourName')).fill(name)
+  await page.getByRole('button', { name: pt('lobby.nameSave') }).click()
+  await expect(page.locator('.you .nick')).toHaveText(name)
+}
+
 export function codeFromUrl(page: Page): string {
   const m = /#\/(?:join|table)\/([A-Z0-9]{6})$/.exec(page.url())
   if (!m) throw new Error(`Sem código na URL: ${page.url()}`)

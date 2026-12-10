@@ -93,7 +93,7 @@ Servidor (Etapa 6), sem publicar nada:
 
 ## Privacidade
 
-Sem conta, sem anúncios, sem rastreadores e sem analytics. Apelidos gerados por listas. O chat existe só na reunião, não é gravado e terá revisão jurídica (LGPD e ECA Digital) antes da publicação.
+Sem conta, sem anúncios, sem rastreadores e sem analytics. Cada pessoa digita o nome ou apelido no lobby (conferido no servidor, com filtro de palavrões; some com a sala). O chat existe só na reunião, não é gravado e terá revisão jurídica (LGPD e ECA Digital) antes da publicação.
 
 ## Licença
 

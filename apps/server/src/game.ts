@@ -4,9 +4,12 @@
 import { DEFAULT_SKILL, EMPTY_MEMORY, botMove, type BotMemory } from '@who-made-the-mess/bots'
 import {
   ROOM_IDS,
+  blockedWords,
+  checkName,
   gameData,
   nicknameList,
   nicknameText,
+  roomParams,
   wordList,
 } from '@who-made-the-mess/content'
 import type { Locale } from '@who-made-the-mess/content'
@@ -204,11 +207,12 @@ export const mansionGame: MansionDefinition = {
   },
 }
 
-/** Apelidos no idioma da sala. */
+/** Apelidos dos bots no idioma da sala e a conferência do nome que cada pessoa digita. */
 export function nicknamesFor(locale: Locale): NicknameSource {
   return {
     animals: nicknameList.animals.length,
     traits: nicknameList.traits.length,
     text: (id) => nicknameText(nicknameList, locale, id),
+    check: (raw, taken) => checkName(raw, taken, roomParams.nameLength, blockedWords),
   }
 }

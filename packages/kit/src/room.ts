@@ -23,11 +23,22 @@ export interface RoomRules {
   botThinkMs: number
 }
 
-/** Gera o texto do apelido a partir do par (animal, adjetivo), no idioma da sala. */
+/** Por que um nome digitado foi recusado. */
+export type NameError = 'name-short' | 'name-long' | 'name-chars' | 'name-blocked' | 'name-taken'
+
+/**
+ * Nomes da sala: o apelido dos bots, gerado pelo par (animal, adjetivo) no idioma da sala, e a
+ * conferência do nome que cada pessoa digita (tamanho, letras, palavras bloqueadas, repetição).
+ */
 export interface NicknameSource {
   animals: number
   traits: number
   text(id: NicknameId): string
+  /** Confere o nome digitado. `taken`: nomes dos outros assentos. */
+  check(
+    raw: string,
+    taken: readonly string[],
+  ): { ok: true; name: string } | { ok: false; reason: NameError }
 }
 
 export interface NicknameId {
@@ -44,7 +55,9 @@ export type Presence = 'connected' | 'away' | 'bot'
 export interface SeatRecord {
   id: SeatId
   kind: 'human' | 'bot'
-  nick: NicknameId
+  /** Par do apelido gerado (só bots; `null` para pessoas, que digitam o nome). */
+  nick: NicknameId | null
+  /** Vazio enquanto a pessoa não digitou o nome. */
   nickname: string
   badge: number
   tokenHash: string | null
@@ -87,6 +100,8 @@ export type LobbyError =
   | 'not-bot'
   | 'not-enough-seats'
   | 'not-enough-humans'
+  | 'unnamed'
+  | NameError
 
 export type ActError = 'wrong-phase' | 'not-seat' | 'bot-controlled' | 'invalid-action'
 
@@ -240,8 +255,13 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
     if (viewer === 'table') return { ok: false, reason: 'not-seat' }
     const me = this.seat(viewer)
     if (!me) return { ok: false, reason: 'not-seat' }
-    if (cmd.type === 'reroll-nickname') {
-      this.setNickname(me)
+    if (cmd.type === 'set-name') {
+      const taken = d.seats
+        .filter((s) => s.id !== me.id && s.nickname !== '')
+        .map((s) => s.nickname)
+      const r = this.nicknames.check(cmd.name, taken)
+      if (!r.ok) return r
+      me.nickname = r.name
       this.touchLobby()
       return { ok: true }
     }
@@ -279,12 +299,16 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
     return { ok: true }
   }
 
-  /** Por que ainda não dá para começar (ou `null` se dá). */
+  /**
+   * Por que ainda não dá para começar (ou `null` se dá). Quem entrou sem digitar o nome e já
+   * saiu do ar não conta (e sai da sala ao começar); quem está conectado sem nome segura o início.
+   */
   startCheck(): LobbyError | null {
-    const seats = this.data.seats
+    const seats = this.data.seats.filter((s) => !isDroppedAtStart(s))
     if (seats.length < this.def.seats.min) return 'not-enough-seats'
     if (seats.filter((s) => s.kind === 'human').length < this.rules.minHumans)
       return 'not-enough-humans'
+    if (seats.some((s) => s.nickname === '')) return 'unnamed'
     return null
   }
 
@@ -292,6 +316,7 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
     const d = this.data
     const [seed, rng] = nextKitUint32(d.rng)
     d.rng = rng
+    d.seats = d.seats.filter((s) => !isDroppedAtStart(s))
     const seats: KitSeat[] = d.seats.map((s) => ({
       id: s.id,
       kind: s.kind,
@@ -482,7 +507,7 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
     const seat: SeatRecord = {
       id: `s${d.nextSeatNumber}`,
       kind,
-      nick: { animal: 0, trait: 0 },
+      nick: null,
       nickname: '',
       badge,
       tokenHash,
@@ -490,7 +515,7 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
       awaySince: null,
     }
     d.nextSeatNumber += 1
-    this.setNickname(seat)
+    if (kind === 'bot') this.setBotNickname(seat)
     d.seats.push(seat)
     return seat
   }
@@ -501,19 +526,26 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
     if (d.hostSeat === id) d.hostSeat = d.seats.find((s) => s.kind === 'human')?.id ?? null
   }
 
-  /** Sorteia um apelido novo: animal que ninguém mais usa e adjetivo diferente do atual. */
-  private setNickname(seat: SeatRecord): void {
-    const taken = new Set(this.data.seats.filter((s) => s.id !== seat.id).map((s) => s.nick.animal))
+  /**
+   * Sorteia o apelido de um bot: animal que nenhum outro bot usa e, se o texto coincidir com o
+   * nome que alguém digitou, o próximo adjetivo.
+   */
+  private setBotNickname(seat: SeatRecord): void {
+    const others = this.data.seats.filter((s) => s.id !== seat.id)
+    const animals = new Set(others.map((s) => s.nick?.animal))
+    const names = new Set(others.map((s) => s.nickname.toLowerCase()))
     const free = Array.from({ length: this.nicknames.animals }, (_, i) => i).filter(
-      (i) => !taken.has(i),
+      (i) => !animals.has(i),
     )
     const [a, r1] = nextKitInt(this.data.rng, free.length)
     const [t, r2] = nextKitInt(r1, this.nicknames.traits)
     this.data.rng = r2
     const animal = free[a] as number
-    const trait = otherTrait(t, seat, animal, this.nicknames.traits)
-    seat.nick = { animal, trait }
-    seat.nickname = this.nicknames.text(seat.nick)
+    for (let i = 0; i < this.nicknames.traits; i++) {
+      seat.nick = { animal, trait: (t + i) % this.nicknames.traits }
+      seat.nickname = this.nicknames.text(seat.nick)
+      if (!names.has(seat.nickname.toLowerCase())) return
+    }
   }
 
   private startBot(seat: SeatId, now: number): void {
@@ -550,11 +582,9 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
   }
 }
 
-/** Evita repetir o mesmo apelido ao sortear de novo (mesmo animal e mesmo adjetivo). */
-function otherTrait(t: number, seat: SeatRecord, animal: number, traits: number): number {
-  if (seat.nickname !== '' && seat.nick.animal === animal && seat.nick.trait === t)
-    return (t + 1) % traits
-  return t
+/** Pessoa que entrou, não digitou o nome e saiu do ar: não segura o início e sai ao começar. */
+function isDroppedAtStart(s: SeatRecord): boolean {
+  return s.kind === 'human' && s.nickname === '' && s.presence !== 'connected'
 }
 
 function emptyOutbox<Event>(): Outbox<Event> {

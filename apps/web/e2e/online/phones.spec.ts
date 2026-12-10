@@ -4,10 +4,12 @@ import {
   closeAll,
   codeFromUrl,
   expectNoAxe,
+  NAMES,
   openDevice,
   pt,
   seeRole,
   type Device,
+  typeName,
 } from './support.ts'
 
 // Partida inteira só com celulares, no servidor (wrangler dev): o anfitrião cria a sala, mais 4
@@ -38,7 +40,14 @@ test('só celulares: criar, entrar, lobby, jogar até o fim; nada vaza', async (
   await host.page.getByRole('button', { name: pt('home.createPhone') }).click()
   await expect(host.page).toHaveURL(/#\/join\/[A-Z0-9]{6}$/)
   const code = codeFromUrl(host.page)
-  await expect(host.page.getByText(pt('lobby.yourNick'))).toBeVisible()
+  // O nome é digitado; palavrão e nome curto são recusados antes de enviar.
+  await host.page.getByLabel(pt('lobby.yourName')).fill('P0rr4')
+  await host.page.getByRole('button', { name: pt('lobby.nameSave') }).click()
+  await expect(host.page.getByText(pt('name.blocked'))).toBeVisible()
+  await host.page.getByLabel(pt('lobby.yourName')).fill('Lu')
+  await expect(host.page.getByText(pt('name.short').replace('{min}', '3'))).toBeVisible()
+  await expectNoAxe(host.page)
+  await typeName(host.page, 'Ana')
   await expect(host.page.getByText(pt('lobby.host'))).toBeVisible()
 
   // Quem entra digita o código (uma pessoa) ou abre o link do QR (as outras).
@@ -49,11 +58,17 @@ test('só celulares: criar, entrar, lobby, jogar até o fim; nada vaza', async (
   await typed.page.getByLabel(pt('lobby.enterCode')).fill(code.toLowerCase())
   await typed.page.getByRole('button', { name: pt('lobby.join') }).click()
   await expect(typed.page.getByText(pt('lobby.waitHost'))).toBeVisible()
+  // Nome repetido (sem diferença de maiúscula) é recusado.
+  await typed.page.getByLabel(pt('lobby.yourName')).fill('ANA')
+  await typed.page.getByRole('button', { name: pt('lobby.nameSave') }).click()
+  await expect(typed.page.getByText(pt('name.taken'))).toBeVisible()
+  await typeName(typed.page, 'Bruno')
   guests.push(typed)
   for (let i = 0; i < 3; i++) {
     const d = await openDevice(browser, 'phone')
     await d.page.goto(`/#/join/${code}`)
     await expect(d.page.getByText(pt('lobby.waitHost'))).toBeVisible()
+    await typeName(d.page, NAMES[i + 2] as string)
     guests.push(d)
   }
   const all = [host, ...guests]
@@ -61,7 +76,9 @@ test('só celulares: criar, entrar, lobby, jogar até o fim; nada vaza', async (
   await expectNoAxe(host.page)
 
   // O anfitrião muda uma opção; todos veem.
-  await host.page.getByRole('button', { name: pt('lobby.chat.phrasesOnly') }).click()
+  await host.page.getByRole('radio', { name: pt('lobby.chat.free') }).check()
+  await expect((guests[0] as Device).page.getByText(pt('lobby.chat.free'))).toBeVisible()
+  await host.page.getByRole('radio', { name: pt('lobby.chat.phrasesOnly') }).check()
   await expect((guests[0] as Device).page.getByText(pt('lobby.chat.phrasesOnly'))).toBeVisible()
 
   await host.page.getByRole('button', { name: pt('lobby.start') }).click()

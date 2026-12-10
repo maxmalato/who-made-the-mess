@@ -40,6 +40,10 @@ describe('mensagens do cliente', () => {
       t: 'lobby',
       cmd: { type: 'remove-bot', seat: 's3' },
     })
+    expect(parse({ t: 'lobby', cmd: { type: 'set-name', name: 'Ana' } })).toEqual({
+      t: 'lobby',
+      cmd: { type: 'set-name', name: 'Ana' },
+    })
     expect(parse({ t: 'action', action: { type: 'ring-bell' } })?.t).toBe('action')
     expect(parse({ t: 'resync' })).toEqual({ t: 'resync' })
   })
@@ -51,6 +55,9 @@ describe('mensagens do cliente', () => {
     expect(parse({ t: 'hello', v: '1', token: null })).toBeNull()
     expect(parse({ t: 'lobby', cmd: { type: 'remove-bot', seat: '<b>' } })).toBeNull()
     expect(parse({ t: 'lobby', cmd: { type: 'kick' } })).toBeNull()
+    expect(parse({ t: 'lobby', cmd: { type: 'reroll-nickname' } })).toBeNull()
+    expect(parse({ t: 'lobby', cmd: { type: 'set-name', name: 42 } })).toBeNull()
+    expect(parse({ t: 'lobby', cmd: { type: 'set-name', name: 'x'.repeat(41) } })).toBeNull()
     expect(parse({ t: 'action', action: 'ring-bell' })).toBeNull()
     expect(parse([1, 2])).toBeNull()
     const big = JSON.stringify({ t: 'action', action: { type: 'chat', text: 'x'.repeat(5000) } })

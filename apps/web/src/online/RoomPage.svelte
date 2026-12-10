@@ -3,6 +3,8 @@
   // assento. As telas são as mesmas do sandbox; aqui só se liga a conexão de rede a elas.
   import { onDestroy } from 'svelte'
   import type { Text } from '../game/text.ts'
+  import type { LobbyCommand } from '@who-made-the-mess/protocol'
+  import { saveLastName } from '../lib/last-name.ts'
   import { joinLink } from '../lib/links.ts'
   import { keepScreenOn, wakeLockSupported, type WakeLockHost } from '../lib/wake-lock.ts'
   import { NetConnection } from '../net/net-connection.svelte.ts'
@@ -59,9 +61,28 @@
 
   const isHost = $derived(lobby !== null && lobby.hostSeat !== null && lobby.hostSeat === lobby.you)
 
+  // Recusas do lobby: as do nome aparecem embaixo do campo; as outras, perto do botão de começar.
+  // Só vale a recusa que chegou depois do último comando enviado.
+  let sentAt = $state(-1)
+  const lastReject = $derived(conn.reject && conn.reject.real >= sentAt ? conn.reject.reason : null)
+  const nameError = $derived(lastReject?.startsWith('name-') ? lastReject : null)
+  const lobbyError = $derived(
+    lastReject && !lastReject.startsWith('name-') ? tx.reject(lastReject) : null,
+  )
+
+  function command(cmd: LobbyCommand): void {
+    sentAt = performance.now()
+    conn.lobbyCommand(cmd)
+  }
+
+  function setName(name: string): void {
+    saveLastName(name)
+    command({ type: 'set-name', name })
+  }
+
   function removeBot(index: number): void {
     const seat = lobby?.seats[index]
-    if (seat?.bot) conn.lobbyCommand({ type: 'remove-bot', seat: seat.seat })
+    if (seat?.bot) command({ type: 'remove-bot', seat: seat.seat })
   }
 
   function leave(): void {
@@ -91,12 +112,13 @@
         lobby={info}
         {tx}
         {isHost}
-        onreroll={() => conn.lobbyCommand({ type: 'reroll-nickname' })}
-        onoptions={(o: LobbyOptions) =>
-          conn.lobbyCommand({ type: 'set-options', options: { ...o } })}
-        onaddbot={() => conn.lobbyCommand({ type: 'add-bot' })}
+        {nameError}
+        error={lobbyError}
+        onname={setName}
+        onoptions={(o: LobbyOptions) => command({ type: 'set-options', options: { ...o } })}
+        onaddbot={() => command({ type: 'add-bot' })}
         onremovebot={removeBot}
-        onstart={() => conn.lobbyCommand({ type: 'start' })}
+        onstart={() => command({ type: 'start' })}
         onleave={leave}
       />
       {#if screenTip}<p class="tip">{tx.t('room.screenTip')}</p>{/if}

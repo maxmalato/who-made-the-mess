@@ -18,6 +18,7 @@ export {
   type CreateRoomInput,
   type JoinResult,
   type LobbyError,
+  type NameError,
   type NicknameId,
   type NicknameSource,
   type Outbox,

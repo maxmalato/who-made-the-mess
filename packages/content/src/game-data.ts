@@ -1,5 +1,6 @@
 // Dados do jogo validados (mapa e regras). Mudança de valor é mudança aqui, nos JSON.
 import type { GameData } from '@who-made-the-mess/engine'
+import blockedWordsJson from './data/blocked-words.json' with { type: 'json' }
 import mansionJson from './data/mansion.json' with { type: 'json' }
 import nicknamesJson from './data/nicknames.json' with { type: 'json' }
 import roomJson from './data/room.json' with { type: 'json' }
@@ -7,12 +8,14 @@ import rulesJson from './data/rules.json' with { type: 'json' }
 import simTargetsJson from './data/sim-targets.json' with { type: 'json' }
 import wordsJson from './data/words.json' with { type: 'json' }
 import {
+  blockedWordsSchema,
   mansionMapSchema,
   nicknameListSchema,
   roomParamsSchema,
   rulesDataSchema,
   simTargetsSchema,
   wordListSchema,
+  type BlockedWords,
   type NicknameList,
   type RoomParams,
   type SimTargets,
@@ -37,3 +40,6 @@ export const nicknameList: NicknameList = nicknameListSchema.parse(nicknamesJson
 
 /** Parâmetros das salas (kit e servidor), validados. */
 export const roomParams: RoomParams = roomParamsSchema.parse(roomJson)
+
+/** Palavras bloqueadas em nomes (melhor esforço), validadas. */
+export const blockedWords: BlockedWords = blockedWordsSchema.parse(blockedWordsJson)

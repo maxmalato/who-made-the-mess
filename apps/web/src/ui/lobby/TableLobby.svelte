@@ -38,8 +38,10 @@
       <ul class="plain grid">
         {#each lobby.seats as s, i (i)}
           <li class:off={!s.connected}>
-            <Badge badge={s.badge} name={s.nickname} size={52} />
-            <span class="nick">{s.nickname}</span>
+            <Badge badge={s.badge} name={s.nickname || '?'} size={52} />
+            <span class="nick" class:pending={s.nickname === ''}>
+              {s.nickname || tx.t('lobby.noName')}
+            </span>
             {#if s.host}<span class="tag">{tx.t('lobby.host')}</span>{/if}
             {#if s.bot}<span class="tag">
                 <Icon name="robot" size={18} />
@@ -51,7 +53,9 @@
       <p class="status" aria-live="polite">
         {enough
           ? tx.t('lobby.waitHost')
-          : tx.tf('lobby.needMore', { n: lobby.minPlayers - lobby.seats.length })}
+          : lobby.minPlayers - lobby.seats.length === 1
+            ? tx.t('lobby.needMoreOne')
+            : tx.tf('lobby.needMore', { n: lobby.minPlayers - lobby.seats.length })}
       </p>
       <OptionsSummary options={lobby.options} {tx} big />
       {#if tip}<p class="tip">{tip}</p>{/if}
@@ -138,6 +142,10 @@
   }
   .nick {
     margin-left: 10px;
+  }
+  .nick.pending {
+    color: var(--text-3);
+    font-style: italic;
   }
   .tag {
     margin-left: 8px;

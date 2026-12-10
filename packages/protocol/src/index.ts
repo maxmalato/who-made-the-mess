@@ -70,7 +70,8 @@ export type LobbyCommand =
   | { type: 'set-options'; options: unknown }
   | { type: 'add-bot' }
   | { type: 'remove-bot'; seat: SeatId }
-  | { type: 'reroll-nickname' }
+  /** Nome digitado pela pessoa. A forma vem aqui; o conteúdo, o servidor confere. */
+  | { type: 'set-name'; name: string }
   | { type: 'start' }
   /** Sair da sala no lobby (libera o assento). Na partida, o assento nunca é removido. */
   | { type: 'leave' }
@@ -85,6 +86,8 @@ export type ClientMessage =
   | { t: 'resync' }
 
 const SEAT_ID = /^[a-z0-9]{1,8}$/
+/** Tamanho máximo do nome que chega (antes de limpar); o limite do jogo é menor e está nos dados. */
+export const NAME_INPUT_MAX = 40
 
 /** Lê uma mensagem do cliente. Devolve `null` se não for JSON válido ou tiver forma errada. */
 export function parseClientMessage(text: unknown, maxBytes: number): ClientMessage | null {
@@ -123,8 +126,11 @@ function parseLobbyCommand(raw: unknown): LobbyCommand | null {
       return typeof raw.seat === 'string' && SEAT_ID.test(raw.seat)
         ? { type: 'remove-bot', seat: raw.seat }
         : null
+    case 'set-name':
+      return typeof raw.name === 'string' && raw.name.length <= NAME_INPUT_MAX
+        ? { type: 'set-name', name: raw.name }
+        : null
     case 'add-bot':
-    case 'reroll-nickname':
     case 'start':
     case 'leave':
       return { type: raw.type }
@@ -137,6 +143,7 @@ function parseLobbyCommand(raw: unknown): LobbyCommand | null {
 
 export interface LobbySeat {
   seat: SeatId
+  /** Vazio enquanto a pessoa ainda não digitou o nome. */
   nickname: string
   badge: number
   bot: boolean

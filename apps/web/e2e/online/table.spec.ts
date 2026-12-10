@@ -5,11 +5,13 @@ import {
   codeFromUrl,
   expectNoAxe,
   expectStageShown,
+  NAMES,
   openDevice,
   pt,
   reopen,
   seeRole,
   type Device,
+  typeName,
 } from './support.ts'
 
 // Sala com mesa (TV): a mesa cria a sala e mostra código e QR; os celulares entram; o anfitrião
@@ -32,7 +34,7 @@ test('mesa + celulares: queda, bot, volta e mesa que cai; nada vaza', async ({ b
   for (let i = 0; i < 3; i++) {
     const d = await openDevice(browser, 'phone')
     await d.page.goto(`/#/join/${code}`)
-    await expect(d.page.getByText(pt('lobby.yourNick'))).toBeVisible()
+    await typeName(d.page, NAMES[i] as string)
     phones.push(d)
   }
   const [host, b, c] = phones as [Device, Device, Device]
@@ -82,11 +84,13 @@ test('12 conexões: a sala enche, recusa a 13ª pessoa e todos entram na partida
   await host.page.getByRole('button', { name: pt('home.createPhone') }).click()
   await expect(host.page).toHaveURL(/#\/join\/[A-Z0-9]{6}$/)
   const code = codeFromUrl(host.page)
+  await typeName(host.page, NAMES[0] as string)
   const all: Device[] = [host]
   for (let i = 0; i < 11; i++) {
     const d = await openDevice(browser, 'phone')
     await d.page.goto(`/#/join/${code}`)
     await expect(d.page.getByText(pt('lobby.waitHost'))).toBeVisible()
+    await typeName(d.page, NAMES[i + 1] as string)
     all.push(d)
   }
   await expect(

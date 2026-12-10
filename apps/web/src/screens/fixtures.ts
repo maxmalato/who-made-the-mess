@@ -82,7 +82,8 @@ function voteAll(s: Scene, target?: SeatId): Scene {
   return s.wait(10)
 }
 
-function lobby(n: number, youIndex: number): LobbyInfo {
+/** `unnamed`: assento que ainda não digitou o nome. */
+function lobby(n: number, youIndex: number, unnamed = -1): LobbyInfo {
   return {
     code: 'K7P4QX',
     joinUrl: 'https://example.com/K7P4QX',
@@ -95,7 +96,7 @@ function lobby(n: number, youIndex: number): LobbyInfo {
       revealRole: true,
     },
     seats: Array.from({ length: n }, (_, i) => ({
-      nickname: i === youIndex ? 'Raposa Atenta' : (NAMES[i] ?? `P${i}`),
+      nickname: i === unnamed ? '' : i === n - 1 ? 'Raposa Atenta' : (NAMES[i] ?? `P${i}`),
       badge: i,
       bot: i === n - 1,
       connected: i !== 2,
@@ -120,6 +121,13 @@ export const FIXTURES: Fixture[] = [
     title: 'Lobby do celular (anfitrião)',
     isNew: true,
     make: () => ({ kind: 'phoneLobby', lobby: lobby(4, 0), host: true }),
+  },
+  {
+    id: 'lobby-name',
+    group: 'lobby',
+    title: 'Lobby do celular: digitar o nome',
+    isNew: true,
+    make: () => ({ kind: 'phoneLobby', lobby: lobby(5, 1, 1), host: false }),
   },
   {
     id: 'lobby-guest',
@@ -611,7 +619,7 @@ export const FIXTURES: Fixture[] = [
     group: 'table',
     title: 'Mesa: lobby (QR e código)',
     isNew: true,
-    make: () => ({ kind: 'tableLobby', lobby: lobby(6, -1) }),
+    make: () => ({ kind: 'tableLobby', lobby: lobby(6, -1, 4) }),
   },
   {
     id: 'table-game',

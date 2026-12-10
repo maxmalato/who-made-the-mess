@@ -50,7 +50,7 @@ Arquitetura limpa: dependências apontam para dentro (UI e servidor dependem do 
 
 - `packages/engine`: motor de regras em TypeScript puro. **Tempo real com relógio injetado:** `transition(state, action, ctx{now})` é pura e devolve `{ ok, state, events, reason }`; `advance(state, now)` aplica prazos vencidos em ordem; `nextDeadline(state)` diz quando acordar. **Nunca** `Date.now()` nem `Math.random()` no motor (PRNG com semente). Sem APIs de navegador ou da Cloudflare, sem I/O.
 - `packages/puzzles`: 8 tipos × 3 níveis, puros e com semente: `generate`, `initial`, `apply`, `isSolved`, `verify`, `hint`, `progress`. Sempre resolvíveis por construção.
-- `packages/content`: mapa, estações, textos PT-BR e EN, frases prontas, listas de apelidos e de palavras.
+- `packages/content`: mapa, estações, textos PT-BR e EN, frases prontas, listas de apelidos (bots), de palavras e de palavras bloqueadas, e a conferência do nome digitado.
 - `packages/protocol`: tipos das mensagens cliente/servidor.
 - `packages/kit`: salas, assentos, reconexão, limites e modo mesa, **agnóstico de jogo** (só conhece `GameDefinition`).
 - `packages/bots`: `botMove`, funções puras **só sobre `SeatView`**. Bot é régua de equilíbrio mecânico; não simula conversa.
@@ -134,7 +134,7 @@ Convenções do código:
 - Token de assento (e de mesa) guardado apenas como hash (SHA-256). Limite de mensagens por conexão calibrado para **tempo real** (mais alto que o dos jogos em turnos) e limite de tentativas de entrada em sala. Sala expira em 12 h.
 - **Chat da reunião:** efêmero (não é gravado nem logado), texto puro renderizado sempre como texto (nunca HTML), 120 caracteres, 1 mensagem por 1,5 s, identidade vinda do servidor, modos livre / só frases prontas / desligado, lista de palavras (melhor esforço), anfitrião pode silenciar. **Chat livre com menores exige revisão jurídica** (LGPD art. 14, ECA Digital) antes da publicação.
 - Princípio do menor privilégio em permissões, tokens e acessos.
-- Sem conta, só apelidos gerados por listas, sem compras, sem anúncios, sem rastreadores, sem analytics (LGPD). Nada de dado pessoal em logs.
+- Sem conta, sem compras, sem anúncios, sem rastreadores, sem analytics (LGPD). A pessoa digita o nome ou apelido no lobby (decisão de 10/12/2026): conferido no servidor (`checkName`: tamanho, letras, palavras bloqueadas, repetição), guardado só enquanto a sala existe e **nunca** em logs. Bots usam apelidos gerados por listas. Nada de dado pessoal em logs.
 - Exemplos e testes com dados fictícios (nomes sugeridos: Ana, Bruno, Carla, Diego, Elisa, Fábio, Gabi, Hugo; apelidos como "Raposa Atenta"; endereços de exemplo `example.com`).
 - LGPD e ECA Digital: o dono do projeto revisa com um advogado antes da publicação. Não afirme conformidade jurídica; registre dúvidas.
 

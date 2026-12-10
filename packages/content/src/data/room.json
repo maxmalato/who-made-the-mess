@@ -1,5 +1,6 @@
 {
   "minHumans": 3,
+  "nameLength": { "min": 3, "max": 10 },
   "botTakeoverMs": 20000,
   "botThinkMs": 1500,
   "roomTtlMs": 43200000,

@@ -25,12 +25,19 @@ function room(mode: 'table' | 'phones' = 'phones') {
   })
 }
 
+/** Entra uma pessoa e já digita o nome. */
+function joinNamed(r: ReturnType<typeof room>, hash: string, name: string) {
+  const j = r.join(hash)
+  if (!j.ok) throw new Error('join')
+  expect(r.lobby(j.seat, { type: 'set-name', name }, 0)).toEqual({ ok: true })
+  return j
+}
+
 /** Sala com 2 pessoas e 1 bot, já começada no instante 1000. */
 function started() {
   const r = room()
-  const a = r.join('hash-a')
-  const b = r.join('hash-b')
-  if (!a.ok || !b.ok) throw new Error('join')
+  const a = joinNamed(r, 'hash-a', 'Ana')
+  const b = joinNamed(r, 'hash-b', 'Bruno')
   r.lobby(a.seat, { type: 'add-bot' }, 0)
   expect(r.lobby(a.seat, { type: 'start' }, 1000)).toEqual({ ok: true })
   r.drain()
@@ -38,14 +45,18 @@ function started() {
 }
 
 describe('lobby', () => {
-  it('o primeiro assento é o anfitrião; apelidos e símbolos não se repetem', () => {
+  it('o primeiro assento é o anfitrião; pessoas entram sem nome; símbolos não se repetem', () => {
     const r = room()
     const seats = ['h1', 'h2', 'h3', 'h4'].map((h) => r.join(h))
     expect(seats.every((s) => s.ok)).toBe(true)
+    r.lobby('s1', { type: 'add-bot' }, 0)
+    r.lobby('s1', { type: 'add-bot' }, 0)
     const lobby = r.lobbyFor('s2')
     expect(lobby.hostSeat).toBe('s1')
-    expect(lobby.seats.map((s) => s.badge)).toEqual([0, 1, 2, 3])
-    expect(new Set(lobby.seats.map((s) => s.nickname)).size).toBe(4)
+    expect(lobby.seats.map((s) => s.badge)).toEqual([0, 1, 2, 3, 4, 5])
+    expect(lobby.seats.slice(0, 4).map((s) => s.nickname)).toEqual(['', '', '', ''])
+    expect(lobby.seats[4]?.nickname).not.toBe(lobby.seats[5]?.nickname)
+    expect(lobby.seats[4]?.nickname).not.toBe('')
     expect(lobby.you).toBe('s2')
     expect(lobby.tableOnline).toBeNull()
   })
@@ -66,13 +77,13 @@ describe('lobby', () => {
 
   it('confere assentos e pessoas antes de começar', () => {
     const r = room()
-    r.join('h1')
+    joinNamed(r, 'h1', 'Ana')
     r.lobby('s1', { type: 'add-bot' }, 0)
     r.lobby('s1', { type: 'add-bot' }, 0)
     expect(r.lobby('s1', { type: 'start' }, 0)).toEqual({ ok: false, reason: 'not-enough-humans' })
     r.lobby('s1', { type: 'remove-bot', seat: 's2' }, 0)
     r.lobby('s1', { type: 'remove-bot', seat: 's3' }, 0)
-    r.join('h2')
+    joinNamed(r, 'h2', 'Bruno')
     expect(r.startCheck()).toBe('not-enough-seats')
     expect(r.lobby('s1', { type: 'remove-bot', seat: 's1' }, 0)).toEqual({
       ok: false,
@@ -98,13 +109,63 @@ describe('lobby', () => {
     expect(r.resume('h1')).toBeNull()
   })
 
-  it('trocar o apelido sempre muda o texto', () => {
+  it('a pessoa digita o nome; o kit confere com a regra do jogo e sem repetir', () => {
     const r = room()
     r.join('h1')
-    for (let i = 0; i < 30; i++) {
-      const before = r.data.seats[0]?.nickname
-      r.lobby('s1', { type: 'reroll-nickname' }, 0)
-      expect(r.data.seats[0]?.nickname).not.toBe(before)
+    r.join('h2')
+    expect(r.lobby('s1', { type: 'set-name', name: 'Lu' }, 0)).toEqual({
+      ok: false,
+      reason: 'name-short',
+    })
+    expect(r.lobby('s1', { type: 'set-name', name: 'Feioso' }, 0)).toEqual({
+      ok: false,
+      reason: 'name-blocked',
+    })
+    expect(r.lobby('s1', { type: 'set-name', name: '  Ana ' }, 0)).toEqual({ ok: true })
+    expect(r.data.seats[0]?.nickname).toBe('Ana')
+    expect(r.lobby('s2', { type: 'set-name', name: 'ANA' }, 0)).toEqual({
+      ok: false,
+      reason: 'name-taken',
+    })
+    // Trocar o próprio nome por ele mesmo não conta como repetido.
+    expect(r.lobby('s1', { type: 'set-name', name: 'ana' }, 0)).toEqual({ ok: true })
+    expect(r.lobby('table', { type: 'set-name', name: 'Mesa' }, 0)).toEqual({
+      ok: false,
+      reason: 'not-seat',
+    })
+  })
+
+  it('quem está sem nome segura o início; quem saiu sem nome é tirado ao começar', () => {
+    const r = room()
+    joinNamed(r, 'h1', 'Ana')
+    joinNamed(r, 'h2', 'Bruno')
+    r.join('h3')
+    r.lobby('s1', { type: 'add-bot' }, 0)
+    expect(r.lobby('s1', { type: 'start' }, 0)).toEqual({ ok: false, reason: 'unnamed' })
+    expect(r.lobbyFor('s1').canStart).toBe(false)
+    r.connect('s1')
+    r.connect('s2')
+    r.disconnect('s3', 0)
+    expect(r.startCheck()).toBeNull()
+    expect(r.lobby('s1', { type: 'start' }, 0)).toEqual({ ok: true })
+    expect(r.data.seats.map((s) => s.id)).toEqual(['s1', 's2', 's4'])
+  })
+
+  it('o apelido do bot nunca repete o nome que alguém digitou', () => {
+    for (let seed = 0; seed < 40; seed++) {
+      const r = RoomCore.create(toyGame, RULES, toyNicknames, {
+        code: 'K7P4QX',
+        mode: 'phones',
+        now: 0,
+        seed,
+        tableTokenHash: null,
+      })
+      r.join('h1')
+      // Toma os nomes possíveis com um animal só; o bot que cair nele troca o adjetivo.
+      r.lobby('s1', { type: 'set-name', name: toyNicknames.text({ animal: 0, trait: 0 }) }, 0)
+      for (let i = 0; i < 5; i++) r.lobby('s1', { type: 'add-bot' }, 0)
+      const names = r.data.seats.map((s) => s.nickname.toLowerCase())
+      expect(new Set(names).size).toBe(names.length)
     }
   })
 
@@ -191,10 +252,10 @@ describe('desconexão (spec, seção 10)', () => {
   it('a mesa que cai não pausa a partida; só gera avisos', () => {
     const r = room('table')
     r.connect('table')
-    r.join('h1')
-    r.join('h2')
+    joinNamed(r, 'h1', 'Ana')
+    joinNamed(r, 'h2', 'Bruno')
     r.lobby('s1', { type: 'add-bot' }, 0)
-    r.lobby('s1', { type: 'start' }, 0)
+    expect(r.lobby('s1', { type: 'start' }, 0)).toEqual({ ok: true })
     r.drain()
     r.disconnect('table', 1000)
     r.tick(5000)

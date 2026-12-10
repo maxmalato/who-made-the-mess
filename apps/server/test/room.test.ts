@@ -82,9 +82,9 @@ async function checkNoLeak(code: string, viewers: [Viewer, TestClient][]): Promi
 /** Sala só com celulares: anfitrião + 2 pessoas + 2 bots, já começada. */
 async function startedPhones() {
   const { code, token } = await createRoom('phones')
-  const host = await TestClient.join(code, token)
-  const b = await TestClient.join(code, null)
-  const c = await TestClient.join(code, null)
+  const host = await TestClient.player(code, token, 'Ana')
+  const b = await TestClient.player(code, null, 'Bruno')
+  const c = await TestClient.player(code, null, 'Carla')
   host.send({ t: 'lobby', cmd: { type: 'add-bot' } })
   host.send({ t: 'lobby', cmd: { type: 'add-bot' } })
   await host.next('lobby', (m) => m.lobby.seats.length === 5)
@@ -94,7 +94,7 @@ async function startedPhones() {
 }
 
 describe('sala só com celulares', () => {
-  it('quem cria é o anfitrião; quem entra recebe assento, apelido e token', async () => {
+  it('quem cria é o anfitrião; quem entra recebe assento e token e digita o nome', async () => {
     const { code, token } = await createRoom('phones')
     const host = await TestClient.join(code, token)
     expect(host.welcome.you).toBe('s1')
@@ -102,7 +102,12 @@ describe('sala só com celulares', () => {
     const lobby = (await host.next('lobby')).lobby
     expect(lobby.hostSeat).toBe('s1')
     expect(lobby.tableOnline).toBeNull()
-    expect(lobby.seats[0]?.nickname).toMatch(/^\S+ \S+$/)
+    expect(lobby.seats[0]?.nickname).toBe('')
+    host.send({ t: 'lobby', cmd: { type: 'set-name', name: 'Porra' } })
+    expect((await host.next('rejected')).reason).toBe('name-blocked')
+    host.send({ t: 'lobby', cmd: { type: 'set-name', name: 'Lu' } })
+    expect((await host.next('rejected')).reason).toBe('name-short')
+    await host.setName('Ana')
 
     const guest = await TestClient.join(code, null)
     expect(guest.welcome.you).toBe('s2')
@@ -219,9 +224,9 @@ describe('sala com mesa', () => {
     const table = await TestClient.join(code, token)
     expect(table.welcome.you).toBe('table')
     const phones = [
-      await TestClient.join(code, null),
-      await TestClient.join(code, null),
-      await TestClient.join(code, null),
+      await TestClient.player(code, null, 'Ana'),
+      await TestClient.player(code, null, 'Bruno'),
+      await TestClient.player(code, null, 'Carla'),
     ]
     const lobby = await table.next('lobby', (m) => m.lobby.seats.length === 3)
     expect(lobby.lobby.hostSeat).toBe('s1')
@@ -246,9 +251,9 @@ describe('sala com mesa', () => {
   it('a mesa que cai não pausa a partida; os celulares recebem o aviso e a volta', async () => {
     const { code, token } = await createRoom('table')
     const table = await TestClient.join(code, token)
-    const host = await TestClient.join(code, null)
-    await TestClient.join(code, null)
-    await TestClient.join(code, null)
+    const host = await TestClient.player(code, null, 'Ana')
+    await TestClient.player(code, null, 'Bruno')
+    await TestClient.player(code, null, 'Carla')
     host.send({ t: 'lobby', cmd: { type: 'add-bot' } })
     host.send({ t: 'lobby', cmd: { type: 'add-bot' } })
     await host.next('lobby', (m) => m.lobby.canStart)

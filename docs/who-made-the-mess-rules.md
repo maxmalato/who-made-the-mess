@@ -34,7 +34,7 @@ O jogo é **em tempo real** (não por turnos). Cada celular mostra só a **sala 
 | Desconexão | Bot assume após cerca de 20 s e todos são avisados. A pessoa volta quando quiser. |
 | Bots | Completam assentos, substituem quem desconecta e são a régua das simulações. O lado social **não** é simulável. |
 | Desfazer | Não existe. Toda ação confirmada vale. |
-| Dados pessoais | Sem conta. Apelido montado por listas (adjetivo + animal). Chat efêmero, sem histórico. |
+| Dados pessoais | Sem conta. Cada pessoa **digita o nome ou apelido** no lobby (3 a 10 caracteres, **inicial**), conferido pelo servidor (decidido em 10/12/2026). Bots usam apelido montado por listas (adjetivo + animal). Chat efêmero, sem histórico. |
 | Público | Todas as idades (8+), gratuito, sem compras, sem anúncios, sem rastreadores. |
 
 ## 3. Mapa: A Mansão
@@ -244,7 +244,8 @@ Depois da v1: Curiosa (pergunta "X esteve em Y?"), Guardião (protege alguém um
 - **Desconexão:** quando alguém fica sem conexão por cerca de **20 s**, um **bot assume** (com aviso a todos). A pessoa volta quando quiser e retoma no início do próximo momento seguro (nunca no meio de uma votação já enviada). Na reunião, voto ausente conta como Pular. O assento não é removido por inatividade.
 - **Mesa desconectada:** a partida continua e os celulares mostram "a mesa saiu do ar". **(a testar)**
 - **Bots:** só usam a informação pública e a própria visão (nunca papéis alheios nem posições). Bot Morador faz tarefas e anda; bot Traquinas dá susto quando está a sós com alguém e usa travessuras; ambos votam de forma simples. O bot é régua de equilíbrio, **não** substitui testes com pessoas.
-- **Apelidos:** montados por listas (adjetivo + animal, em PT-BR e EN). Sem texto livre fora do chat.
+- **Nome no lobby (decidido em 10/12/2026):** cada pessoa digita o nome ou apelido ao entrar; não dá para começar enquanto alguém conectado estiver sem nome (quem entrou sem nome e saiu do ar é tirado da sala no início). Regras **(inicial)**: de 3 a 10 caracteres, só letras do alfabeto latino (com acento), números e espaço, com pelo menos uma letra; sem repetir na sala (sem diferença de maiúscula ou acento); sem palavrão, palavra nojenta ou nome que confunda (como "bot" ou "mesa"), por uma lista de palavras bloqueadas em PT-BR e EN, conferida depois de tirar acentos, trocar números parecidos com letras e juntar letras repetidas (melhor esforço, não é infalível). O servidor confere sempre; o celular confere antes, só para avisar. O nome existe só enquanto a sala existe e nunca vai para logs; o celular guarda o último nome digitado só no próprio aparelho, para preencher a próxima sala.
+- **Apelidos dos bots:** montados por listas (adjetivo + animal, em PT-BR e EN), sem repetir o nome de ninguém da sala.
 
 ## 13. Metas de dificuldade e simulação
 
@@ -281,6 +282,7 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
 ## 16. Público, privacidade e conformidade
 
 - Todas as idades (8+), gratuito. Sem conta, sem compras, sem anúncios, sem rastreadores, sem analytics. Chat só na reunião, efêmero, sem histórico. Nada de dado pessoal em logs.
+- **Nome digitado:** pode ser o nome real de uma criança, que aparece na tela de todos da sala e na TV. É dado pessoal: fica só na memória e no armazenamento da sala (que expira em 12 h), nunca em log. O texto do campo sugere "nome ou apelido". Entra na revisão jurídica junto com o chat.
 - Como o jogo pode ser acessado por crianças, a LGPD (art. 14, tratamento de dados de crianças e adolescentes) e o ECA Digital (Lei 15.211/2025) devem ser revisados pelo dono do projeto com um advogado antes da publicação, **principalmente por causa do chat livre**. Recomendação: partidas com crianças usam o modo "só frases prontas".
 - Tom leve: "eliminado" e "susto", sem violência explícita e sem palavras de morte. A sombra continua jogando.
 - Privacidade de tela: "segure para ver" o papel, com aviso. Espiar a tela do vizinho é inerente ao gênero presencial.
@@ -328,6 +330,7 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
 6. **Reunião cancela travessuras** e sino desativado na Pane (a testar).
 7. **Quem é espiado não é avisado** (a testar).
 8. **Celular que dorme ou perde conexão**, principalmente iPhone: Wake Lock, reconexão e bot assume (a testar em aparelhos reais).
+9. **Nome digitado com menores:** revisão jurídica (LGPD art. 14, ECA Digital) antes da publicação; o dono do projeto revisa a lista de palavras bloqueadas (`packages/content/src/data/blocked-words.json`).
 9. **Chat livre com menores:** revisão jurídica (seção 16).
 10. **Nome e tema:** consulta ao INPI e revisão jurídica (seção 15).
 11. **Os 12 símbolos de pessoa:** definir os 4 que faltam (Etapa 8).
@@ -364,6 +367,8 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
 
 Decisão nova entra no topo, com data e motivo.
 
+- **10/12/2026 — Nome digitado no lobby, no lugar do apelido sorteado.** Pedido do dono do projeto depois do primeiro teste em aparelhos: cada pessoa digita o nome ou apelido (3 a 10 caracteres, inicial, em `room.json`), sem nome vazio, sem repetir na sala e sem palavrão ou palavra nojenta (lista em `blocked-words.json`, melhor esforço). O botão "Trocar" do apelido sorteado saiu; os bots continuam com apelido de listas. Substitui a regra "apelido montado por listas, sem texto livre fora do chat". Risco aceito: o nome pode ser o nome real de uma criança (dado pessoal); mitigação: some com a sala, nunca vai para logs, e o texto do campo sugere apelido. Revisão jurídica antes da publicação (seção 18, item 9).
+  Motivo: em grupo, nomes conhecidos deixam a dedução e a conversa mais fáceis do que apelidos sorteados.
 - **10/12/2026 — Alvo de Smart TV e endereço curto (Etapa 7).**
   - **TV mínima: navegador com Chromium 69** (TVs de cerca de 2020). O app usa módulos ES e `BigInt` ao carregar, então TVs mais antigas não abrem o jogo de qualquer forma. Polyfills próprios cobrem o que o Svelte 5 e o Zod pedem acima disso; o CSS do Svelte é reescrito sem `:where()`. Alternativa descartada: um build separado para navegadores antigos (`@vitejs/plugin-legacy`, com SystemJS e core-js), mais pesado e com dependência nova, para ganhar TVs anteriores a 2020. Rever se o teste em TV real mostrar que o público usa TVs mais velhas. **(a testar)**
   - **Endereço curto `site/CODIGO`** no QR e na mesa: mais fácil de ler na TV e de digitar, e um QR menos denso (melhor leitura de longe).

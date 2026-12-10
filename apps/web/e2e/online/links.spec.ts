@@ -17,7 +17,7 @@ test('endereço curto leva ao lobby; mesa num celular vira jogador com aviso', a
   const typed = await openDevice(browser, 'phone')
   await typed.page.goto(`/${code.toLowerCase()}`)
   await expect(typed.page).toHaveURL(new RegExp(`/#/join/${code}$`))
-  await expect(typed.page.getByText(pt('lobby.yourNick'))).toBeVisible()
+  await expect(typed.page.getByLabel(pt('lobby.yourName'))).toBeVisible()
 
   // Um celular que abre o link da mesa entra como jogador e vê o aviso.
   const small = await openDevice(browser, 'phone')
@@ -26,7 +26,7 @@ test('endereço curto leva ao lobby; mesa num celular vira jogador com aviso', a
   await expect(
     small.page.getByRole('status').filter({ hasText: pt('room.tableTooSmall') }),
   ).toBeVisible()
-  await expect(small.page.getByText(pt('lobby.yourNick'))).toBeVisible()
+  await expect(small.page.getByLabel(pt('lobby.yourName'))).toBeVisible()
   await expectNoAxe(small.page)
   await small.page.getByRole('button', { name: pt('room.noticeOk') }).click()
   await expect(small.page.getByText(pt('room.tableTooSmall'))).toHaveCount(0)

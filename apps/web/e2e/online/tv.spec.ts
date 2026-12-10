@@ -4,9 +4,11 @@ import {
   closeAll,
   codeFromUrl,
   expectStageShown,
+  NAMES,
   openDevice,
   pt,
   seeRole,
+  typeName,
 } from './support.ts'
 
 // Mesa num "navegador de Smart TV antigo": antes de o app carregar, apagam-se as APIs que o
@@ -70,7 +72,7 @@ test('mesa em TV antiga (sem APIs depois do Chromium 69): lobby e partida', asyn
     // O primeiro celular tem Wake Lock (de mentira, para contar os pedidos).
     if (i === 0) await d.context.addInitScript(FAKE_WAKE_LOCK)
     await d.page.goto(`/#/join/${code}`)
-    await expect(d.page.getByText(pt('lobby.yourNick'))).toBeVisible()
+    await typeName(d.page, NAMES[i] as string)
     phones.push(d)
   }
   const host = phones[0] as (typeof phones)[number]
