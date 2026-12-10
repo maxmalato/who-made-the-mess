@@ -31,11 +31,11 @@ Os mockups são **referência visual**, não especificação. Em qualquer confli
 - **Nível:** o nível pertence à **sala** (Fácil 1 ponto, Médio 2, Difícil 3). Nenhum mockup deve mostrar nível de jogador. Se algum texto sugerir isso, ignore.
 - **Pontos e tempos** nos mockups são valores **iniciais** e serão calibrados (regras, seção 18).
 - **Nomes de pessoas** (Ana, Bruno, Carla...) são exemplos fictícios; o jogo usa apelidos gerados por listas.
-- **Fichas de pessoa:** 8 desenhadas (círculo, quadrado arredondado, triângulo, losango, hexágono, octógono, escudo, cruz). Faltam 4 para 12 pessoas (pentágono, estrela, coração, divisa), a definir na Etapa 8.
+- **Fichas de pessoa:** 8 desenhadas (círculo, quadrado arredondado, triângulo, losango, hexágono, octógono, escudo, cruz). Faltam 4 para 12 pessoas (pentágono, estrela, coração, divisa), a definir na Etapa 8 (feito: mockup 19).
 - **Opção B** (tudo em uma tela do celular) está desenhada só para registro. A decisão é a **Opção A** (3 abas: Sala · Tarefas · Casa; a aba Mapa entrou depois, em 10/12/2026, sem mockup).
 - **Recursos de CSS:** os mockups usam `clip-path`, `inset` e `gap` por rapidez. Na implementação, desenhe as fichas e ícones em **SVG** e evite esses recursos na tela da mesa (Smart TVs antigas).
 - **Fontes:** Fredoka (títulos) e Nunito (texto), carregadas do Google Fonts nos mockups. Na implementação, hospede as fontes junto do app (sem chamar terceiros em produção, por privacidade e por funcionar sem internet externa).
-- **Nome e logo:** "Quem Bagunçou?" é provisório (pílula "Nome em verificação (INPI)" nos mockups). Os mockups **não** mostram o logo; o logo aprovado está em `docs/brand/`. Na Etapa 5, aplique-o nos cabeçalhos (mesa e lobby) e no PWA.
+- **Nome e logo:** "Quem Bagunçou?" e o logo foram aprovados pelo dono do projeto em 10/12/2026; a consulta ao INPI continua pendente (pílula "Nome em verificação (INPI)" nos mockups, que o app não mostra). Os mockups **não** mostram o logo; o logo aprovado está em `docs/brand/`. Na Etapa 5, aplique-o nos cabeçalhos (mesa e lobby) e no PWA.
 
 ## Telas que faltavam (desenhadas na Etapa 5, a aprovar)
 
@@ -63,7 +63,7 @@ marca "Nova" na lista. A galeria é só de desenvolvimento (não entra no build)
 Diferenças da implementação em relação aos mockups (a aprovar):
 
 - **Fichas 9 a 12** (pentágono, estrela, coração, divisa) entraram como **provisórias**, para a
-  partida de 12 funcionar; a arte final continua na Etapa 8.
+  partida de 12 funcionar; a arte final veio na Etapa 8 (mockup 19).
 - A ficha **F** (octógono) usa `#8D96C4` em vez da cor do mockup, para a letra ter contraste
   de 4,5:1.
 - **Fontes:** Fredoka (600 e 700) e Nunito (400, 700 e 800) hospedadas junto do app, pelo
@@ -106,7 +106,7 @@ pessoas vira uma linha por pessoa à direita (cabem 12); as travessuras ganham u
 mapa (com duas ou três, viram linhas mais baixas), para o mapa não pular de lugar. A tela da reunião
 não muda.
 
-## Fichas de pessoa e ícone do app (Etapa 8, proposta de 10/12/2026, a aprovar)
+## Fichas de pessoa e ícone do app (aprovado e implementado em 10/12/2026)
 
 Fonte: `source/Fichas.html`. Imagens: `png/19-Fichas-1-formas.png` a `png/19-Fichas-4-icone-maskable.png`.
 

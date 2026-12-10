@@ -390,7 +390,7 @@ Mockups: `docs/mockups/` (PNG e PDF) e `docs/mockups/source/` (código-fonte).
 | Níveis | Fácil `#7BE0A4`, Médio `#5ED3F3`, Difícil `#FF8A7A` |
 | Fontes | Fredoka (títulos), Nunito (texto) |
 
-**Fichas de pessoa** (forma + cor + letra, nunca só cor): A círculo `#FF8A7A`; B quadrado arredondado `#7FB2FF`; C triângulo `#FFD166`; D losango `#7BE0A4`; E hexágono `#F4A6D7`; F octógono `#8D96C4` (o `#6B739E` do mockup não dava contraste de 4,5:1 com a letra; o cinza `#6B739E` fica só para eliminado); G escudo `#B9A4FF`; H cruz `#5ED3F3`. Os outros 4, para 12 pessoas, entraram provisórios na Etapa 5 (I pentágono, J estrela, K coração, L divisa) e têm a arte final na Etapa 8. Eliminado: ficha em cinza, borda tracejada e texto "eliminado".
+**Fichas de pessoa** (forma + cor + letra, nunca só cor): A círculo `#FF8A7A`; B quadrado arredondado `#7FB2FF`; C triângulo `#FFD166`; D losango `#7BE0A4`; E hexágono `#F4A6D7`; F octógono `#8D96C4` (o `#6B739E` do mockup não dava contraste de 4,5:1 com a letra; o cinza `#6B739E` fica só para eliminado); G escudo `#B9A4FF`; H cruz `#5ED3F3`. Os outros 4, para 12 pessoas: I pentágono `#FFB067`, J estrela `#E8E1C4`, K coração `#FF6FA8` e L divisa `#B8E05E` (provisórios na Etapa 5, arte final na Etapa 8, mockup 19). Letra em Nunito 800, centrada pelo meio visual de cada forma. Desenhos e cores em `apps/web/src/lib/badges.ts`; o contraste é conferido em teste (`apps/web/test/badges.test.ts`). Eliminado: ficha vazada (fundo `#2E3768`, borda tracejada `#B9C0EE` e letra `#D9DDFB`) e texto "eliminado".
 
 Os mockups usam `clip-path` por rapidez; a implementação usa SVG (seção 2).
 

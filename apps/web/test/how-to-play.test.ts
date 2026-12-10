@@ -32,6 +32,7 @@ describe('Como jogar', () => {
     expect(text).toContain('fusíveis no Porão')
     expect(text).toContain('Na aba Mapa')
     expect(text).toContain('nunca mostra onde estão as outras pessoas')
+    expect(text).toContain('toque em "Som" no lobby ou na aba Casa')
   })
 
   it('mostra o número de Traquinas como lista, um item por faixa de jogadores', () => {

@@ -6,7 +6,7 @@
 
 Jogo de **dedução social em tempo real** para o navegador, tema **A Mansão**. De 5 a 12 assentos (pessoas ou bots), para todas as idades (8+).
 
-> **Situação:** Etapa 3 (puzzles) concluída: os 8 tipos de puzzle em 3 níveis estão prontos, com dica sob medida, e já dá para jogá-los no sandbox de desenvolvimento, sozinho ou com pessoas na mesma Wi-Fi (veja [`docs/feel-prototype.md`](docs/feel-prototype.md)). Relatório de dificuldade em [`docs/puzzle-report.md`](docs/puzzle-report.md). Etapa 4 (bots e simulação) concluída: relatório da simulação em [`docs/sim-report.md`](docs/sim-report.md), cenários de calibração em [`docs/sim-calibration.md`](docs/sim-calibration.md) e análise em [`docs/sim-analysis.md`](docs/sim-analysis.md). Etapa 5 (telas da mesa e do celular, em sandbox) concluída: todas as telas, inclusive as que faltavam nos mockups, podem ser vistas na galeria de telas (`#/screens`). Etapa 6 (servidor e salas) concluída: o jogo já roda online (localmente, com `wrangler dev`), com salas por código e QR, só com celulares ou com mesa, reconexão e bot que assume quem cai; ainda não está publicado. Etapa 7 (mesa na TV, PWA e aparelhos) concluída: o app roda em navegadores de Smart TV a partir do Chromium 69, com endereço curto da sala, mapa da casa na mesa e no celular, tela acesa na partida, PWA, nome digitado no lobby, botão "Como jogar" e "Jogar de novo" no fim, e passou no teste em aparelhos reais ([`docs/device-test.md`](docs/device-test.md)). Próxima: Etapa 8 (acabamento; veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" é **provisório** e depende de consulta ao INPI e de revisão jurídica.
+> **Situação:** Etapa 3 (puzzles) concluída: os 8 tipos de puzzle em 3 níveis estão prontos, com dica sob medida, e já dá para jogá-los no sandbox de desenvolvimento, sozinho ou com pessoas na mesma Wi-Fi (veja [`docs/feel-prototype.md`](docs/feel-prototype.md)). Relatório de dificuldade em [`docs/puzzle-report.md`](docs/puzzle-report.md). Etapa 4 (bots e simulação) concluída: relatório da simulação em [`docs/sim-report.md`](docs/sim-report.md), cenários de calibração em [`docs/sim-calibration.md`](docs/sim-calibration.md) e análise em [`docs/sim-analysis.md`](docs/sim-analysis.md). Etapa 5 (telas da mesa e do celular, em sandbox) concluída: todas as telas, inclusive as que faltavam nos mockups, podem ser vistas na galeria de telas (`#/screens`). Etapa 6 (servidor e salas) concluída: o jogo já roda online (localmente, com `wrangler dev`), com salas por código e QR, só com celulares ou com mesa, reconexão e bot que assume quem cai; ainda não está publicado. Etapa 7 (mesa na TV, PWA e aparelhos) concluída: o app roda em navegadores de Smart TV a partir do Chromium 69, com endereço curto da sala, mapa da casa na mesa e no celular, tela acesa na partida, PWA, nome digitado no lobby, botão "Como jogar" e "Jogar de novo" no fim, e passou no teste em aparelhos reais ([`docs/device-test.md`](docs/device-test.md)). Etapa 8 (acabamento) concluída: fichas finais das 12 pessoas, ícone maskable do PWA, sons originais com botão para desligar, revisão de acessibilidade ([`docs/accessibility.md`](docs/accessibility.md)) e medição de desempenho em aparelho modesto ([`docs/performance.md`](docs/performance.md)). Próxima: Etapa 9 (partidas reais e publicação; veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" e o logo foram **aprovados**, mas ainda dependem de consulta ao INPI e de revisão jurídica antes da publicação.
 
 ## Como é o jogo
 
@@ -18,7 +18,7 @@ Todos estão em uma mansão de **9 salas**. Cada pessoa anda de sala em sala (ce
 - **Moradores vencem** com a casa 100% arrumada ou eliminando todos os Traquinas. **Traquinas vencem** se igualarem os Moradores em número, se a Pane não for consertada ou se o relógio da festa zerar com a casa incompleta.
 - Papéis especiais opcionais: Vigia, Zeladora e Escorregadio.
 
-Dois modos de jogar: **só celulares** (cada celular é a sala da pessoa, com 4 abas: Sala · Tarefas · Casa · Mapa) ou **mesa + celulares** (uma TV, tablet ou notebook mostra só informação pública, com o mapa da casa, mas nunca as posições).
+Dois modos de jogar: **só celulares** (cada celular é a sala da pessoa, com 4 abas: Sala · Tarefas · Casa · Mapa) ou **mesa + celulares** (uma TV, tablet ou notebook mostra só informação pública, com o mapa da casa, mas nunca as posições). Sons curtos avisam a travessura, a reunião e o fim da partida (só o que é de todos), e dá para desligar.
 
 ## Documentação
 
@@ -31,8 +31,10 @@ Dois modos de jogar: **só celulares** (cada celular é a sala da pessoa, com 4 
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Etapas, situação e critério de "pronto" |
 | [`docs/feel-prototype.md`](docs/feel-prototype.md) | Como jogar o protótipo de sensação e o que avaliar |
 | [`docs/device-test.md`](docs/device-test.md) | Roteiro de teste em aparelhos reais (Smart TV, notebook, tablet, iPhone, Android) |
+| [`docs/accessibility.md`](docs/accessibility.md) | Revisão de acessibilidade (o que foi conferido e como) |
+| [`docs/performance.md`](docs/performance.md) | Desempenho em aparelho modesto (método e resultados) |
 | [`docs/mockups/`](docs/mockups/LEIA-ME.md) | Mockups (PNG, PDF e código-fonte) e diferenças em relação às regras |
-| [`docs/brand/`](docs/brand/LEIA-ME.md) | Logo provisório (SVG e PNG), favicon e ícones do PWA |
+| [`docs/brand/`](docs/brand/LEIA-ME.md) | Logo (SVG e PNG), favicon e ícones do PWA, inclusive o maskable |
 
 ## Stack (confirmada em 09/12/2026)
 

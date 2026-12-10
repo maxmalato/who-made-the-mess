@@ -24,7 +24,7 @@ Os números abertos (pontos por nível, custo da dica, número de Traquinas, dur
 | 5 – Telas (mesa e celular, em sandbox) | Concluída (09/12/2026; telas aprovadas pelo dono) | `v0.6-ui` |
 | 6 – Servidor e salas | Concluída (10/12/2026); teste de CPU na Cloudflare adiado para antes da publicação | `v0.7-server` |
 | 7 – Mesa na TV, PWA e aparelhos | Concluída (10/12/2026; teste em aparelhos reais aprovado pelo dono; Wake Lock e instalação do PWA com HTTPS adiados para a publicação de teste) | `v0.8-tv-pwa` |
-| 8 – Acabamento | Em andamento (10/12/2026); mockup das fichas e do ícone a aprovar | `v0.9-polish` |
+| 8 – Acabamento | Concluída (10/12/2026; mockup 19, sons, nome e logo aprovados pelo dono; vibração no susto a decidir, ponto em aberto 27 das regras) | `v0.9-polish` |
 | 9 – Partidas reais e publicação | Não iniciada | `v1.0` |
 
 ## Etapa 0 – Fundação
@@ -147,6 +147,8 @@ Como jogar e o que avaliar: [`docs/feel-prototype.md`](feel-prototype.md). Além
 - `README.md` e `README.en.md` finais, com os dois idiomas equivalentes.
 
 **Pronto quando:** checklist de acessibilidade e de desempenho cumprido; READMEs revisados.
+
+**Feito (10/12/2026, aprovado pelo dono do projeto):** fichas finais das 12 pessoas e ficha vazada de eliminado (mockup 19), com teste de contraste; ícone maskable do PWA. Três sons originais (travessura, reunião e fim), gerados no navegador, só para avisos públicos, com botão "Som" no lobby e na aba Casa; com mesa, só a TV toca. **Nome e logo aprovados pelo dono**; a consulta ao INPI e a revisão jurídica continuam na Etapa 9. Revisão de acessibilidade em [`docs/accessibility.md`](accessibility.md): axe sem violações graves, alvos de toque de 44 px conferidos no E2E (o campo do chat da reunião foi corrigido), teste de leitura fácil no "Como jogar" (a frase de quando os Traquinas ganham virou lista). Desempenho em [`docs/performance.md`](performance.md): com processador 6x mais lento e rede Slow 4G, a tela inicial fica pronta em 1,9 s, e a resposta ao toque fica abaixo de 70 ms na partida de 12 assentos, na mesa e nos 8 puzzles; nada precisou mudar. Ponto a decidir: a vibração do celular de quem levou um susto (ponto em aberto 27 das regras).
 
 ## Etapa 9 – Partidas reais e publicação
 

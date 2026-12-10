@@ -1,6 +1,6 @@
-# Marca de Quem Bagunçou? (logo provisório)
+# Marca de Quem Bagunçou?
 
-Logo **aprovado pelo dono do projeto em 08/12/2026** (conceito A, "Casa torta"): uma casa levemente inclinada, com um ponto de interrogação no lugar da janela, e faíscas rosa e azul. O nome "Quem Bagunçou?" é **provisório** e a marca visual também precisa entrar na consulta ao INPI e na revisão jurídica antes da publicação.
+Logo **aprovado pelo dono do projeto em 08/12/2026** (conceito A, "Casa torta"): uma casa levemente inclinada, com um ponto de interrogação no lugar da janela, e faíscas rosa e azul. **Nome e logo aprovados pelo dono do projeto em 10/12/2026** (Etapa 8). Os dois ainda precisam passar pela consulta ao INPI e pela revisão jurídica antes da publicação (Etapa 9).
 
 ## Arquivos
 

@@ -6,7 +6,7 @@
 
 A **real-time social deduction game** for the web browser, themed **The Mansion**. 5 to 12 seats (people or bots), for all ages (8+).
 
-> **Status:** Stage 3 (puzzles) done: the 8 puzzle types in 3 levels are ready, with tailored hints, and you can already play them in the development sandbox, alone or with people on the same Wi-Fi (see [`docs/feel-prototype.md`](docs/feel-prototype.md), in Portuguese). Difficulty report in [`docs/puzzle-report.md`](docs/puzzle-report.md). Stage 4 (bots and simulation) done: simulation report in [`docs/sim-report.md`](docs/sim-report.md), calibration scenarios in [`docs/sim-calibration.md`](docs/sim-calibration.md) and analysis in [`docs/sim-analysis.md`](docs/sim-analysis.md). Stage 5 (table and phone screens, in the sandbox) done: every screen, including those missing from the mockups, can be seen in the screen gallery (`#/screens`). Stage 6 (server and rooms) done: the game now runs online (locally, with `wrangler dev`), with rooms joined by code and QR, phones only or with a table, reconnection and a bot that takes over for whoever drops; it is not published yet. Stage 7 (table on the TV, PWA and devices) done: the app runs on Smart TV browsers from Chromium 69 on, with a short room address, the house map on the table and on the phone, screen kept on during the game, a PWA, names typed in the lobby, a "How to play" button and "Play again" at the end, and it passed the real-device test ([`docs/device-test.md`](docs/device-test.md), in Portuguese). Next: Stage 8 (polish; see the [roadmap](docs/ROADMAP.md)). The public name is **provisional** and depends on a trademark search (INPI) and a legal review. The documents in `docs/` are written in Brazilian Portuguese.
+> **Status:** Stage 3 (puzzles) done: the 8 puzzle types in 3 levels are ready, with tailored hints, and you can already play them in the development sandbox, alone or with people on the same Wi-Fi (see [`docs/feel-prototype.md`](docs/feel-prototype.md), in Portuguese). Difficulty report in [`docs/puzzle-report.md`](docs/puzzle-report.md). Stage 4 (bots and simulation) done: simulation report in [`docs/sim-report.md`](docs/sim-report.md), calibration scenarios in [`docs/sim-calibration.md`](docs/sim-calibration.md) and analysis in [`docs/sim-analysis.md`](docs/sim-analysis.md). Stage 5 (table and phone screens, in the sandbox) done: every screen, including those missing from the mockups, can be seen in the screen gallery (`#/screens`). Stage 6 (server and rooms) done: the game now runs online (locally, with `wrangler dev`), with rooms joined by code and QR, phones only or with a table, reconnection and a bot that takes over for whoever drops; it is not published yet. Stage 7 (table on the TV, PWA and devices) done: the app runs on Smart TV browsers from Chromium 69 on, with a short room address, the house map on the table and on the phone, screen kept on during the game, a PWA, names typed in the lobby, a "How to play" button and "Play again" at the end, and it passed the real-device test ([`docs/device-test.md`](docs/device-test.md), in Portuguese). Stage 8 (polish) done: final badges for the 12 people, a maskable PWA icon, original sounds with an off switch, an accessibility review ([`docs/accessibility.md`](docs/accessibility.md), in Portuguese) and a performance check on modest devices ([`docs/performance.md`](docs/performance.md), in Portuguese). Next: Stage 9 (real games and publishing; see the [roadmap](docs/ROADMAP.md)). The public name and the logo are **approved**, but still depend on a trademark search (INPI) and a legal review before publishing. The documents in `docs/` are written in Brazilian Portuguese.
 
 ## How the game works
 
@@ -18,7 +18,7 @@ Everyone is in a mansion with **9 rooms**. Each person walks from room to room (
 - **Residents win** when the house is 100% tidy or all Tricksters are eliminated. **Tricksters win** if they equal the Residents in number, if the Breakdown is not repaired, or if the party clock runs out with the house incomplete.
 - Optional special roles: Watcher, Caretaker and Sneaky.
 
-Two ways to play: **phones only** (each phone is that person's room, with 4 tabs: Room · Tasks · House · Map) or **table + phones** (a TV, tablet or laptop shows public information only, with the house map, but never positions).
+Two ways to play: **phones only** (each phone is that person's room, with 4 tabs: Room · Tasks · House · Map) or **table + phones** (a TV, tablet or laptop shows public information only, with the house map, but never positions). Short sounds mark a prank, a meeting and the end of the game (public events only), and they can be turned off.
 
 ## Documentation
 
@@ -31,8 +31,10 @@ Two ways to play: **phones only** (each phone is that person's room, with 4 tabs
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Stages, status and definition of done |
 | [`docs/feel-prototype.md`](docs/feel-prototype.md) | How to play the feel prototype and what to evaluate |
 | [`docs/device-test.md`](docs/device-test.md) | Real-device test plan (Smart TV, laptop, tablet, iPhone, Android) |
+| [`docs/accessibility.md`](docs/accessibility.md) | Accessibility review (what was checked and how) |
+| [`docs/performance.md`](docs/performance.md) | Performance on modest devices (method and results) |
 | [`docs/mockups/`](docs/mockups/LEIA-ME.md) | Mockups (PNG, PDF and source) and differences from the rules |
-| [`docs/brand/`](docs/brand/LEIA-ME.md) | Provisional logo (SVG and PNG), favicon and PWA icons |
+| [`docs/brand/`](docs/brand/LEIA-ME.md) | Logo (SVG and PNG), favicon and PWA icons, including the maskable one |
 
 ## Stack (confirmed on 2026-12-09)
 

@@ -155,6 +155,7 @@ export function howToPlay(tx: Text, data: GameData): HowSection[] {
       lines: [
         tx.tf('how.screens.text', { tab: tx.t('ui.tabHouse') }),
         tx.tf('how.screens.map', { tab: tx.t('ui.tabMap') }),
+        tx.tf('how.screens.sound', { label: tx.t('sound.label'), tab: tx.t('ui.tabHouse') }),
       ],
     },
   ]

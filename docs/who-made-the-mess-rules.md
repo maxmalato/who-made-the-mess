@@ -1,6 +1,6 @@
 # Quem Bagunçou? (`who-made-the-mess`): regras v1
 
-Status: decisões aprovadas em conversa (08/12/2026). Valores marcados como **(inicial)** e regras marcadas como **(a testar)** são pontos de partida: serão calibrados por simulação de bots e por partidas reais e **podem mudar**. Identificadores de código em inglês (glossário na seção 17). Tudo (nome, arte, textos, sons, mapa) é original. O nome público "Quem Bagunçou?" e o tema "A Mansão" estão decididos, mas **dependem de consulta ao INPI e de revisão jurídica**; por isso o nome vive em uma única constante de i18n (`appName`) e nunca fica espalhado pelo código.
+Status: decisões aprovadas em conversa (08/12/2026). Valores marcados como **(inicial)** e regras marcadas como **(a testar)** são pontos de partida: serão calibrados por simulação de bots e por partidas reais e **podem mudar**. Identificadores de código em inglês (glossário na seção 17). Tudo (nome, arte, textos, sons, mapa) é original. O nome público "Quem Bagunçou?", o tema "A Mansão" e o logo estão decididos (nome e logo aprovados pelo dono do projeto em 10/12/2026), mas **dependem de consulta ao INPI e de revisão jurídica**; por isso o nome vive em uma única constante de i18n (`appName`) e nunca fica espalhado pelo código.
 
 Origem da mecânica: jogos de dedução social em tempo real com tarefas e sabotagens (a família de Among Us, Goose Goose Duck, Project Winter e First Class Trouble). As regras de um jogo não são protegidas por direito autor, mas nome, personagens, falas, arte e sons podem ser. Por isso o jogo não usa nada dos originais (seção 15).
 
@@ -270,7 +270,7 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
 - Nada depende só de cor: cada pessoa tem **forma, cor e letra**; o alarme tem texto, contagem e cor; níveis têm texto ("Fácil · 1 ponto").
 - Alvos de toque de pelo menos 44 px, contraste mínimo 4,5:1, foco visível, rótulos para leitores de tela, avisos e alarmes em `aria-live`, `prefers-reduced-motion` respeitado. Leitura fácil para 8 anos.
 - Na TV, textos legíveis a 3 m. Sem informação passada só por som. Vibração apenas onde o navegador permitir (o Safari do iPhone não permite) e sempre com alerta visual.
-- Os 12 símbolos de pessoa precisam ser distinguíveis por forma e letra (os mockups mostram 8; os outros 4 a definir na Etapa 8).
+- Os 12 símbolos de pessoa precisam ser distinguíveis por forma e letra (as 12 fichas finais entraram na Etapa 8, mockup 19). A ficha de quem foi eliminado fica vazada, com borda tracejada e o texto "eliminado".
 
 ## 15. Originalidade e propriedade intelectual
 
@@ -333,7 +333,7 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
 9. **Nome digitado com menores:** revisão jurídica (LGPD art. 14, ECA Digital) antes da publicação; o dono do projeto revisa a lista de palavras bloqueadas (`packages/content/src/data/blocked-words.json`).
 9. **Chat livre com menores:** revisão jurídica (seção 16).
 10. **Nome e tema:** consulta ao INPI e revisão jurídica (seção 15).
-11. **Os 12 símbolos de pessoa:** definir os 4 que faltam (Etapa 8).
+11. ~~**Os 12 símbolos de pessoa:** definir os 4 que faltam (Etapa 8).~~ **Decidido em 10/12/2026** (mockup 19, registro de decisões).
 12. **Hospedagem gratuita:** **decidido em 09/12/2026:** a publicação será na Cloudflare, no **plano gratuito** (registro de decisões). Continua a medir na Etapa 6: a duração das salas acordadas, que é o gargalo do plano (spec, seção 9), e o limite de CPU por requisição, mensagem e alarme (ponto 25).
 13. ~~Votação, "maioria de Pular"~~ **Decidido em 09/12/2026** (registro de decisões).
 14. ~~Ordem de precedência da vitória~~ **Decidido em 09/12/2026** (seção 10 e registro de decisões).
@@ -363,10 +363,16 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
     - **Duração com 5 assentos:** 7,0 min (meta 8 a 14), porque os bots fazem tudo no tempo-meta; com bots 1,5× mais lentos, 8,9 min.
     - **Duração de 5 a 8 assentos com o chat de 60 s (10/12/2026):** 6,4, 7,4, 7,7 e 7,8 min (meta 8 a 14; com 90 s eram 7,0, 8,5, 8,7 e 8,9). As reuniões dos bots ficaram 30 s mais curtas e os bots continuam fazendo tudo no tempo-meta. A meta não mudou: rever com o tempo real das pessoas.
     - Essas diferenças estão em `ci.knownGaps` (`sim-targets.json`): a CI mostra, mas não quebra por elas.
+27. **Vibração de quem levou um susto (achado na revisão de acessibilidade, Etapa 8).** Hoje o celular de quem levou o susto vibra junto do aviso na tela. Com todo mundo na mesma sala de verdade, quem está ao lado pode sentir ou ouvir a vibração e saber da eliminação antes de alguém achar a sombra. Sugestão: vibrar só na travessura e na reunião, que são públicas. A decidir pelo dono do projeto (`docs/accessibility.md`).
 
 ## 19. Registro de decisões
 
 Decisão nova entra no topo, com data e motivo.
+
+- **10/12/2026 — Nome e logo aprovados pelo dono do projeto.** "Quem Bagunçou?" e o logo "Casa torta" (`docs/brand/`) deixam de ser provisórios para o projeto. Continuam dependendo da consulta ao INPI e da revisão jurídica, na Etapa 9, antes da publicação; por isso o nome segue em uma única constante (`appName`).
+- **10/12/2026 — Sons originais só para avisos públicos (Etapa 8, aprovado pelo dono do projeto).** Três sons curtos, gerados no próprio navegador (WebAudio, sem arquivos de áudio): travessura começou, reunião começou e fim da partida. Com mesa, o som toca na TV e os celulares ficam quietos; sem mesa, toca nos celulares. Botão "Som" (ligado ou desligado, guardado no aparelho) no lobby do celular, no lobby da mesa e na aba Casa. Nenhum som é o único aviso: cada um vem junto de um alarme ou de uma tela.
+  Motivo: um som de tarefa feita, de dica ou de susto no celular seria ouvido por quem está perto e contaria algo privado.
+- **10/12/2026 — Fichas finais e ícone maskable (mockup 19, aprovado pelo dono do projeto).** As 4 fichas que faltavam ganham a arte final: I pentágono e L divisa com cantos arredondados, J estrela mais gorda e K coração redondo. A cruz (H) ganha braços mais grossos. A letra de todas usa Nunito 800, centrada pelo meio visual de cada forma. As cores não mudam. As formas de cantos arredondados ganham um contorno da mesma cor e ficam um pouco menores, para parecerem do mesmo tamanho que as outras. A ficha de quem foi eliminado fica vazada (fundo azul-escuro, borda tracejada clara e letra clara), em vez de cinza. Os contrastes são conferidos em teste: letra com pelo menos 4,5:1 e contorno com pelo menos 3:1. O PWA ganha o ícone maskable (512 e 192 px, com a casa dentro da área segura).
 
 - **10/12/2026 — Mapa da casa na mesa (mockup 18, aprovado pelo dono do projeto).** O mapa entra no lugar do cartão "A TV não mostra onde ninguém está" (a frase vira legenda do mapa). Mostra só o público: as 9 salas, o nível, as portas e as passagens secretas. Nenhuma pessoa aparece, e a porta trancada também não (o alarme público não diz qual porta é). Na Pane e no Apagão, a sala do conserto fica em destaque (borda tracejada, ícone e "Conserte aqui", nunca só cor). As travessuras ganham um espaço fixo acima do mapa (com duas ou três, viram linhas baixas), para o mapa não pular de lugar; a lista de pessoas vira uma linha por pessoa e os avisos vão para a esquerda. **Avisos da casa na mesa:** no máximo os 5 mais novos, e só os que cabem inteiros no cartão (o que não cabe some, nunca aparece cortado). A tela da reunião não muda. Sem mudança no motor: a mesa lê o mapa fixo e os alarmes da `TableView`.
 - **10/12/2026 — Passagens secretas visíveis para todos no mapa.** Onde ficam as passagens (Sótão ↔ Porão, Garagem ↔ Quarto de hóspedes) passa a ser informação pública: aparece no mapa de todos os celulares e no mapa da mesa; só os Traquinas continuam podendo usá-las. Aprovado pelo dono do projeto.

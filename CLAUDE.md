@@ -11,7 +11,7 @@ Quem Bagunçou? (`who-made-the-mess`), tema **A Mansão**: jogo de **dedução s
 - Viabilidade e pesquisa: `docs/who-made-the-mess-viabilidade.md`.
 - Situação das etapas: `docs/ROADMAP.md`. Confira antes de começar e atualize ao começar ou fechar uma etapa.
 - Mockups: `docs/mockups/` (leia `LEIA-ME.md`, que lista as diferenças entre os mockups e as regras e as telas que faltam).
-- Marca: `docs/brand/` (logo provisório em SVG e PNG; leia `LEIA-ME.md`).
+- Marca: `docs/brand/` (logo aprovado, em SVG e PNG; leia `LEIA-ME.md`).
 - Decisões: seção "Registro de decisões" no fim de `docs/who-made-the-mess-rules.md`. Decisão nova entra no topo, com data e motivo.
 
 Ordem de leitura: regras, especificação técnica, roadmap.
@@ -38,7 +38,7 @@ Todo valor marcado **(inicial)** e toda regra marcada **(a testar)** nos documen
 | README | **Duas versões, obrigatórias:** `README.md` (PT-BR) e `README.en.md` (inglês), com link de uma para a outra e conteúdo equivalente. Mantenha as duas atualizadas a cada etapa. Mudou uma, mude a outra na mesma tarefa. |
 | Mensagens de commit | PT-BR no imperativo ("Adiciona sorteio de tarefas") |
 
-O nome público "Quem Bagunçou?" é **provisório** e ainda depende de consulta ao INPI e de revisão jurídica. Mantenha-o em uma única constante de i18n (`appName`) e nunca o espalhe pelo código. O nome de código é `who-made-the-mess`.
+O nome público "Quem Bagunçou?" e o logo foram **aprovados pelo dono do projeto** (10/12/2026), mas ainda dependem de consulta ao INPI e de revisão jurídica antes da publicação. Mantenha-o em uma única constante de i18n (`appName`) e nunca o espalhe pelo código. O nome de código é `who-made-the-mess`.
 
 **Vocabulário em inglês (use nos nomes de código):** Morador `resident`; Traquinas `trickster`; sombra `shade`; achado `finding`; reunião `meeting`; sino `bell`; travessura `prank`; apagão `blackout`; porta trancada `doorLock`; pane `breakdown`; fusíveis `fuses`; válvula `valve`; quadro de presença `presenceBoard`; tarefa de fachada `decoyTask`; dica `hint`; casa arrumada `houseProgress`; festa `party` / `partyClock`; susto `scare`; Vigia `watcher`; Zeladora `caretaker`; Escorregadio `sneaky`. Salas: `attic`, `library`, `guestRoom`, `kitchen`, `hall`, `diningRoom`, `basement`, `conservatory`, `garage`. Glossário completo nas regras, seção 17.
 
@@ -126,6 +126,7 @@ Convenções do código:
 - A eliminação de quem levou um susto **não é pública** até alguém achar a sombra; nenhuma visão pode revelá-la antes disso.
 - O **segredo** do Cofre e das Palavras **nunca** sai do servidor; cada tentativa é verificada lá. Os demais puzzles são conferidos pelo servidor com `verify` sobre o estado final.
 - Eventos são filtrados por destinatário (a mesma regra de visibilidade de `viewFor`).
+- **Som só para eventos públicos** (travessura, reunião, fim; `apps/web/src/lib/sound.ts`). Som de tarefa, dica ou susto no celular seria ouvido por quem está perto e contaria algo privado.
 - Nenhum log, erro, evento de telemetria ou mensagem de teste pode conter papel, posição, tarefas, descansos, semente, segredo de puzzle ou **texto do chat**. O teste de vazamento (spec, seção 12) é obrigatório, roda no motor e no servidor e **nos dois modos (mesa e só celulares)**.
 
 ## Segurança e privacidade
@@ -149,6 +150,7 @@ Limites conferidos em 08/12/2026 (confirmar de novo antes de publicar): 100.000 
 
 - Nada depende só de cor: pessoa com forma + cor + letra; alarme com texto + contagem + cor; eliminado com borda tracejada e texto; nível da sala com texto ("Médio · 2 pontos").
 - Alvos de toque de pelo menos 44 px (botões principais de 56 a 64 px), contraste mínimo 4,5:1, foco visível, rótulos claros, avisos e alarmes em `aria-live`, `prefers-reduced-motion` respeitado, vibração só onde existir e sempre com alerta visual. Linguagem de leitura fácil (8 anos). Texto da mesa legível a 3 m.
-- axe-core em todas as telas.
+- axe-core em todas as telas. Alvos de toque do celular conferidos no E2E (`e2e/dev/screens.spec.ts`).
+- Revisão de acessibilidade em `docs/accessibility.md` e medição de desempenho em aparelho modesto (processador 4x e 6x mais lento, rede Slow 4G) em `docs/performance.md`. Repita as duas antes de publicar e depois de mudanças grandes nas telas.
 - A tela da mesa só aparece quando `Math.min(screen.width, screen.height) >= 600` (tela física) **e** o aparelho não se declara celular (`navigator.userAgentData.mobile` ou "Mobi" no user agent): celular nunca vê a mesa, em pé ou deitado (`apps/web/src/lib/table.ts`). Teste em aparelho real: iPhone e Android (Wake Lock, tela apagando, reconexão, teclado do chat), tablet, notebook e **navegador de Smart TV** antes de fechar a etapa de mesa.
 - **Navegadores de Smart TV são antigos** (alvo mínimo: Chromium 69, spec, seção 2): desenhe peças em SVG e não use `gap` em flexbox, `inset`, `aspect-ratio`, `:is()`/`:where()`/`:has()`, `min()`/`max()`/`clamp()` nem `clip-path` para desenhar peças. Os mockups usam esses recursos por rapidez; a implementação não deve copiá-los. O build confere isso (`apps/web/scripts/check-legacy.mjs`) e o `:where()` que o Svelte 5 gera é reescrito por um plugin PostCSS. API de navegador nova no código do app precisa de polyfill em `apps/web/src/lib/legacy.ts` ou de checagem antes de usar.
