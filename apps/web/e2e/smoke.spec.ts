@@ -40,7 +40,7 @@ test('o manifesto tem o que a instalação do PWA pede', async ({ request }) => 
     id: string
     start_url: string
     display: string
-    icons: { sizes: string }[]
+    icons: { sizes: string; purpose?: string }[]
   }
   expect(manifest.id).toBe('/')
   expect(manifest.start_url).toBe('/')
@@ -48,6 +48,9 @@ test('o manifesto tem o que a instalação do PWA pede', async ({ request }) => 
   const sizes = manifest.icons.map((i) => i.sizes)
   expect(sizes).toContain('192x192')
   expect(sizes).toContain('512x512')
+  // Ícone maskable (Android recorta com a máscara do aparelho).
+  const maskable = manifest.icons.filter((i) => i.purpose === 'maskable').map((i) => i.sizes)
+  expect(maskable).toContain('512x512')
 })
 
 // O service worker guarda o app no aparelho: com a rede do local fraca ou fora, a página

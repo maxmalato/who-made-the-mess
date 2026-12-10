@@ -11,6 +11,7 @@ Logo **aprovado pelo dono do projeto em 08/12/2026** (conceito A, "Casa torta"):
 | `lockup.svg` | Símbolo + nome, horizontal, com fundo `#161A33`. Texto convertido em curvas |
 | `favicon.svg`, `favicon.ico` | Favicon **simplificado** (sem faíscas nem chaminé, traços mais grossos) |
 | `png/symbol-512.png`, `png/icon-192.png`, `png/icon-180-apple-touch.png` | Ícones do PWA e do iOS |
+| `symbol-maskable.svg`, `png/icon-maskable-512.png`, `png/icon-maskable-192.png` | Ícone **maskable** do PWA (Android): fundo até a borda e o símbolo em 74 %, dentro da zona segura de 80 % (Etapa 8) |
 | `png/symbol-nobg-512.png` | Símbolo sem fundo (transparente) |
 | `png/favicon-16.png`, `-32`, `-48`, `-256` | Favicons |
 | `png/lockup-2000.png` | Logo horizontal (2000 × 600) |
@@ -32,7 +33,7 @@ Logo **aprovado pelo dono do projeto em 08/12/2026** (conceito A, "Casa torta"):
 - Respeite uma margem livre de pelo menos metade da largura do "?" ao redor.
 - Abaixo de 48 px, use `favicon.svg` (a versão com faíscas perde legibilidade).
 - Não gire, não estique e não troque as cores.
-- O ícone do PWA "maskable" (zona segura) e o tamanho 512 para a loja ficam para a Etapa 8, junto do ajuste final.
+- Ícone "maskable" pronto (Etapa 8, mockup 19). Para refazer os PNGs, renderize `symbol-maskable.svg` em 512 e 192 px e copie para `apps/web/public/icons/`.
 
 ## Originalidade
 
