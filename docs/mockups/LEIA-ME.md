@@ -71,3 +71,29 @@ Diferenças da implementação em relação aos mockups (a aprovar):
 - **QR do lobby da mesa:** gerado pelo próprio app (`apps/web/src/lib/qr.ts`, sem dependência), em SVG,
   com o código e o endereço escritos embaixo.
 - Na mesa, com mais de 8 pessoas, a lista passa para 3 colunas para caber na tela.
+
+## Mesa com o mapa da casa (proposta de 10/12/2026, a aprovar)
+
+Fonte: `source/MesaMapa.html` (abra no navegador depois do `pnpm install`, que traz as fontes).
+Imagens: `png/18-Mesa-mapa-1-sem-travessura.png` a `png/18-Mesa-mapa-7-ingles.png`, em 2x, cada uma
+com uma faixa de explicação embaixo.
+
+O mapa entra no lugar do cartão "A TV não mostra onde ninguém está" e mostra só o que é público: as 9
+salas, o nível de cada uma, as portas e as passagens secretas. **Nenhuma pessoa aparece no mapa**, e a
+porta trancada também não (o alarme não diz qual porta é). Na Pane e no Apagão, a sala do conserto fica
+destacada (borda tracejada laranja, ícone no canto e "Conserte aqui").
+
+| Imagem | Estado |
+| --- | --- |
+| 1 | 12 pessoas (com 2 eliminadas e apelidos de bot longos), sem travessura |
+| 2 | Pane: Sótão e Garagem destacados |
+| 3 | Apagão: Porão destacado |
+| 4 | Porta trancada: só o alarme; o mapa não muda |
+| 5 | Três travessuras ao mesmo tempo (pior caso) |
+| 6 | Começo da partida, 5 pessoas |
+| 7 | Inglês, com Pane e nomes longos |
+
+Mudanças de layout em relação à mesa atual: os avisos passam para a coluna da esquerda; a lista de
+pessoas vira uma linha por pessoa à direita (cabem 12); as travessuras ganham um espaço fixo acima do
+mapa (com duas ou três, viram linhas mais baixas), para o mapa não pular de lugar. A tela da reunião
+não muda.

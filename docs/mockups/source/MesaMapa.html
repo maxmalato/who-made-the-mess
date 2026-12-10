@@ -1,0 +1,797 @@
+<!doctype html>
+<!--
+  Mockup (10/12/2026, a aprovar): mesa (TV) com o mapa da casa. Cada quadro tem 1280 × 720
+  (a base da mesa) e uma legenda embaixo. Os dados são fictícios e cobrem o pior caso:
+  12 pessoas, apelidos de bot com 20 letras, eliminados, avisos longos, uma, duas ou três
+  travessuras ao mesmo tempo, e o texto em inglês.
+  Abra este arquivo no navegador depois de `pnpm install` (as fontes vêm de apps/web/node_modules).
+  As imagens em docs/mockups/png/18-* são capturas deste arquivo.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mockup: mesa com o mapa da casa</title>
+    <style>
+      @font-face {
+        font-family: Fredoka;
+        font-weight: 600;
+        src: url('../../../apps/web/node_modules/@fontsource/fredoka/files/fredoka-latin-600-normal.woff2');
+      }
+      @font-face {
+        font-family: Fredoka;
+        font-weight: 700;
+        src: url('../../../apps/web/node_modules/@fontsource/fredoka/files/fredoka-latin-700-normal.woff2');
+      }
+      @font-face {
+        font-family: Nunito;
+        font-weight: 400;
+        src: url('../../../apps/web/node_modules/@fontsource/nunito/files/nunito-latin-400-normal.woff2');
+      }
+      @font-face {
+        font-family: Nunito;
+        font-weight: 700;
+        src: url('../../../apps/web/node_modules/@fontsource/nunito/files/nunito-latin-700-normal.woff2');
+      }
+      @font-face {
+        font-family: Nunito;
+        font-weight: 800;
+        src: url('../../../apps/web/node_modules/@fontsource/nunito/files/nunito-latin-800-normal.woff2');
+      }
+      :root {
+        --bg: #161a33;
+        --panel: #232a52;
+        --panel-2: #2e3768;
+        --border: #4a5496;
+        --door: #7c87d6;
+        --accent-2: #5ed3f3;
+        --text: #fff4dc;
+        --text-2: #d9ddfb;
+        --text-3: #b9c0ee;
+        --yellow: #ffc857;
+        --green: #7be0a4;
+        --alarm: #ff7a59;
+        --pink: #f472b6;
+        --easy: #7be0a4;
+        --medium: #5ed3f3;
+        --hard: #ff8a7a;
+        --ink: #161a33;
+        --font-title: Fredoka, 'Trebuchet MS', sans-serif;
+        --font-text: Nunito, system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #0d1024;
+        color: var(--text);
+        font-family: var(--font-text);
+      }
+      .shot {
+        width: 1280px;
+        margin: 0 auto 40px;
+      }
+      .frame {
+        position: relative;
+        display: flex;
+        width: 1280px;
+        height: 720px;
+        padding: 28px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      .caption {
+        padding: 14px 20px 18px;
+        background: #fff4dc;
+        color: #161a33;
+        font-size: 17px;
+        line-height: 1.45;
+      }
+      .caption h2 {
+        margin: 0 0 4px;
+        font-family: var(--font-title);
+        font-size: 22px;
+      }
+      .caption ul {
+        margin: 4px 0 0;
+        padding-left: 20px;
+      }
+      .card {
+        border-radius: 20px;
+        background: var(--panel);
+      }
+      /* ---------- Coluna da esquerda ---------- */
+      .left {
+        display: flex;
+        flex-direction: column;
+        width: 300px;
+        margin-right: 20px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        height: 60px;
+        margin-bottom: 12px;
+      }
+      .brand img {
+        width: 46px;
+        height: 46px;
+      }
+      .app {
+        margin-left: 8px;
+        color: var(--yellow);
+        font-family: var(--font-title);
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.05;
+      }
+      .code {
+        margin-left: auto;
+        color: var(--text-3);
+        font-family: var(--font-title);
+        font-size: 26px;
+        letter-spacing: 0.14em;
+      }
+      .house {
+        margin-bottom: 12px;
+        padding: 14px 20px 16px;
+      }
+      .house .top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .label {
+        color: var(--text-2);
+        font-size: 22px;
+        font-weight: 800;
+      }
+      .pct {
+        color: var(--yellow);
+        font-family: var(--font-title);
+        font-size: 44px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .bar {
+        height: 16px;
+        margin: 10px 0 8px;
+        border-radius: 999px;
+        background: var(--panel-2);
+      }
+      .bar div {
+        height: 100%;
+        border-radius: 999px;
+        background: var(--green);
+      }
+      .pts {
+        font-size: 22px;
+      }
+      .clock {
+        margin-bottom: 12px;
+        padding: 12px 20px 10px;
+      }
+      .clock .label {
+        color: var(--text-3);
+        font-weight: 700;
+      }
+      .time {
+        font-family: var(--font-title);
+        font-size: 60px;
+        font-weight: 700;
+        line-height: 1.05;
+      }
+      .feed {
+        flex: 1;
+        min-height: 0;
+        padding: 14px 20px;
+        overflow: hidden;
+      }
+      .feed h3 {
+        margin: 0 0 8px;
+        color: var(--yellow);
+        font-family: var(--font-title);
+        font-size: 26px;
+      }
+      .feed p {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      .feed p.alarm {
+        color: var(--alarm);
+      }
+      .feed p.old {
+        color: var(--text-3);
+      }
+      /* ---------- Centro: alarmes + mapa ---------- */
+      .mid {
+        display: flex;
+        flex-direction: column;
+        width: 504px;
+        margin-right: 20px;
+      }
+      .alarms {
+        height: 164px;
+        margin-bottom: 12px;
+      }
+      .calm {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        padding: 0 24px;
+        border: 3px dashed var(--border);
+        border-radius: 20px;
+        color: var(--text-3);
+        font-size: 24px;
+        font-weight: 800;
+      }
+      .calm svg {
+        margin-right: 14px;
+      }
+      .alarm-big {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        padding: 0 24px;
+        border: 4px dashed var(--ink);
+        border-radius: 20px;
+        background: var(--yellow);
+        color: var(--ink);
+      }
+      .alarm-big .txt {
+        flex: 1;
+      }
+      .alarm-big .t {
+        display: flex;
+        align-items: center;
+        font-family: var(--font-title);
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+      .alarm-big .t svg {
+        margin-right: 10px;
+      }
+      .alarm-big .d {
+        margin-top: 6px;
+        font-size: 22px;
+        line-height: 1.25;
+        font-weight: 800;
+      }
+      .alarm-big .n {
+        margin-left: 14px;
+        font-family: var(--font-title);
+        font-size: 60px;
+        font-weight: 700;
+      }
+      .alarm-row {
+        display: flex;
+        align-items: center;
+        height: 49px;
+        margin-bottom: 8px;
+        padding: 0 18px;
+        border: 3px dashed var(--ink);
+        border-radius: 14px;
+        background: var(--yellow);
+        color: var(--ink);
+        font-family: var(--font-title);
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .alarm-row svg {
+        margin-right: 10px;
+      }
+      .alarm-row .n {
+        margin-left: auto;
+        font-size: 30px;
+      }
+      .map {
+        flex: 1;
+        min-height: 0;
+      }
+      .map svg {
+        display: block;
+      }
+      .legend {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 6px;
+        color: var(--text-2);
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .legend .pass {
+        display: flex;
+        align-items: center;
+        color: var(--pink);
+      }
+      .legend .pass svg {
+        margin-right: 6px;
+      }
+      /* ---------- Direita: quem está na partida ---------- */
+      .right {
+        width: 380px;
+        padding: 14px 16px;
+      }
+      .right h3 {
+        margin: 0 0 8px;
+        color: var(--text-2);
+        font-size: 22px;
+        font-weight: 800;
+      }
+      .who {
+        display: flex;
+        align-items: center;
+        height: 44px;
+        margin-bottom: 4px;
+        padding: 0 12px;
+        border: 3px solid transparent;
+        border-radius: 14px;
+        background: var(--panel-2);
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .who svg {
+        flex: none;
+        margin-right: 10px;
+      }
+      .who .nm {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .who.out {
+        border-color: var(--text-3);
+        border-style: dashed;
+        background: transparent;
+        color: var(--text-3);
+      }
+      .who .tag {
+        flex: none;
+        margin-left: auto;
+        padding-left: 10px;
+        font-size: 18px;
+        font-weight: 800;
+      }
+      /* ---------- Mapa (SVG) ---------- */
+      .box {
+        fill: var(--panel);
+        stroke: var(--border);
+        stroke-width: 3;
+      }
+      .fix .box {
+        fill: #3a2a3a;
+        stroke: var(--alarm);
+        stroke-width: 6;
+        stroke-dasharray: 12 7;
+      }
+      .lvl.easy {
+        fill: var(--easy);
+      }
+      .lvl.medium {
+        fill: var(--medium);
+      }
+      .lvl.hard {
+        fill: var(--hard);
+      }
+      .lvl-t {
+        fill: var(--ink);
+        font-size: 18px;
+        font-weight: 800;
+        text-anchor: middle;
+      }
+      .nm-t {
+        fill: var(--text);
+        font-family: var(--font-title);
+        font-weight: 600;
+        text-anchor: middle;
+      }
+      .fix-t {
+        fill: var(--alarm);
+        font-size: 18px;
+        font-weight: 800;
+      }
+      .door {
+        fill: var(--door);
+      }
+      .passage {
+        fill: none;
+        stroke: var(--pink);
+        stroke-width: 4;
+        stroke-dasharray: 9 7;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="shots"></div>
+    <script>
+      // ---------- Dados fixos do jogo (mansion.json e textos) ----------
+      const ROOMS = [
+        ['attic', 0, 0, 'hard'],
+        ['library', 0, 1, 'easy'],
+        ['guestRoom', 0, 2, 'medium'],
+        ['kitchen', 1, 0, 'medium'],
+        ['hall', 1, 1, 'easy'],
+        ['diningRoom', 1, 2, 'medium'],
+        ['basement', 2, 0, 'hard'],
+        ['conservatory', 2, 1, 'easy'],
+        ['garage', 2, 2, 'hard'],
+      ]
+      const DOORS = [
+        ['attic', 'library'],
+        ['guestRoom', 'library'],
+        ['hall', 'kitchen'],
+        ['diningRoom', 'hall'],
+        ['basement', 'conservatory'],
+        ['conservatory', 'garage'],
+        ['hall', 'library'],
+        ['conservatory', 'hall'],
+        ['diningRoom', 'guestRoom'],
+        ['basement', 'kitchen'],
+      ]
+      const PASSAGES = [
+        ['attic', 'basement'],
+        ['garage', 'guestRoom'],
+      ]
+      const FIX = { breakdown: ['attic', 'garage'], blackout: ['basement'] }
+      const T = {
+        'pt-BR': {
+          app: 'Quem Bagunçou?',
+          house: 'Casa arrumada',
+          points: (e, t) => `${e} de ${t} pontos`,
+          partyIn: 'A festa começa em',
+          notices: 'Avisos da casa',
+          roster: (n, t) => `Quem está na partida: ${n} de ${t}`,
+          out: 'eliminado',
+          calm: 'Nenhuma travessura agora.',
+          noPositions: 'A TV não mostra onde ninguém está.',
+          passage: 'passagem secreta',
+          fixHere: 'Conserte aqui',
+          level: { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' },
+          room: {
+            attic: 'Sótão',
+            library: 'Biblioteca',
+            guestRoom: 'Quarto de hóspedes',
+            kitchen: 'Cozinha',
+            hall: 'Hall',
+            diningRoom: 'Sala de jantar',
+            basement: 'Porão',
+            conservatory: 'Jardim de inverno',
+            garage: 'Garagem',
+          },
+          alarm: {
+            breakdown: ['Pane!', 'Corram para o Sótão e a Garagem: duas válvulas ao mesmo tempo.'],
+            blackout: ['Apagão!', 'Segure os fusíveis no Porão.'],
+            doorLock: ['Porta trancada', 'Uma porta da casa está trancada. Ela abre sozinha.'],
+          },
+          short: { breakdown: 'Pane! Sótão e Garagem', blackout: 'Apagão! Porão', doorLock: 'Porta trancada' },
+        },
+        en: {
+          app: 'Who Made the Mess?',
+          house: 'House tidied up',
+          points: (e, t) => `${e} of ${t} points`,
+          partyIn: 'The party starts in',
+          notices: 'House notices',
+          roster: (n, t) => `In the game: ${n} of ${t}`,
+          out: 'out',
+          calm: 'No pranks right now.',
+          noPositions: 'The TV never shows where anyone is.',
+          passage: 'secret passage',
+          fixHere: 'Fix it here',
+          level: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
+          room: {
+            attic: 'Attic',
+            library: 'Library',
+            guestRoom: 'Guest room',
+            kitchen: 'Kitchen',
+            hall: 'Hall',
+            diningRoom: 'Dining room',
+            basement: 'Basement',
+            conservatory: 'Conservatory',
+            garage: 'Garage',
+          },
+          alarm: {
+            breakdown: ['Breakdown!', 'Run to the Attic and the Garage: two valves at the same time.'],
+            blackout: ['Blackout!', 'Hold the fuses in the Basement.'],
+            doorLock: ['Locked door', 'A door in the house is locked. It opens by itself.'],
+          },
+          short: { breakdown: 'Breakdown! Attic and Garage', blackout: 'Blackout! Basement', doorLock: 'Locked door' },
+        },
+      }
+      // Fichas (Badge.svelte) e ícones (Icon.svelte) do jogo.
+      const BADGES = [
+        ['M50 6 A44 44 0 1 1 49.9 6 Z', '#FF8A7A'],
+        ['M24 8 H76 Q92 8 92 24 V76 Q92 92 76 92 H24 Q8 92 8 76 V24 Q8 8 24 8 Z', '#7FB2FF'],
+        ['M50 6 L96 90 H4 Z', '#FFD166'],
+        ['M50 3 L97 50 L50 97 L3 50 Z', '#7BE0A4'],
+        ['M27 10 H73 L96 50 L73 90 H27 L4 50 Z', '#F4A6D7'],
+        ['M32 5 H68 L95 32 V68 L68 95 H32 L5 68 V32 Z', '#8D96C4'],
+        ['M8 8 H92 V62 L50 94 L8 62 Z', '#B9A4FF'],
+        ['M36 4 H64 V36 H96 V64 H64 V96 H36 V64 H4 V36 H36 Z', '#5ED3F3'],
+        ['M50 4 L96 38 L78 94 H22 L4 38 Z', '#FFB067'],
+        ['M50 3 L62 36 L97 37 L69 58 L79 93 L50 72 L21 93 L31 58 L3 37 L38 36 Z', '#E8E1C4'],
+        ['M50 94 L10 52 Q-4 34 12 18 Q30 4 50 24 Q70 4 88 18 Q104 34 90 52 Z', '#FF6FA8'],
+        ['M6 10 L50 40 L94 10 V58 L50 92 L6 58 Z', '#B8E05E'],
+      ]
+      const ICON = {
+        breakdown: 'M12 4v4 M8 4h8 M4 12h16 M4 16h16 M4 12v4 M20 12v4 M12 8v4',
+        blackout: 'M13 3 5 14h6l-1 7 8-11h-6l1-7Z',
+        doorLock: 'M7 11V8a5 5 0 0 1 10 0v3 M5 11h14v9H5Z M12 14.5v2.5',
+        check: 'M4 12.5 9.5 18 20 6',
+      }
+      const icon = (name, size, color) =>
+        `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[name]}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      function badge(i, name, out, size = 32) {
+        const [d, color] = BADGES[i % 12]
+        const y = i % 12 === 2 ? 72 : i % 12 === 6 ? 56 : 64
+        const stroke = out ? 'stroke="#B9C0EE" stroke-width="5" stroke-dasharray="9 7"' : ''
+        return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><path d="${d}" fill="${out ? '#6B739E' : color}" ${stroke}/><text x="50" y="${y}" text-anchor="middle" font-size="40" font-weight="800" font-family="system-ui, sans-serif" fill="#161A33">${name[0].toUpperCase()}</text></svg>`
+      }
+
+      // ---------- Mapa da mesa ----------
+      const MW = 504
+      const MH = 436
+      const SIDE = 28
+      const GAP = 22
+      const CW = (MW - 2 * SIDE - 2 * GAP) / 3
+      const TOPM = 20 // espaço para o ícone de conserto das salas de cima
+      const CH = (MH - TOPM - 4 - 2 * GAP) / 3
+      const rx = (c) => SIDE + c * (CW + GAP)
+      const ry = (r) => TOPM + r * (CH + GAP)
+      const pos = Object.fromEntries(ROOMS.map(([id, r, c]) => [id, { r, c }]))
+      function wrap(name) {
+        const w = name.split(' ')
+        if (w.length === 1 || name.length <= 11) return [name]
+        let best = [name]
+        let len = 99
+        for (let i = 1; i < w.length; i++) {
+          const p = [w.slice(0, i).join(' '), w.slice(i).join(' ')]
+          const l = Math.max(p[0].length, p[1].length)
+          if (l < len) [best, len] = [p, l]
+        }
+        return best
+      }
+      function mapSvg(t, fixPranks) {
+        const fixRooms = new Map()
+        for (const p of fixPranks) for (const r of FIX[p]) fixRooms.set(r, p)
+        let s = `<svg width="${MW}" height="${MH}" viewBox="0 0 ${MW} ${MH}" role="img">`
+        for (const [a, b] of DOORS) {
+          const A = pos[a]
+          const B = pos[b]
+          if (A.r === B.r) {
+            const c = Math.min(A.c, B.c)
+            s += `<rect class="door" x="${rx(c) + CW}" y="${ry(A.r) + CH / 2 - 12}" width="${GAP}" height="24" rx="4"/>`
+          } else {
+            const r = Math.min(A.r, B.r)
+            s += `<rect class="door" x="${rx(A.c) + CW / 2 - 12}" y="${ry(r) + CH}" width="24" height="${GAP}" rx="4"/>`
+          }
+        }
+        for (const [a, b] of PASSAGES) {
+          const A = pos[a]
+          const B = pos[b]
+          const left = A.c === 0
+          const sx = left ? rx(A.c) : rx(A.c) + CW
+          const out = left ? sx - SIDE + 4 : sx + SIDE - 4
+          const ay = ry(A.r) + CH / 2
+          const by = ry(B.r) + CH / 2
+          s += `<path class="passage" d="M ${sx} ${ay} C ${out} ${ay}, ${out} ${by}, ${sx} ${by}"/>`
+        }
+        for (const [id, r, c, level] of ROOMS) {
+          const x = rx(c)
+          const y = ry(r)
+          const fix = fixRooms.get(id)
+          s += `<g class="${fix ? 'fix' : ''}"><rect class="box" x="${x}" y="${y}" width="${CW}" height="${CH}" rx="16"/>`
+          s += `<rect class="lvl ${level}" x="${x + 10}" y="${y + 10}" width="${CW - 20}" height="26" rx="13"/>`
+          s += `<text class="lvl-t" x="${x + CW / 2}" y="${y + 29}">${t.level[level]}</text>`
+          const lines = wrap(t.room[id])
+          const top = fix ? y + 64 : y + (lines.length === 1 ? 82 : 72)
+          lines.forEach((line, i) => {
+            const size = line.length > 11 ? 20 : 23
+            s += `<text class="nm-t" x="${x + CW / 2}" y="${top + i * 26}" font-size="${size}">${line}</text>`
+          })
+          if (fix) {
+            s += `<circle cx="${x + CW - 4}" cy="${y + 4}" r="19" fill="#FF7A59" stroke="#161A33" stroke-width="3"/>`
+            s += `<g transform="translate(${x + CW - 16} ${y - 8})">${icon(fix, 24, '#161A33')}</g>`
+            s += `<text class="fix-t" x="${x + CW / 2}" y="${y + CH - 14}" text-anchor="middle">${t.fixHere}</text>`
+          }
+          s += `</g>`
+        }
+        return s + `</svg>`
+      }
+
+      // ---------- Quadro inteiro ----------
+      function frame(cfg) {
+        const t = T[cfg.locale]
+        const alarms = cfg.alarms
+        let alarmHtml
+        if (alarms.length === 0) {
+          alarmHtml = `<div class="calm">${icon('check', 30, '#B9C0EE')}${t.calm}</div>`
+        } else if (alarms.length === 1) {
+          const [p, n] = alarms[0]
+          alarmHtml = `<div class="alarm-big"><div class="txt"><div class="t">${icon(p, 34, '#161A33')}${t.alarm[p][0]}</div><div class="d">${t.alarm[p][1]}</div></div><div class="n">${n}</div></div>`
+        } else {
+          alarmHtml = alarms
+            .map(([p, n]) => `<div class="alarm-row">${icon(p, 28, '#161A33')}${t.short[p]}<span class="n">${n}</span></div>`)
+            .join('')
+        }
+        const alive = cfg.people.filter((p) => !p.out).length
+        const roster = cfg.people
+          .map(
+            (p, i) =>
+              `<div class="who ${p.out ? 'out' : ''}">${badge(i, p.name, p.out)}<span class="nm">${p.name}</span>${p.out ? `<span class="tag">${t.out}</span>` : ''}</div>`,
+          )
+          .join('')
+        const notices = cfg.notices
+          .map(([cls, text]) => `<p class="${cls}">${text}</p>`)
+          .join('')
+        const fixPranks = alarms.map(([p]) => p).filter((p) => FIX[p])
+        return `
+        <section class="shot">
+          <div class="frame" lang="${cfg.locale}">
+            <aside class="left">
+              <header class="brand"><img src="../../brand/symbol-nobg.svg" alt="" /><span class="app">${t.app.replace(' ', '<br>')}</span><span class="code">K7P4QX</span></header>
+              <section class="card house"><div class="top"><span class="label">${t.house}</span><span class="pct">${cfg.pct}%</span></div><div class="bar"><div style="width:${cfg.pct}%"></div></div><div class="pts">${t.points(cfg.earned, cfg.total)}</div></section>
+              <section class="card clock"><div class="label">${t.partyIn}</div><div class="time">${cfg.clock}</div></section>
+              <section class="card feed"><h3>${t.notices}</h3>${notices}</section>
+            </aside>
+            <main class="mid">
+              <div class="alarms">${alarmHtml}</div>
+              <div class="map">${mapSvg(t, fixPranks)}
+                <div class="legend"><span>${t.noPositions}</span><span class="pass"><svg width="34" height="10"><path d="M2 5 H32" stroke="#F472B6" stroke-width="4" stroke-dasharray="7 5"/></svg>${t.passage}</span></div>
+              </div>
+            </main>
+            <aside class="card right"><h3>${t.roster(alive, cfg.people.length)}</h3>${roster}</aside>
+          </div>
+          <div class="caption"><h2>${cfg.title}</h2>${cfg.caption}</div>
+        </section>`
+      }
+
+      // ---------- Cenários (dados fictícios) ----------
+      const PEOPLE_12 = [
+        { name: 'Ana' },
+        { name: 'Bruno', out: true },
+        { name: 'Carla' },
+        { name: 'Diego' },
+        { name: 'Tartaruga Sorridente' },
+        { name: 'Fábio' },
+        { name: 'Gabi' },
+        { name: 'Hugo', out: true },
+        { name: 'Camaleão Corajoso' },
+        { name: 'Elisa' },
+        { name: 'Coruja Atenta' },
+        { name: 'Girafa Esperta' },
+      ]
+      const NOTICES_PT = [
+        ['', 'Tartaruga Sorridente achou a sombra de Bruno no Porão.'],
+        ['', 'Hugo saiu. Era Morador.'],
+        ['old', 'Conserto feito: Apagão!'],
+        ['old', 'Um bot está jogando por Diego até a volta.'],
+        ['old', 'Fim da travessura: Porta trancada.'],
+      ]
+      const SCENES = [
+        {
+          title: '1. Casa em jogo, 12 pessoas, sem travessura',
+          locale: 'pt-BR',
+          alarms: [],
+          pct: 46,
+          earned: 50,
+          total: 108,
+          clock: '8:42',
+          people: PEOPLE_12,
+          notices: NOTICES_PT,
+          caption: `<ul>
+            <li><b>Esquerda:</b> casa arrumada, relógio e avisos da casa (os mais novos em cima; os que não cabem somem por baixo).</li>
+            <li><b>Centro:</b> espaço fixo para as travessuras (sem travessura: "Nenhuma travessura agora") e o <b>mapa</b>: 9 salas com nível, portas e passagens secretas. Nenhuma pessoa aparece no mapa.</li>
+            <li><b>Direita:</b> quem está na partida, uma linha por pessoa (cabem 12, com apelido de bot de 20 letras). Eliminado: ficha cinza, borda tracejada e o texto "eliminado".</li>
+            <li>Todo texto com pelo menos 18 px na base 1280 × 720.</li></ul>`,
+        },
+        {
+          title: '2. Pane: as salas das válvulas em destaque',
+          locale: 'pt-BR',
+          alarms: [['breakdown', '0:38']],
+          pct: 46,
+          earned: 50,
+          total: 108,
+          clock: '7:55',
+          people: PEOPLE_12,
+          notices: [['alarm', 'Travessura: Pane!'], ...NOTICES_PT.slice(0, 4)],
+          caption: `<ul>
+            <li>O alerta grande fica no topo do centro, com texto e contagem.</li>
+            <li>Sótão e Garagem ganham borda laranja tracejada, ícone da válvula e "Conserte aqui". As salas das válvulas são sempre as mesmas (já estão no "Como jogar"): o mapa não revela nada novo.</li></ul>`,
+        },
+        {
+          title: '3. Apagão: a sala dos fusíveis em destaque',
+          locale: 'pt-BR',
+          alarms: [['blackout', '0:27']],
+          pct: 46,
+          earned: 50,
+          total: 108,
+          clock: '7:31',
+          people: PEOPLE_12,
+          notices: [['alarm', 'Travessura: Apagão!'], ...NOTICES_PT.slice(0, 4)],
+          caption: `<ul><li>Porão em destaque, com o ícone do raio e "Conserte aqui".</li></ul>`,
+        },
+        {
+          title: '4. Porta trancada: só o alerta, o mapa não muda',
+          locale: 'pt-BR',
+          alarms: [['doorLock', '0:19']],
+          pct: 46,
+          earned: 50,
+          total: 108,
+          clock: '7:02',
+          people: PEOPLE_12,
+          notices: [['alarm', 'Travessura: Porta trancada!'], ...NOTICES_PT.slice(0, 4)],
+          caption: `<ul><li>A mesa <b>não</b> mostra qual porta está trancada: isso diria onde o Traquinas estava. Só quem está na sala da porta vê o cadeado no celular.</li></ul>`,
+        },
+        {
+          title: '5. Três travessuras ao mesmo tempo (pior caso)',
+          locale: 'pt-BR',
+          alarms: [
+            ['breakdown', '0:31'],
+            ['blackout', '0:22'],
+            ['doorLock', '0:12'],
+          ],
+          pct: 46,
+          earned: 50,
+          total: 108,
+          clock: '6:48',
+          people: PEOPLE_12,
+          notices: [
+            ['alarm', 'Travessura: Porta trancada!'],
+            ['alarm', 'Travessura: Apagão!'],
+            ['alarm', 'Travessura: Pane!'],
+            ...NOTICES_PT.slice(0, 2),
+          ],
+          caption: `<ul><li>Com duas ou três travessuras, os alertas viram linhas mais baixas (título e contagem), no mesmo espaço, para o mapa não pular de lugar. O mapa destaca as três salas de conserto.</li></ul>`,
+        },
+        {
+          title: '6. Começo da partida, 5 pessoas (o mínimo)',
+          locale: 'pt-BR',
+          alarms: [],
+          pct: 0,
+          earned: 0,
+          total: 45,
+          clock: '15:00',
+          people: [{ name: 'Ana' }, { name: 'Bruno' }, { name: 'Carla' }, { name: 'Coruja Atenta' }, { name: 'Girafa Esperta' }],
+          notices: [],
+          caption: `<ul><li>Com poucas pessoas, a lista da direita fica curta e o resto do cartão fica vazio; o mapa e os blocos não mudam de lugar.</li></ul>`,
+        },
+        {
+          title: '7. Em inglês, com Pane e apelidos longos',
+          locale: 'en',
+          alarms: [['breakdown', '0:38']],
+          pct: 46,
+          earned: 50,
+          total: 108,
+          clock: '7:55',
+          people: [
+            { name: 'Ana' },
+            { name: 'Bruno', out: true },
+            { name: 'Easygoing Chameleon' },
+            { name: 'Diego' },
+            { name: 'Smiling Turtle' },
+            { name: 'Fábio' },
+            { name: 'Gabi' },
+            { name: 'Hugo', out: true },
+            { name: 'Brave Chameleon' },
+            { name: 'Elisa' },
+            { name: 'Watchful Owl' },
+            { name: 'Clever Giraffe' },
+          ],
+          notices: [
+            ['alarm', 'Prank: Breakdown!'],
+            ['', 'Easygoing Chameleon found the shade of Bruno in the Basement.'],
+            ['', 'Hugo left. Was a Resident.'],
+            ['old', 'Fixed: Blackout!'],
+          ],
+          caption: `<ul><li>Conferência de espaço com os textos em inglês, que são mais longos (alerta da Pane, "Conservatory", apelidos).</li></ul>`,
+        },
+      ]
+      document.getElementById('shots').innerHTML = SCENES.map(frame).join('')
+    </script>
+  </body>
+</html>
