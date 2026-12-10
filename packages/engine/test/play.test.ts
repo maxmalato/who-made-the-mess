@@ -474,6 +474,13 @@ describe('travessuras e consertos', () => {
         now,
       ).state
       const hold = R.repair.fusesHoldMs * (special ? R.abilities.quickHands.repairFactor : 1)
+      // A tela recebe o fim do conserto pronto (já com o fator da Zeladora).
+      expect(viewFor(state, fixer).repair).toEqual({
+        station: 'basement-fuses',
+        waiting: false,
+        startedAt: now,
+        doneAt: now + hold,
+      })
       expect(at(state, now + hold - 1).effects).toHaveLength(1)
       const fixed = at(state, now + hold)
       expect(fixed.effects).toEqual([])
@@ -494,8 +501,21 @@ describe('travessuras e consertos', () => {
     state = act(state, T[0] as SeatId, { type: 'prank', prank: 'breakdown' }, now).state
     state = act(state, a, { type: 'repair', station: 'attic-valve', hold: true }, now).state
     expect(at(state, now + 10_000).effects).toHaveLength(1)
+    // Sozinho na válvula: a tela mostra "esperando a outra válvula".
+    expect(viewFor(state, a).repair).toEqual({ station: 'attic-valve', waiting: true })
     state = act(state, b, { type: 'repair', station: 'garage-valve', hold: true }, now + 1000).state
+    // As duas seguras: o tempo conta da última que foi segurada, igual para as duas pessoas.
+    const both = {
+      waiting: false,
+      startedAt: now + 1000,
+      doneAt: now + 1000 + R.repair.valveHoldMs,
+    }
+    expect(viewFor(state, a).repair).toEqual({ station: 'attic-valve', ...both })
+    expect(viewFor(state, b).repair).toEqual({ station: 'garage-valve', ...both })
+    expect(nextDeadline(state)).toBe(both.doneAt)
     state = act(state, a, { type: 'repair', station: 'attic-valve', hold: false }, now + 2000).state
+    expect(viewFor(state, a).repair).toBeNull()
+    expect(viewFor(state, b).repair).toEqual({ station: 'garage-valve', waiting: true })
     state = act(state, a, { type: 'repair', station: 'attic-valve', hold: true }, now + 2500).state
     expect(at(state, now + 2500 + R.repair.valveHoldMs - 1).effects).toHaveLength(1)
     const fixed = at(state, now + 2500 + R.repair.valveHoldMs)

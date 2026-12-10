@@ -182,6 +182,7 @@ Só **Traquinas vivos** usam travessuras. Todos os valores são **(inicial)**.
 | **Passagem secreta** | Atalho entre salas (seção 3) | n/a | 1 s / descanso de 10 s |
 
 - Aviso público da Pane: "Pane! Corram para o Sótão e a Garagem." com contagem regressiva.
+- Quem segura uma válvula sozinho vê no próprio celular "Esperando alguém segurar a válvula na Garagem (ou no Sótão) ao mesmo tempo."; quando as duas estão seguras, vê a contagem até o conserto (decidido em 10/12/2026). A mesa e as outras pessoas não veem isso.
 - Uma **reunião cancela** Apagão, Porta trancada e Pane em andamento **(a testar)**.
 - Não é possível acionar Pane nos últimos 60 s do relógio nem durante o início protegido **(a testar)**.
 
@@ -370,6 +371,7 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
 Decisão nova entra no topo, com data e motivo.
 
 - **10/12/2026 — Ninguém vota em si mesmo (decisão do dono do projeto).** O motor recusa o voto no próprio assento (`invalid-target`) e a tela não oferece essa opção. Motivo: votar em si mesmo não faz sentido no jogo. Os bots já não faziam isso, então a simulação não muda.
+- **10/12/2026 — Aviso "esperando a outra válvula" na Pane (decisão do dono do projeto).** Quem segura uma válvula sozinho vê no celular que falta alguém na outra válvula; com as duas seguras, vê a contagem até o conserto. A `SeatView` ganhou `repair` (só do próprio assento: a estação que a pessoa segura, se está esperando e, quando as duas estão seguras, o início e o fim do conserto). Motivo: o conserto exige duas pessoas ao mesmo tempo e, sem o aviso, quem segura sozinho não sabe por que nada acontece. Revela só se há alguém na outra válvula, o que as duas pessoas já combinam de fazer; não revela quem é. O tempo até o fim já mostrava, antes, se a outra pessoa era a Zeladora (conserto mais rápido).
 - **10/12/2026 — Revisão jurídica e consulta ao INPI adiadas (decisão do dono do projeto, Etapa 9).** As duas não serão feitas agora e não bloqueiam a publicação. Continuam registradas como pendentes (seção 18, itens 9 e 10). Os riscos ficam aceitos pelo dono do projeto até a revisão. Nenhum documento afirma conformidade jurídica. Os riscos são:
   - **Chat livre com menores** (LGPD art. 14, ECA Digital): hoje a sala começa com o chat **livre**. As mitigações já existentes são o chat efêmero, só texto, a lista de palavras e o "silenciar" do anfitrião. O lobby também sugere "Só frases prontas" com crianças.
   - **Nome digitado**, que pode ser o nome real de uma criança. Some com a sala e nunca vai para log.

@@ -243,9 +243,18 @@ export interface SeatView extends PublicView {
     prank: Record<PrankType, number> | null
   }
   presenceBoard: { until: number; counts: Record<RoomId, number> } | null
+  /**
+   * Conserto que a pessoa está segurando: quando começou a contar e quando termina, ou
+   * `waiting` (válvula: falta alguém na outra; decidido em 10/12/2026).
+   */
+  repair: RepairView | null
   puzzle: PuzzleView | null
   peek: { room: RoomId; until: number; people: PersonInRoom[] } | null
 }
+
+export type RepairView =
+  | { station: StationId; waiting: true }
+  | { station: StationId; waiting: false; startedAt: number; doneAt: number }
 
 /** O puzzle aberto, só para quem está jogando. Nunca leva a instância inteira. */
 export interface PuzzleView {

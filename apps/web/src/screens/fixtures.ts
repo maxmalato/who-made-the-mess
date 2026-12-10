@@ -375,12 +375,27 @@ export const FIXTURES: Fixture[] = [
   {
     id: 'valve',
     group: 'pranks',
-    title: 'Válvula (segurando na Pane)',
+    title: 'Válvula (segurando sozinho: esperando a outra)',
     isNew: true,
     make: () => {
       const s = withPrank('breakdown')
       const me = s.seat('resident')
       s.place(me, 'attic').do(me, { type: 'repair', station: 'attic-valve', hold: true }).wait(1500)
+      return phone(s.conn(me))
+    },
+  },
+  {
+    id: 'valve-both',
+    group: 'pranks',
+    title: 'Válvula (as duas seguras: contando)',
+    isNew: true,
+    make: () => {
+      const s = withPrank('breakdown')
+      const me = s.seat('resident')
+      const other = s.seat('resident', 1)
+      s.place(me, 'attic').place(other, 'garage')
+      s.do(me, { type: 'repair', station: 'attic-valve', hold: true })
+      s.do(other, { type: 'repair', station: 'garage-valve', hold: true }).wait(1500)
       return phone(s.conn(me))
     },
   },

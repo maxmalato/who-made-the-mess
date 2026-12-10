@@ -4,6 +4,7 @@
   import { gameData } from '@who-made-the-mess/content'
   import type { Action, SeatView, StationView } from '@who-made-the-mess/engine'
   import { secondsLeft, type Text } from '../../game/text.ts'
+  import { repairRooms } from '../../lib/house-map.ts'
   import HoldButton from '../pieces/HoldButton.svelte'
   import Icon from '../pieces/Icon.svelte'
 
@@ -21,13 +22,21 @@
   const activity = $derived(me.activity)
   const alarmOn = (p: 'blackout' | 'breakdown'): boolean => view.alarms.some((a) => a.prank === p)
   const name = $derived(tx.station(st.id))
-  const holding = $derived(activity?.kind === 'repair' && activity.station === st.id)
+  // Tempo de segurar só para o texto de ajuda; o progresso de verdade vem do motor (`repair`).
   const holdMs = $derived(
     (st.kind === 'fuses' ? gameData.rules.repair.fusesHoldMs : gameData.rules.repair.valveHoldMs) *
       (me.special === 'caretaker' ? gameData.rules.abilities.quickHands.repairFactor : 1),
   )
-  const heldFor = $derived(
-    holding && activity?.kind === 'repair' ? Math.max(0, now - activity.since) : 0,
+  const repair = $derived(view.repair?.station === st.id ? view.repair : null)
+  const holding = $derived(repair !== null)
+  const counting = $derived(repair && !repair.waiting ? repair : null)
+  const heldFor = $derived(counting ? Math.max(0, now - counting.startedAt) : 0)
+  const progress = $derived(
+    counting ? Math.min(1, heldFor / Math.max(1, counting.doneAt - counting.startedAt)) : null,
+  )
+  /** Válvula: a outra sala do conserto (pública), para "esperando alguém na Garagem". */
+  const otherValve = $derived(
+    repairRooms(gameData.map, 'breakdown').find((r) => r !== view.room.id) ?? null,
   )
   const pretending = $derived(activity?.kind === 'decoy' && activity.station === st.id)
   const boardCd = $derived(secondsLeft(view.cooldowns.presenceBoard, now))
@@ -120,12 +129,23 @@
       </p>
       <HoldButton
         held={holding}
-        progress={holding ? Math.min(1, heldFor / holdMs) : null}
+        {progress}
         onhold={() => act({ type: 'repair', station: st.id, hold: true })}
         onrelease={() => act({ type: 'repair', station: st.id, hold: false })}
       >
-        {holding ? tx.tf('repair.holding', { s: Math.floor(heldFor / 1000) }) : tx.t('repair.hold')}
+        {counting
+          ? tx.tf('repair.holding', { s: Math.floor(heldFor / 1000) })
+          : repair
+            ? tx.t('repair.holdingWait')
+            : tx.t('repair.hold')}
       </HoldButton>
+      {#if repair?.waiting}
+        <p class="help wait" role="status">
+          {otherValve
+            ? tx.tf('repair.waitingValve', { inRoom: tx.inRoom(otherValve) })
+            : tx.t('repair.holdingWait')}
+        </p>
+      {/if}
     {/if}
   </div>
 {/if}
@@ -197,6 +217,9 @@
     margin: 6px 0 0;
     color: var(--text-2);
     font-weight: 600;
+  }
+  .wait {
+    font-weight: 800;
   }
   .warn {
     color: var(--alarm);

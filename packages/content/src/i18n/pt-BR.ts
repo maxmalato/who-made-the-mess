@@ -339,6 +339,8 @@ export const ptBR = {
   'repair.valveHelp': 'Segure por {s} s junto com alguém na outra válvula.',
   'repair.hold': 'Segure para consertar',
   'repair.holding': 'Segurando… {s} s',
+  'repair.holdingWait': 'Segurando… falta a outra válvula',
+  'repair.waitingValve': 'Esperando alguém segurar a válvula {inRoom} ao mesmo tempo.',
   'role.privacy': 'Ninguém pode ver esta tela. Vire o celular para o lado de quem está perto.',
   'role.hold': 'Segure para ver seu papel',
   'role.yours': 'Seu papel',

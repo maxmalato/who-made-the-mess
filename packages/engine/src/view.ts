@@ -5,12 +5,14 @@ import type {
   PersonInRoom,
   PublicView,
   PuzzleView,
+  RepairView,
   SeatView,
   TableView,
   TaskView,
   Viewer,
 } from './api.ts'
 import { doorNeighbors, isDoorLocked, roomDef, secretPassageFrom, stationDef } from './map.ts'
+import { fusesDoneAt, stationKindOf, valvesTiming } from './repair.ts'
 import { hasBlackout, occupants, tallyVotes } from './rules.ts'
 import type { GameState, Player, RoomId, SeatId, Side } from './types.ts'
 
@@ -160,11 +162,27 @@ function seatView(s: GameState, me: Player): SeatView {
     },
     presenceBoard:
       me.activity?.kind === 'presenceBoard' ? { until: me.activity.until, counts } : null,
+    repair: repairView(s, me),
     puzzle,
     peek: me.peek
       ? { room: me.peek.room, until: me.peek.until, people: visiblePeople(s, me, me.peek.room) }
       : null,
   }
+}
+
+/** O conserto que a pessoa segura: a tela mostra o tempo que falta ou "esperando a outra". */
+function repairView(s: GameState, me: Player): RepairView | null {
+  const act = me.activity
+  if (act?.kind !== 'repair') return null
+  const station = act.station
+  if (stationKindOf(s, station) === 'fuses') {
+    return { station, waiting: false, startedAt: act.since, doneAt: fusesDoneAt(s, me, act.since) }
+  }
+  const effect = s.effects.find((e) => e.kind === 'breakdown')
+  const valves = effect?.kind === 'breakdown' ? valvesTiming(s, effect) : null
+  return valves
+    ? { station, waiting: false, startedAt: valves.since, doneAt: valves.at }
+    : { station, waiting: true }
 }
 
 /**

@@ -175,6 +175,7 @@ interface SeatView extends PublicView {
   puzzle: PuzzleView | null                  // só o puzzle aberto: parte pública, estado guardado, pausa e dica (sem solução nem segredo)
   abilities: AbilityView[]                   // descansos próprios
   pranks: PrankView[] | null                 // só Traquinas
+  repair: RepairView | null                  // fusível ou válvula que eu seguro: { station, waiting: true } ou { station, waiting: false, startedAt, doneAt }
   chat: ChatMessage[] | null                 // só durante a reunião
   legal: LegalActions                        // derivado só da minha visão
 }

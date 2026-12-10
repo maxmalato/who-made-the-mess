@@ -325,6 +325,8 @@ export const en: Messages = {
   'repair.valveHelp': 'Hold for {s} s together with someone at the other valve.',
   'repair.hold': 'Hold to fix',
   'repair.holding': 'Holding… {s} s',
+  'repair.holdingWait': 'Holding… the other valve is missing',
+  'repair.waitingValve': 'Waiting for someone to hold the valve {inRoom} at the same time.',
   'role.privacy': 'Nobody else should see this screen. Turn your phone away from people nearby.',
   'role.hold': 'Hold to see your role',
   'role.yours': 'Your role',

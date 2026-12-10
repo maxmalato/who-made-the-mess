@@ -1,8 +1,8 @@
 // Prazos do tempo real (spec, seção 5): `advance` aplica, em ordem e um de cada vez, tudo
 // o que venceu até `now`; `nextDeadline` diz quando o servidor deve acordar.
 import type { GameEvent } from './api.ts'
-import { allStations } from './map.ts'
 import { Draft } from './ops.ts'
+import { fusesDoneAt, stationKindOf, valvesTiming } from './repair.ts'
 import type { GameState, Player, PuzzleRecord } from './types.ts'
 import { cloneState } from './util.ts'
 
@@ -11,12 +11,6 @@ interface Due {
   /** Ordem entre prazos do mesmo ms (decidida em 09/12/2026: a Pane antes do relógio). */
   rank: number
   apply: (d: Draft) => void
-}
-
-function repairFactor(state: GameState, players: Player[]): number {
-  return players.some((p) => p.special === 'caretaker')
-    ? state.rules.abilities.quickHands.repairFactor
-    : 1
 }
 
 function dueItems(s: GameState): Due[] {
@@ -64,8 +58,8 @@ function dueItems(s: GameState): Due[] {
     } else if (act?.kind === 'presenceBoard') {
       items.push({ at: act.until, rank: 1, apply: (d) => (d.player(seat).activity = null) })
     } else if (act?.kind === 'repair' && stationKindOf(s, act.station) === 'fuses') {
-      const hold = s.rules.repair.fusesHoldMs * repairFactor(s, [p])
-      items.push({ at: act.since + hold, rank: 3, apply: (d) => d.endPrank('blackout', true) })
+      const at = fusesDoneAt(s, p, act.since)
+      items.push({ at, rank: 3, apply: (d) => d.endPrank('blackout', true) })
     }
     if (p.peek)
       items.push({ at: p.peek.until, rank: 2, apply: (d) => (d.player(seat).peek = null) })
@@ -94,16 +88,11 @@ function dueItems(s: GameState): Due[] {
       }
     }
   }
-  const valves = allStations(s.map).filter((st) => st.kind === 'valve')
   for (const effect of s.effects) {
     if (effect.kind === 'breakdown') {
-      const holds = valves.map((v) => effect.held[v.id])
-      if (valves.length > 0 && holds.every((h) => h !== undefined)) {
-        const holders = holds.map((h) => s.players[h?.seat ?? ''] as Player)
-        const since = Math.max(...holds.map((h) => h?.since ?? 0))
-        const at = since + s.rules.repair.valveHoldMs * repairFactor(s, holders)
-        items.push({ at, rank: 3, apply: (d) => d.endPrank('breakdown', true) })
-      }
+      const valves = valvesTiming(s, effect)
+      if (valves)
+        items.push({ at: valves.at, rank: 3, apply: (d) => d.endPrank('breakdown', true) })
       // A falha da Pane só encerra a partida (checkWin confere o prazo).
       items.push({ at: effect.deadline, rank: 5, apply: () => undefined })
     } else {
@@ -119,10 +108,6 @@ function puzzleOf(d: Draft, seat: string, station: string): PuzzleRecord {
   const rec = d.player(seat).tasks.find((t) => t.station === station && !t.decoy)?.puzzle
   if (!rec) throw new Error('Puzzle sumiu antes do prazo.')
   return rec
-}
-
-function stationKindOf(s: GameState, station: string): string | null {
-  return allStations(s.map).find((st) => st.id === station)?.kind ?? null
 }
 
 function earliest(items: Due[]): Due | null {
