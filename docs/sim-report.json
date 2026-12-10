@@ -55,8 +55,8 @@
         "nobody": 1.3417
       },
       "aloneEncounters": {
-        "early": 10.9954,
-        "mid": 2.3614,
+        "early": 12.8916,
+        "mid": 0.4652,
         "late": 0
       },
       "taskMedianMs": {
@@ -111,8 +111,8 @@
         "nobody": 1.7772
       },
       "aloneEncounters": {
-        "early": 12.348,
-        "mid": 3.5779,
+        "early": 15.1847,
+        "mid": 0.7412,
         "late": 0
       },
       "taskMedianMs": {
@@ -167,8 +167,8 @@
         "nobody": 1.9982
       },
       "aloneEncounters": {
-        "early": 13.306,
-        "mid": 4.6011,
+        "early": 16.8495,
+        "mid": 1.0576,
         "late": 0
       },
       "taskMedianMs": {
@@ -223,8 +223,8 @@
         "nobody": 2.1435
       },
       "aloneEncounters": {
-        "early": 23.4559,
-        "mid": 3.62,
+        "early": 26.0114,
+        "mid": 1.0645,
         "late": 0
       },
       "taskMedianMs": {
@@ -279,8 +279,8 @@
         "nobody": 2.779
       },
       "aloneEncounters": {
-        "early": 26.1017,
-        "mid": 6.423,
+        "early": 30.3652,
+        "mid": 2.1595,
         "late": 0
       },
       "taskMedianMs": {
@@ -335,8 +335,8 @@
         "nobody": 3.1767
       },
       "aloneEncounters": {
-        "early": 27.8223,
-        "mid": 8.9998,
+        "early": 33.4094,
+        "mid": 3.4127,
         "late": 0
       },
       "taskMedianMs": {
@@ -391,8 +391,8 @@
         "nobody": 2.4659
       },
       "aloneEncounters": {
-        "early": 34.6511,
-        "mid": 4.0928,
+        "early": 37.3474,
+        "mid": 1.3965,
         "late": 0
       },
       "taskMedianMs": {
@@ -447,8 +447,8 @@
         "nobody": 3.081
       },
       "aloneEncounters": {
-        "early": 38.4963,
-        "mid": 7.4943,
+        "early": 43.1412,
+        "mid": 2.8494,
         "late": 0
       },
       "taskMedianMs": {
