@@ -1,0 +1,60 @@
+# Checagem de CPU na Cloudflare (Etapa 9, spec, seção 9). Só roda à mão, depois de publicar:
+# joga uma partida de 12 assentos (3 celulares e 9 bots) no endereço publicado enquanto o
+# `wrangler tail` registra cada invocação, e resume a CPU por tipo (só números). O tail fica
+# só na máquina do job: nada é guardado nem enviado como artefato.
+name: Checar CPU na Cloudflare
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Endereço publicado, como https://who-made-the-mess.SEU-SUBDOMINIO.workers.dev'
+        required: true
+        type: string
+      minutes:
+        description: Tempo máximo da partida, em minutos
+        required: false
+        default: '15'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cpu-check
+  cancel-in-progress: false
+
+jobs:
+  cpu:
+    name: Partida de 12 assentos com wrangler tail
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @who-made-the-mess/web exec playwright install --with-deps chromium
+      - name: Jogar e medir
+        working-directory: apps/server
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GAME_URL: ${{ inputs.url }}
+          GAME_MINUTES: ${{ inputs.minutes }}
+        run: |
+          pnpm exec wrangler tail --format json > "$RUNNER_TEMP/tail.json" 2> "$RUNNER_TEMP/tail.err" &
+          TAIL=$!
+          sleep 15
+          (cd ../web && node scripts/cloud-game.mjs "$GAME_URL" "$GAME_MINUTES")
+          sleep 10
+          kill "$TAIL" || true
+          node scripts/cpu-report.mjs "$RUNNER_TEMP/tail.json" 10 | tee -a "$GITHUB_STEP_SUMMARY"

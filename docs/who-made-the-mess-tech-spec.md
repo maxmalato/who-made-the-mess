@@ -299,7 +299,7 @@ Implementado na Etapa 6 (`packages/protocol`, `packages/kit` e `apps/server`). V
 - **Contador de uso:** um Durable Object `Usage` conta salas criadas e partidas começadas por dia UTC. Acima de `maxRoomsPerDay` ou `maxGamesPerDay`, a criação ou o início responde `server-full` e o app mostra "servidor cheio".
 - **Limite diário da Cloudflare atingido (aviso de 10/12/2026):** o contador é só uma estimativa; se a cota do plano gratuito acabar antes (duração dos Durable Objects, requisições), as chamadas às salas falham até 00:00 UTC. O app continua abrindo (arquivos estáticos são grátis e sem limite) e, quando a conexão falha (ao criar, ao entrar ou durante a partida, depois de 3 tentativas seguidas), pergunta `GET /api/status`. O Worker faz uma leitura barata no `Usage`: se falhar, responde 503 `server-full`; passado o limite de requisições, a própria Cloudflare responde 429. Nos dois casos o app mostra "servidor cheio" com a hora da volta no fuso do aparelho (21:00 em Brasília), no lugar de "sala não encontrada" ou de tentar para sempre. A pergunta só acontece quando algo falha, então quase não gasta cota.
 
-### Plano gratuito: limites (documentação oficial, conferida em 09/12/2026)
+### Plano gratuito: limites (documentação oficial, conferida em 09/12/2026 e de novo em 10/12/2026, sem mudança)
 
 | Item | Limite no Workers Free | Observação |
 | --- | --- | --- |
@@ -335,6 +335,8 @@ CPU por passo do motor no Node (máquina de desenvolvimento, 12 assentos, 10 par
 Os pings contam aqui como mensagens recebidas (a documentação não deixa claro se respostas automáticas contam como requisição; a conta é conservadora). **O gargalo continua sendo a duração.** Por isso, `maxGamesPerDay` passou de 150 para **90 (inicial)**: o contador recusa partidas novas antes do limite, e as partidas em andamento terminam. `maxRoomsPerDay` fica em 300 (sala que não começa hiberna e custa pouco).
 
 ### A medir na Cloudflare (precisa da conta do dono do projeto)
+
+Automatizado na Etapa 9: o fluxo manual "Checar CPU na Cloudflare" (`.github/workflows/cpu-check.yml`) faz os passos 1 e 2 com uma partida de 12 assentos (3 celulares e 9 bots; os bots abrem estações e o servidor gera os puzzles) e resume o `cpuTime` por tipo de invocação. O resumo mostra só números (`apps/server/scripts/cpu-report.mjs`). Passo a passo em `docs/deploy.md`.
 
 1. Publicar numa conta de teste (`pnpm --filter @who-made-the-mess/server exec wrangler deploy`) e jogar uma partida de 12 assentos (pessoas + bots), abrindo estações de nível difícil (Encanamento e Sudoku).
 2. No painel (Workers & Pages → `who-made-the-mess` → Metrics), conferir o **tempo de CPU** por invocação e se houve erro 1102. Em paralelo, `wrangler tail --format json` mostra `cpuTime` de cada evento.

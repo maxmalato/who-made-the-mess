@@ -6,7 +6,7 @@
 
 Jogo de **dedução social em tempo real** para o navegador, tema **A Mansão**. De 5 a 12 assentos (pessoas ou bots), para todas as idades (8+).
 
-> **Situação:** Etapa 3 (puzzles) concluída: os 8 tipos de puzzle em 3 níveis estão prontos, com dica sob medida, e já dá para jogá-los no sandbox de desenvolvimento, sozinho ou com pessoas na mesma Wi-Fi (veja [`docs/feel-prototype.md`](docs/feel-prototype.md)). Relatório de dificuldade em [`docs/puzzle-report.md`](docs/puzzle-report.md). Etapa 4 (bots e simulação) concluída: relatório da simulação em [`docs/sim-report.md`](docs/sim-report.md), cenários de calibração em [`docs/sim-calibration.md`](docs/sim-calibration.md) e análise em [`docs/sim-analysis.md`](docs/sim-analysis.md). Etapa 5 (telas da mesa e do celular, em sandbox) concluída: todas as telas, inclusive as que faltavam nos mockups, podem ser vistas na galeria de telas (`#/screens`). Etapa 6 (servidor e salas) concluída: o jogo já roda online (localmente, com `wrangler dev`), com salas por código e QR, só com celulares ou com mesa, reconexão e bot que assume quem cai; ainda não está publicado. Etapa 7 (mesa na TV, PWA e aparelhos) concluída: o app roda em navegadores de Smart TV a partir do Chromium 69, com endereço curto da sala, mapa da casa na mesa e no celular, tela acesa na partida, PWA, nome digitado no lobby, botão "Como jogar" e "Jogar de novo" no fim, e passou no teste em aparelhos reais ([`docs/device-test.md`](docs/device-test.md)). Etapa 8 (acabamento) concluída: fichas finais das 12 pessoas, ícone maskable do PWA, sons originais com botão para desligar, revisão de acessibilidade ([`docs/accessibility.md`](docs/accessibility.md)) e medição de desempenho em aparelho modesto ([`docs/performance.md`](docs/performance.md)). Próxima: Etapa 9 (partidas reais e publicação; veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" e o logo foram **aprovados**, mas ainda dependem de consulta ao INPI e de revisão jurídica antes da publicação.
+> **Situação:** Etapa 3 (puzzles) concluída: os 8 tipos de puzzle em 3 níveis estão prontos, com dica sob medida, e já dá para jogá-los no sandbox de desenvolvimento, sozinho ou com pessoas na mesma Wi-Fi (veja [`docs/feel-prototype.md`](docs/feel-prototype.md)). Relatório de dificuldade em [`docs/puzzle-report.md`](docs/puzzle-report.md). Etapa 4 (bots e simulação) concluída: relatório da simulação em [`docs/sim-report.md`](docs/sim-report.md), cenários de calibração em [`docs/sim-calibration.md`](docs/sim-calibration.md) e análise em [`docs/sim-analysis.md`](docs/sim-analysis.md). Etapa 5 (telas da mesa e do celular, em sandbox) concluída: todas as telas, inclusive as que faltavam nos mockups, podem ser vistas na galeria de telas (`#/screens`). Etapa 6 (servidor e salas) concluída: o jogo já roda online (localmente, com `wrangler dev`), com salas por código e QR, só com celulares ou com mesa, reconexão e bot que assume quem cai; ainda não está publicado. Etapa 7 (mesa na TV, PWA e aparelhos) concluída: o app roda em navegadores de Smart TV a partir do Chromium 69, com endereço curto da sala, mapa da casa na mesa e no celular, tela acesa na partida, PWA, nome digitado no lobby, botão "Como jogar" e "Jogar de novo" no fim, e passou no teste em aparelhos reais ([`docs/device-test.md`](docs/device-test.md)). Etapa 8 (acabamento) concluída: fichas finais das 12 pessoas, ícone maskable do PWA, sons originais com botão para desligar, revisão de acessibilidade ([`docs/accessibility.md`](docs/accessibility.md)) e medição de desempenho em aparelho modesto ([`docs/performance.md`](docs/performance.md)). Etapa 9 (partidas reais e publicação) em andamento: publicação pelo GitHub Actions, à mão e só a partir da `main`, com checagem de CPU na Cloudflare ([`docs/deploy.md`](docs/deploy.md); veja o [roadmap](docs/ROADMAP.md)). O nome "Quem Bagunçou?" e o logo foram **aprovados**. A consulta ao INPI e a revisão jurídica foram **adiadas** pelo dono do projeto e continuam pendentes.
 
 ## Como é o jogo
 
@@ -33,6 +33,7 @@ Dois modos de jogar: **só celulares** (cada celular é a sala da pessoa, com 4 
 | [`docs/device-test.md`](docs/device-test.md) | Roteiro de teste em aparelhos reais (Smart TV, notebook, tablet, iPhone, Android) |
 | [`docs/accessibility.md`](docs/accessibility.md) | Revisão de acessibilidade (o que foi conferido e como) |
 | [`docs/performance.md`](docs/performance.md) | Desempenho em aparelho modesto (método e resultados) |
+| [`docs/deploy.md`](docs/deploy.md) | Publicação na Cloudflare e checagem de CPU (passo a passo) |
 | [`docs/mockups/`](docs/mockups/LEIA-ME.md) | Mockups (PNG, PDF e código-fonte) e diferenças em relação às regras |
 | [`docs/brand/`](docs/brand/LEIA-ME.md) | Logo (SVG e PNG), favicon e ícones do PWA, inclusive o maskable |
 
@@ -85,7 +86,7 @@ Servidor (Etapa 6), sem publicar nada:
 - Telas com recarga rápida e o servidor local: rode o `wrangler dev` acima e, em outro terminal, `pnpm --filter @who-made-the-mess/web dev`; o Vite repassa `/api` para `http://localhost:8787` (ou para `WORKER_URL`, veja `.env.example`).
 - Aparelhos reais na mesma Wi-Fi: `pnpm --filter @who-made-the-mess/web build` e `pnpm --filter @who-made-the-mess/server dev:lan`; a TV abre `http://IP-DO-COMPUTADOR:8787` (roteiro em [`docs/device-test.md`](docs/device-test.md)).
 - E2E online: `pnpm e2e` inclui o projeto `online`, que sobe o `wrangler dev` na porta 8788 e joga partidas com vários navegadores (só celulares, mesa com queda e volta, 12 conexões).
-- Publicar (`wrangler deploy`) é tarefa do dono do projeto, com as credenciais fora do repositório. O CI só roda `wrangler deploy --dry-run`.
+- Publicar: fluxo manual "Publicar" no GitHub Actions, só a partir da `main`, com as credenciais da Cloudflare nos segredos do ambiente `production` (nunca no repositório). A CI comum só roda `wrangler deploy --dry-run`. Passo a passo em [`docs/deploy.md`](docs/deploy.md).
 
 ## Como contribuir (fluxo do projeto)
 
@@ -95,7 +96,7 @@ Servidor (Etapa 6), sem publicar nada:
 
 ## Privacidade
 
-Sem conta, sem anúncios, sem rastreadores e sem analytics. Cada pessoa digita o nome ou apelido no lobby (conferido no servidor, com filtro de palavrões; some com a sala). O chat existe só na reunião, não é gravado e terá revisão jurídica (LGPD e ECA Digital) antes da publicação.
+Sem conta, sem anúncios, sem rastreadores e sem analytics. Cada pessoa digita o nome ou apelido no lobby (conferido no servidor, com filtro de palavrões; some com a sala). O chat existe só na reunião e não é gravado. A revisão jurídica (LGPD e ECA Digital) foi adiada e continua pendente; com crianças, use o chat "Só frases prontas".
 
 ## Licença
 

@@ -1,5 +1,6 @@
 // Configuração do Worker. Sem credenciais aqui: segredos só no painel da Cloudflare
-// ou com `wrangler secret`. Nenhum deploy é feito pelo CI.
+// ou com `wrangler secret`. A CI não publica; a publicação é o fluxo manual "Publicar"
+// (.github/workflows/deploy.yml), só a partir da main (docs/deploy.md).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "who-made-the-mess",

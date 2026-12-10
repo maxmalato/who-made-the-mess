@@ -25,7 +25,7 @@ Os números abertos (pontos por nível, custo da dica, número de Traquinas, dur
 | 6 – Servidor e salas | Concluída (10/12/2026); teste de CPU na Cloudflare adiado para antes da publicação | `v0.7-server` |
 | 7 – Mesa na TV, PWA e aparelhos | Concluída (10/12/2026; teste em aparelhos reais aprovado pelo dono; Wake Lock e instalação do PWA com HTTPS adiados para a publicação de teste) | `v0.8-tv-pwa` |
 | 8 – Acabamento | Concluída (10/12/2026; mockup 19, sons, nome e logo aprovados pelo dono; celular vibra só em aviso público, ponto 27 das regras) | `v0.9-polish` |
-| 9 – Partidas reais e publicação | Não iniciada | `v1.0` |
+| 9 – Partidas reais e publicação | Em andamento (10/12/2026; revisão jurídica e INPI adiadas pelo dono, registradas como pendentes) | `v1.0` |
 
 ## Etapa 0 – Fundação
 
@@ -158,6 +158,8 @@ Como jogar e o que avaliar: [`docs/feel-prototype.md`](feel-prototype.md). Além
 - Publicação na Cloudflare e tag `v1.0`.
 
 **Pronto quando:** partidas reais dentro das metas de duração e equilíbrio, e nenhum ponto "a testar" sem decisão registrada.
+
+**Em andamento (10/12/2026):** a revisão jurídica e a consulta ao INPI foram **adiadas pelo dono do projeto**. Elas não bloqueiam a publicação e continuam pendentes (regras, seção 18, itens 9 e 10; riscos no registro de decisões). Publicação pelo GitHub Actions, à mão e só a partir da `main`: o fluxo "Publicar" (`deploy.yml`) e o fluxo "Checar CPU na Cloudflare" (`cpu-check.yml`, uma partida de 12 assentos com o `wrangler tail`). Os segredos ficam no ambiente `production` do GitHub. Passo a passo em [`docs/deploy.md`](deploy.md). Limites do plano gratuito conferidos de novo na documentação oficial (spec, seção 9). Falta: o dono do projeto criar o token e os segredos, publicar, rodar a checagem de CPU, fazer os itens (HTTPS) do roteiro de aparelhos e jogar as partidas reais.
 
 ## Depois da v1
 

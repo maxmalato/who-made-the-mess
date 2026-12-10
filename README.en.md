@@ -6,7 +6,7 @@
 
 A **real-time social deduction game** for the web browser, themed **The Mansion**. 5 to 12 seats (people or bots), for all ages (8+).
 
-> **Status:** Stage 3 (puzzles) done: the 8 puzzle types in 3 levels are ready, with tailored hints, and you can already play them in the development sandbox, alone or with people on the same Wi-Fi (see [`docs/feel-prototype.md`](docs/feel-prototype.md), in Portuguese). Difficulty report in [`docs/puzzle-report.md`](docs/puzzle-report.md). Stage 4 (bots and simulation) done: simulation report in [`docs/sim-report.md`](docs/sim-report.md), calibration scenarios in [`docs/sim-calibration.md`](docs/sim-calibration.md) and analysis in [`docs/sim-analysis.md`](docs/sim-analysis.md). Stage 5 (table and phone screens, in the sandbox) done: every screen, including those missing from the mockups, can be seen in the screen gallery (`#/screens`). Stage 6 (server and rooms) done: the game now runs online (locally, with `wrangler dev`), with rooms joined by code and QR, phones only or with a table, reconnection and a bot that takes over for whoever drops; it is not published yet. Stage 7 (table on the TV, PWA and devices) done: the app runs on Smart TV browsers from Chromium 69 on, with a short room address, the house map on the table and on the phone, screen kept on during the game, a PWA, names typed in the lobby, a "How to play" button and "Play again" at the end, and it passed the real-device test ([`docs/device-test.md`](docs/device-test.md), in Portuguese). Stage 8 (polish) done: final badges for the 12 people, a maskable PWA icon, original sounds with an off switch, an accessibility review ([`docs/accessibility.md`](docs/accessibility.md), in Portuguese) and a performance check on modest devices ([`docs/performance.md`](docs/performance.md), in Portuguese). Next: Stage 9 (real games and publishing; see the [roadmap](docs/ROADMAP.md)). The public name and the logo are **approved**, but still depend on a trademark search (INPI) and a legal review before publishing. The documents in `docs/` are written in Brazilian Portuguese.
+> **Status:** Stage 3 (puzzles) done: the 8 puzzle types in 3 levels are ready, with tailored hints, and you can already play them in the development sandbox, alone or with people on the same Wi-Fi (see [`docs/feel-prototype.md`](docs/feel-prototype.md), in Portuguese). Difficulty report in [`docs/puzzle-report.md`](docs/puzzle-report.md). Stage 4 (bots and simulation) done: simulation report in [`docs/sim-report.md`](docs/sim-report.md), calibration scenarios in [`docs/sim-calibration.md`](docs/sim-calibration.md) and analysis in [`docs/sim-analysis.md`](docs/sim-analysis.md). Stage 5 (table and phone screens, in the sandbox) done: every screen, including those missing from the mockups, can be seen in the screen gallery (`#/screens`). Stage 6 (server and rooms) done: the game now runs online (locally, with `wrangler dev`), with rooms joined by code and QR, phones only or with a table, reconnection and a bot that takes over for whoever drops; it is not published yet. Stage 7 (table on the TV, PWA and devices) done: the app runs on Smart TV browsers from Chromium 69 on, with a short room address, the house map on the table and on the phone, screen kept on during the game, a PWA, names typed in the lobby, a "How to play" button and "Play again" at the end, and it passed the real-device test ([`docs/device-test.md`](docs/device-test.md), in Portuguese). Stage 8 (polish) done: final badges for the 12 people, a maskable PWA icon, original sounds with an off switch, an accessibility review ([`docs/accessibility.md`](docs/accessibility.md), in Portuguese) and a performance check on modest devices ([`docs/performance.md`](docs/performance.md), in Portuguese). Stage 9 (real games and publishing) in progress: publishing through GitHub Actions, by hand and only from `main`, with a CPU check on Cloudflare ([`docs/deploy.md`](docs/deploy.md), in Portuguese; see the [roadmap](docs/ROADMAP.md)). The public name and the logo are **approved**. The trademark search (INPI) and the legal review were **postponed** by the project owner and are still pending. The documents in `docs/` are written in Brazilian Portuguese.
 
 ## How the game works
 
@@ -33,6 +33,7 @@ Two ways to play: **phones only** (each phone is that person's room, with 4 tabs
 | [`docs/device-test.md`](docs/device-test.md) | Real-device test plan (Smart TV, laptop, tablet, iPhone, Android) |
 | [`docs/accessibility.md`](docs/accessibility.md) | Accessibility review (what was checked and how) |
 | [`docs/performance.md`](docs/performance.md) | Performance on modest devices (method and results) |
+| [`docs/deploy.md`](docs/deploy.md) | Publishing on Cloudflare and CPU check (step by step) |
 | [`docs/mockups/`](docs/mockups/LEIA-ME.md) | Mockups (PNG, PDF and source) and differences from the rules |
 | [`docs/brand/`](docs/brand/LEIA-ME.md) | Logo (SVG and PNG), favicon and PWA icons, including the maskable one |
 
@@ -85,7 +86,7 @@ Server (Stage 6), without publishing anything:
 - Screens with hot reload plus the local server: run `wrangler dev` as above and, in another terminal, `pnpm --filter @who-made-the-mess/web dev`; Vite forwards `/api` to `http://localhost:8787` (or to `WORKER_URL`, see `.env.example`).
 - Real devices on the same Wi-Fi: `pnpm --filter @who-made-the-mess/web build` and `pnpm --filter @who-made-the-mess/server dev:lan`; the TV opens `http://COMPUTER-IP:8787` (test plan in [`docs/device-test.md`](docs/device-test.md)).
 - Online E2E: `pnpm e2e` includes the `online` project, which starts `wrangler dev` on port 8788 and plays games with several browsers (phones only, table that drops and comes back, 12 connections).
-- Publishing (`wrangler deploy`) is up to the project owner, with credentials kept out of the repository. CI only runs `wrangler deploy --dry-run`.
+- Publishing: the manual "Publicar" workflow in GitHub Actions, only from `main`, with the Cloudflare credentials in the secrets of the `production` environment (never in the repository). Regular CI only runs `wrangler deploy --dry-run`. Step by step in [`docs/deploy.md`](docs/deploy.md) (in Portuguese).
 
 ## Workflow
 
@@ -95,7 +96,7 @@ Server (Stage 6), without publishing anything:
 
 ## Privacy
 
-No accounts, no ads, no trackers, no analytics. Each person types a name or nickname in the lobby (checked on the server, with a profanity filter; it is gone when the room ends). Chat exists only during meetings, is not stored, and will get a legal review (LGPD and ECA Digital) before release.
+No accounts, no ads, no trackers, no analytics. Each person types a name or nickname in the lobby (checked on the server, with a profanity filter; it is gone when the room ends). Chat exists only during meetings and is not stored. The legal review (LGPD and ECA Digital) was postponed and is still pending; with children, use the "Quick phrases only" chat.
 
 ## License
 

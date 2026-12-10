@@ -1,0 +1,45 @@
+# Publicação na Cloudflare (Etapa 9). Só roda à mão (Actions → Publicar → Run workflow) e só a
+# partir da `main`. Antes de publicar, repete as checagens da CI. As credenciais ficam nos
+# segredos do ambiente `production` do GitHub (CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID),
+# nunca no repositório. Passo a passo em docs/deploy.md.
+name: Publicar
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Checar e publicar o Worker
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      # Build do app web (servido como arquivos estáticos) e conferência do Worker sem publicar.
+      - run: pnpm build
+      # O wrangler lê as credenciais destas variáveis; elas só existem neste passo.
+      - name: Publicar na Cloudflare
+        run: pnpm --filter @who-made-the-mess/server exec wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

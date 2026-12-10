@@ -103,7 +103,7 @@ Convenções do código:
 - Dados do jogo em `packages/content/src/data/*.json`, validados por `rulesDataSchema` e `mansionMapSchema`. Os testes do motor leem os mesmos JSON por caminho relativo (sem dependência entre os pacotes).
 - O motor expõe `newGame`, `transition(state, seat, action, ctx)`, `advance`, `nextDeadline`, `viewFor` e `eventsFor`; o estado guarda `now`. O motor **não depende** de `puzzles`: recebe os 8 tipos em `ctx.puzzles` (`createPuzzleRegistry({ words: wordList })`). Os testes do motor usam puzzles de teste (`test/support/puzzles.ts`).
 - Cada tipo de puzzle tem um **solucionador público** (`solve(view, state)`, só com o que o celular vê), usado pelos bots, e `local` para jogar no celular sem a instância. A instância (com o segredo do Cofre e das Palavras) só existe no servidor.
-- Ações do GitHub fixadas por hash de commit; o CI tem permissão só de leitura e não publica.
+- Ações do GitHub fixadas por hash de commit; a CI tem permissão só de leitura e não publica. A publicação é o fluxo manual "Publicar" (`.github/workflows/deploy.yml`), que só roda a partir da `main` e só recebe os segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` do ambiente `production` do GitHub. A checagem de CPU na Cloudflare é o fluxo manual `cpu-check.yml`. Passo a passo em `docs/deploy.md`. Nunca peça nem mostre esses valores no chat.
 
 ## Regras de trabalho
 
