@@ -331,8 +331,8 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
 7. **Quem é espiado não é avisado** (a testar).
 8. **Celular que dorme ou perde conexão**, principalmente iPhone: Wake Lock, reconexão e bot assume (a testar em aparelhos reais).
 9. **Nome digitado com menores:** revisão jurídica (LGPD art. 14, ECA Digital) antes da publicação; o dono do projeto revisa a lista de palavras bloqueadas (`packages/content/src/data/blocked-words.json`).
-9. **Chat livre com menores:** revisão jurídica (seção 16).
-10. **Nome e tema:** consulta ao INPI e revisão jurídica (seção 15).
+9. **Chat livre com menores:** revisão jurídica (seção 16). **Adiada pelo dono do projeto em 10/12/2026** (registro de decisões): continua pendente.
+10. **Nome e tema:** consulta ao INPI e revisão jurídica (seção 15). **Adiadas pelo dono do projeto em 10/12/2026**: continuam pendentes.
 11. ~~**Os 12 símbolos de pessoa:** definir os 4 que faltam (Etapa 8).~~ **Decidido em 10/12/2026** (mockup 19, registro de decisões).
 12. **Hospedagem gratuita:** **decidido em 09/12/2026:** a publicação será na Cloudflare, no **plano gratuito** (registro de decisões). Continua a medir na Etapa 6: a duração das salas acordadas, que é o gargalo do plano (spec, seção 9), e o limite de CPU por requisição, mensagem e alarme (ponto 25).
 13. ~~Votação, "maioria de Pular"~~ **Decidido em 09/12/2026** (registro de decisões).
@@ -369,6 +369,12 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
 
 Decisão nova entra no topo, com data e motivo.
 
+- **10/12/2026 — Revisão jurídica e consulta ao INPI adiadas (decisão do dono do projeto, Etapa 9).** As duas não serão feitas agora e não bloqueiam a publicação. Continuam registradas como pendentes (seção 18, itens 9 e 10). Os riscos ficam aceitos pelo dono do projeto até a revisão. Nenhum documento afirma conformidade jurídica. Os riscos são:
+  - **Chat livre com menores** (LGPD art. 14, ECA Digital): hoje a sala começa com o chat **livre**. As mitigações já existentes são o chat efêmero, só texto, a lista de palavras e o "silenciar" do anfitrião. O lobby também sugere "Só frases prontas" com crianças.
+  - **Nome digitado**, que pode ser o nome real de uma criança. Some com a sala e nunca vai para log.
+  - **Nome "Quem Bagunçou?"**, ainda sem consulta de marca.
+- **10/12/2026 — Publicação pelo GitHub Actions, à mão e só a partir da `main` (Etapa 9).** O fluxo "Publicar" (`deploy.yml`) repete as checagens da CI e roda `wrangler deploy`. As credenciais (`CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`) ficam como segredos do ambiente `production` do GitHub, liberado só para a `main`. O token tem as menores permissões que bastam. A CI comum continua só lendo, sem publicar. Passo a passo em `docs/deploy.md`.
+  Motivo: publicar de um lugar só, rastreável e sem credencial em computador ou no repositório.
 - **10/12/2026 — O celular vibra só em aviso público (ponto em aberto 27, decidido pelo dono do projeto).** A vibração fica só na travessura e na reunião, sempre junto do aviso na tela e só onde o navegador permite. O celular de quem levou um susto não vibra mais.
   Motivo: com todos na mesma sala de verdade, quem está ao lado sentiria ou ouviria a vibração e saberia da eliminação antes de alguém achar a sombra.
 - **10/12/2026 — Nome e logo aprovados pelo dono do projeto.** "Quem Bagunçou?" e o logo "Casa torta" (`docs/brand/`) deixam de ser provisórios para o projeto. Continuam dependendo da consulta ao INPI e da revisão jurídica, na Etapa 9, antes da publicação; por isso o nome segue em uma única constante (`appName`).
