@@ -6,7 +6,7 @@
   import type { MansionMap, PrankType, PublicAlarm } from '@who-made-the-mess/engine'
   import { clockText, type Text } from '../../game/text.ts'
   import { repairRooms } from '../../lib/house-map.ts'
-  import Icon, { type IconName } from '../pieces/Icon.svelte'
+  import Icon, { PRANK_ICON } from '../pieces/Icon.svelte'
 
   interface Props {
     alarms: PublicAlarm[]
@@ -16,11 +16,6 @@
   }
   let { alarms, now, tx, map }: Props = $props()
 
-  const ICON: Record<PrankType, IconName> = {
-    breakdown: 'valve',
-    blackout: 'bolt',
-    doorLock: 'lock',
-  }
   const and = $derived(` ${tx.t('ui.and')} `)
   const names = (p: PrankType): string =>
     repairRooms(map, p)
@@ -54,7 +49,9 @@
     {@const a = alarms[0] as PublicAlarm}
     <div class="alarm one" role="alert">
       <div class="words">
-        <strong class="title"><Icon name={ICON[a.prank]} size={34} />{bigTitle(a.prank)}</strong>
+        <strong class="title">
+          <Icon name={PRANK_ICON[a.prank]} size={34} />{bigTitle(a.prank)}
+        </strong>
         <span class="text">{bigText(a.prank)}</span>
       </div>
       <span class="count" role="timer" aria-label={tx.tf('ui.timeLeft', { time: left(a) })}>
@@ -65,7 +62,9 @@
     {#each alarms as a (a.prank)}
       <div class="alarm row" role="alert">
         <strong class="title">
-          <Icon name={ICON[a.prank]} size={28} /><span class="clip">{shortTitle(a.prank)}</span>
+          <Icon name={PRANK_ICON[a.prank]} size={28} /><span class="clip">
+            {shortTitle(a.prank)}
+          </span>
         </strong>
         <span class="count" role="timer" aria-label={tx.tf('ui.timeLeft', { time: left(a) })}>
           <span aria-hidden="true">{left(a)}</span>

@@ -4,7 +4,7 @@
   // não (o alarme não diz qual é). Na Pane e no Apagão, a sala do conserto fica em destaque:
   // borda tracejada, ícone no canto e "Conserte aqui" (nunca só cor).
   // Desenho em SVG (Smart TV antiga; spec, seção 2).
-  import type { MansionMap, PrankType, PublicAlarm, RoomId } from '@who-made-the-mess/engine'
+  import type { MansionMap, PublicAlarm, RoomId } from '@who-made-the-mess/engine'
   import type { Text } from '../../game/text.ts'
   import {
     cellX,
@@ -18,7 +18,7 @@
     type Rect,
     type TableMapRoom,
   } from '../../lib/house-map.ts'
-  import Icon, { type IconName } from '../pieces/Icon.svelte'
+  import Icon, { PRANK_ICON } from '../pieces/Icon.svelte'
 
   interface Props {
     alarms: PublicAlarm[]
@@ -33,12 +33,6 @@
   const G: MapGeometry = { side: 28, top: 20, gap: 22, w: 0, h: 0 }
   G.w = (WIDTH - 2 * G.side - 2 * G.gap) / 3
   G.h = (HEIGHT - G.top - 4 - 2 * G.gap) / 3
-
-  const ICON: Record<PrankType, IconName> = {
-    breakdown: 'valve',
-    blackout: 'bolt',
-    doorLock: 'lock',
-  }
 
   const m = $derived(tableMap(map, alarms))
   const byId = $derived(new Map(m.rooms.map((r) => [r.id, r])))
@@ -107,7 +101,7 @@
         {#if r.repair}
           <circle class="badge" cx={x(r) + G.w - 4} cy={y(r) + 4} r="19" />
           <g class="badge-icon" transform="translate({x(r) + G.w - 16} {y(r) - 8})">
-            <Icon name={ICON[r.repair]} size={24} />
+            <Icon name={PRANK_ICON[r.repair]} size={24} />
           </g>
           <text class="fix-text" x={x(r) + G.w / 2} y={y(r) + G.h - 14}>
             {tx.t('table.fixHere')}

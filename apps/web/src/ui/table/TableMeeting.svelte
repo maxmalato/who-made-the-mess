@@ -2,8 +2,8 @@
   // Reunião na mesa (mockup 04): quem chamou, tempo, chat (só leitura), votos enviados e o
   // resultado com os totais. Quem votou em quem nunca aparece aqui.
   import { gameData } from '@who-made-the-mess/content'
-  import type { PublicMeeting, RoomId, TableView } from '@who-made-the-mess/engine'
-  import { clockText, nameOf, type Text } from '../../game/text.ts'
+  import type { PublicMeeting, TableView } from '@who-made-the-mess/engine'
+  import { MEETING_PHASE_KEY, clockText, meetingTitle, type Text } from '../../game/text.ts'
   import ChatLog from '../pieces/ChatLog.svelte'
   import OutcomeCard from '../pieces/OutcomeCard.svelte'
   import Roster from '../pieces/Roster.svelte'
@@ -16,21 +16,7 @@
     tx: Text
   }
   let { view, meeting, now, tx }: Props = $props()
-  const PHASE_KEY = {
-    opening: 'meeting.phase.opening',
-    chat: 'meeting.phase.chat',
-    vote: 'meeting.phase.vote',
-    result: 'meeting.phase.result',
-  } as const
-  const title = $derived(
-    meeting.reason === 'bell'
-      ? tx.tf('ui.meetingBell', { name: nameOf(view, meeting.caller) })
-      : tx.tf('ui.meetingFinding', {
-          name: nameOf(view, meeting.caller),
-          victim: nameOf(view, meeting.victim),
-          inRoom: meeting.room ? tx.inRoom(meeting.room as RoomId) : '',
-        }),
-  )
+  const title = $derived(meetingTitle(tx, view, meeting))
   const left = $derived(Math.max(0, meeting.phaseEndsAt - now))
 </script>
 
@@ -51,7 +37,7 @@
       </p>
     </div>
     <div class="phase" class:hot={meeting.phase === 'vote'}>
-      <span class="small">{tx.t(PHASE_KEY[meeting.phase])}</span>
+      <span class="small">{tx.t(MEETING_PHASE_KEY[meeting.phase])}</span>
       {#if meeting.phase !== 'result'}
         <span class="time" role="timer">{clockText(left)}</span>
       {/if}

@@ -1,4 +1,5 @@
 <script lang="ts" module>
+  import type { PrankType } from '@who-made-the-mess/engine'
   // Ícones em SVG (traço simples, 24 × 24). Sempre acompanham um texto: nunca são a única pista.
   export const ICONS = {
     bell: 'M6 17h12l-1.5-2V10a4.5 4.5 0 0 0-9 0v5L6 17Z M10 19.5a2 2 0 0 0 4 0',
@@ -25,6 +26,13 @@
     soundOff: 'M4 9h4l5-4v14l-5-4H4Z M16 9.5l5 5 M21 9.5l-5 5',
   } as const
   export type IconName = keyof typeof ICONS
+
+  /** Ícone de cada travessura (alarme, mapa da mesa). */
+  export const PRANK_ICON: Record<PrankType, IconName> = {
+    breakdown: 'valve',
+    blackout: 'bolt',
+    doorLock: 'lock',
+  }
 </script>
 
 <script lang="ts">

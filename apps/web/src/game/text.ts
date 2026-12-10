@@ -1,11 +1,13 @@
 // Atalhos de texto das telas. Todo texto do jogo vem do i18n do `content`.
-import { t, tf, type Locale, type MessageKey } from '@who-made-the-mess/content'
+import { gameData, t, tf, type Locale, type MessageKey } from '@who-made-the-mess/content'
 import type {
   ChatMessage,
   GameEvent,
   Level,
+  MeetingPhase,
   Notice,
   PrankType,
+  PublicMeeting,
   PublicView,
   PuzzleType,
   RejectReason,
@@ -91,16 +93,33 @@ export function clockText(ms: number): string {
   return `${m}:${s.toString().padStart(2, '0')}`
 }
 
+/** Nome de cada fase da reunião. */
+export const MEETING_PHASE_KEY = {
+  opening: 'meeting.phase.opening',
+  chat: 'meeting.phase.chat',
+  vote: 'meeting.phase.vote',
+  result: 'meeting.phase.result',
+} as const satisfies Record<MeetingPhase, MessageKey>
+
+/** Quem chamou a reunião e por quê ("Ana tocou o sino", "Bruno achou Carla na Cozinha"). */
+export function meetingTitle(
+  tx: Text,
+  view: PublicView,
+  m: Pick<PublicMeeting, 'reason' | 'caller' | 'victim' | 'room'>,
+): string {
+  return m.reason === 'bell'
+    ? tx.tf('ui.meetingBell', { name: nameOf(view, m.caller) })
+    : tx.tf('ui.meetingFinding', {
+        name: nameOf(view, m.caller),
+        victim: nameOf(view, m.victim),
+        inRoom: m.room ? tx.inRoom(m.room) : '',
+      })
+}
+
 export function noticeText(tx: Text, view: PublicView, n: Notice): string {
   switch (n.kind) {
     case 'meeting-called':
-      return n.reason === 'bell'
-        ? tx.tf('ui.meetingBell', { name: nameOf(view, n.caller) })
-        : tx.tf('ui.meetingFinding', {
-            name: nameOf(view, n.caller),
-            victim: nameOf(view, n.victim),
-            inRoom: n.room ? tx.inRoom(n.room) : '',
-          })
+      return meetingTitle(tx, view, n)
     case 'prank-started':
       return tx.tf('notice.prankStarted', { prank: tx.prank(n.prank) })
     case 'prank-ended':
@@ -143,15 +162,16 @@ export function eventText(tx: Text, view: PublicView, e: GameEvent): string | nu
   }
 }
 
+/** Frase pronta com as lacunas preenchidas pelo tipo de cada uma (dados: `chat.phrases`). */
 export function chatText(tx: Text, view: PublicView, m: ChatMessage): string {
   if (m.kind === 'text') return m.text
-  const def = { room: '', inRoom: '', seat: '' }
-  const [a, b] = m.args
-  if (m.phraseId === 'i-was-in' && a) def.inRoom = tx.inRoom(a as RoomId)
-  if (m.phraseId === 'saw-in') {
-    def.seat = nameOf(view, a ?? null)
-    if (b) def.inRoom = tx.inRoom(b as RoomId)
-  }
-  if (m.phraseId === 'i-think') def.seat = nameOf(view, a ?? null)
-  return tx.tf(`phrase.${m.phraseId}` as MessageKey, def)
+  const vars = { room: '', inRoom: '', seat: '' }
+  const kinds = gameData.rules.chat.phrases.find((p) => p.id === m.phraseId)?.args ?? []
+  kinds.forEach((kind, i) => {
+    const arg = m.args[i]
+    if (arg === undefined) return
+    if (kind === 'room') vars.inRoom = tx.inRoom(arg as RoomId)
+    else vars.seat = nameOf(view, arg)
+  })
+  return tx.tf(`phrase.${m.phraseId}` as MessageKey, vars)
 }

@@ -1,9 +1,9 @@
 <script lang="ts">
   // Reunião no celular (mockups 10, 15 e 16): abertura, chat com tempo, votação e resultado.
   import { ROOM_IDS, gameData } from '@who-made-the-mess/content'
-  import type { RoomId, SeatId, SeatView } from '@who-made-the-mess/engine'
+  import type { SeatId, SeatView } from '@who-made-the-mess/engine'
   import type { Connection, RoomSettings } from '../../game/connection.svelte.ts'
-  import { clockText, nameOf, type Text } from '../../game/text.ts'
+  import { MEETING_PHASE_KEY, clockText, meetingTitle, nameOf, type Text } from '../../game/text.ts'
   import Badge from '../pieces/Badge.svelte'
   import ChatLog from '../pieces/ChatLog.svelte'
   import OutcomeCard from '../pieces/OutcomeCard.svelte'
@@ -34,12 +34,6 @@
         ? gameData.rules.meeting.voteMs
         : 1,
   )
-  const PHASE_KEY = {
-    opening: 'meeting.phase.opening',
-    chat: 'meeting.phase.chat',
-    vote: 'meeting.phase.vote',
-    result: 'meeting.phase.result',
-  } as const
   const candidates = $derived(
     view.roster.filter((r) => r.status === 'inGame' && r.seat !== me.seat),
   )
@@ -82,14 +76,7 @@
   })
 
   function caller(): string {
-    if (!meeting) return ''
-    return meeting.reason === 'bell'
-      ? tx.tf('ui.meetingBell', { name: nameOf(view, meeting.caller) })
-      : tx.tf('ui.meetingFinding', {
-          name: nameOf(view, meeting.caller),
-          victim: nameOf(view, meeting.victim),
-          inRoom: meeting.room ? tx.inRoom(meeting.room as RoomId) : '',
-        })
+    return meeting ? meetingTitle(tx, view, meeting) : ''
   }
 </script>
 
@@ -98,7 +85,7 @@
     <header class="head">
       <div>
         <h2>{tx.t('ui.meeting')}</h2>
-        <p class="phase">{tx.t(PHASE_KEY[meeting.phase])}</p>
+        <p class="phase">{tx.t(MEETING_PHASE_KEY[meeting.phase])}</p>
       </div>
       {#if meeting.phase !== 'result'}
         <span class="pill timer" class:hot={meeting.phase === 'vote'} role="timer">

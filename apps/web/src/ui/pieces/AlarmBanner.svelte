@@ -4,7 +4,7 @@
   import type { MansionMap, PrankType, PublicAlarm } from '@who-made-the-mess/engine'
   import { clockText, type Text } from '../../game/text.ts'
   import { repairRooms } from '../../lib/house-map.ts'
-  import Icon, { type IconName } from './Icon.svelte'
+  import Icon, { PRANK_ICON } from './Icon.svelte'
 
   interface Props {
     alarms: PublicAlarm[]
@@ -14,11 +14,6 @@
   }
   let { alarms, now, tx, map }: Props = $props()
 
-  const ICON: Record<PrankType, IconName> = {
-    breakdown: 'valve',
-    blackout: 'bolt',
-    doorLock: 'lock',
-  }
   const valveRooms = $derived(
     repairRooms(map, 'breakdown')
       .map((r) => tx.room(r))
@@ -40,7 +35,7 @@
     <div class="alarm {alarm.prank}" role="alert">
       <div class="words">
         <strong class="title">
-          <Icon name={ICON[alarm.prank]} size={22} />
+          <Icon name={PRANK_ICON[alarm.prank]} size={22} />
           {title(alarm.prank)}
         </strong>
         <span class="text">{text(alarm.prank)}</span>
