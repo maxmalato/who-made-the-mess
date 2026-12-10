@@ -16,7 +16,10 @@
       "6:residentWinRate",
       "7:residentWinRate",
       "8:residentWinRate",
-      "5:medianDurationMs"
+      "5:medianDurationMs",
+      "6:medianDurationMs",
+      "7:medianDurationMs",
+      "8:medianDurationMs"
     ]
   }
 }

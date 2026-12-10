@@ -29,7 +29,7 @@
   },
   "meeting": {
     "openingMs": 3000,
-    "chatMs": 90000,
+    "chatMs": 60000,
     "voteMs": 30000,
     "resultMs": 10000,
     "cancelsEffects": true,

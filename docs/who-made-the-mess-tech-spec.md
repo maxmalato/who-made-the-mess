@@ -250,7 +250,7 @@ interface RulesData {
   walkMs: 2000; secretPassageMs: 1000; startProtectionMs: 45000
   scare: { cooldownMs: 30000; afterMeetingCooldownMs: 20000 }
   bell: { usesPerSeat: 1 }
-  meeting: { openingMs: 3000; chatMs: 90000; voteMs: 30000; resultMs: 10000; cancelsEffects: true; endVoteWhenAllVoted: true }
+  meeting: { openingMs: 3000; chatMs: 60000; voteMs: 30000; resultMs: 10000; cancelsEffects: true; endVoteWhenAllVoted: true }
   tasks: { perResident: { easy: 2; medium: 2; hard: 2 }; decoyPerTrickster: 6; decoyMs: 3000 }
   points: { easy: 1; medium: 2; hard: 3 }
   hints: { freeCount: 1; waitMs: 10000; pointPenalty: 0; minPoints: 1; offerAfterMistakes: 3; idleMs: 20000; almostProgress: 0.8; loopRepeats: 3 }
@@ -319,7 +319,7 @@ Simulação com bots (`simulateGame`, 20 partidas por tamanho, sementes fixas; o
 | 8 | 508 s (674 s) | 412 (601) | 6,1 |
 | 12 | 721 s (921 s) | 721 (1.016) | 5,0 |
 
-Os bots resolvem rápido e acabam a casa antes do relógio. Com pessoas, a conta usa o pior caso razoável: festa de 12 min (padrão) mais 2 reuniões de cerca de 2 min 13 s (3 + 90 + 30 + 10 s), mais 1 min de lobby acordado e 30 s no fim ≈ **18 min (cerca de 1.080 s) acordada**.
+Os bots resolvem rápido e acabam a casa antes do relógio. Com pessoas, a conta usa o pior caso razoável: festa de 12 min (padrão) mais 2 reuniões de cerca de 2 min 13 s (3 + 90 + 30 + 10 s), mais 1 min de lobby acordado e 30 s no fim ≈ **18 min (cerca de 1.080 s) acordada**. Com o chat de 60 s (10/12/2026), cada reunião fica em cerca de 1 min 43 s (3 + 60 + 30 + 10 s) e a sala fica acordada cerca de 1.020 s (≈ 130 GB-s, ≈ 100 partidas por dia); as contas abaixo continuam com 1.080 s, o lado mais seguro, e o teto de 90 partidas por dia não muda.
 
 CPU por passo do motor no Node (máquina de desenvolvimento, 12 assentos, 10 partidas, 11.597 passos, incluindo a decisão dos bots): mediana 0,10 ms, p99 1,5 ms, **máximo 13,9 ms** (gerar um puzzle difícil ao abrir a estação). Montar as 13 visões de um passo: mediana 0,05 ms, máximo 2,5 ms.
 
