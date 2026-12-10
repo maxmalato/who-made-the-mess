@@ -118,6 +118,12 @@
   .trickster .side {
     color: var(--pink);
   }
+  .big .small {
+    font-size: 1.3rem;
+  }
+  .big .side {
+    font-size: 1.15rem;
+  }
   .big h2 {
     font-size: 3.4rem;
   }

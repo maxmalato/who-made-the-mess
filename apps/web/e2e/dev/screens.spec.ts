@@ -43,3 +43,30 @@ for (const locale of ['pt-BR', 'en'] as const) {
     expect(errors).toEqual([])
   })
 }
+
+// Mesa legível a 3 m (spec, seção 11): nenhum texto das telas da mesa abaixo de 18 px no
+// palco de 1280 × 720 (o palco escala inteiro para a TV; o tamanho calculado é o do palco).
+test('telas da mesa: nenhum texto menor que 18 px', async ({ page }) => {
+  const ids = (await screenIds(page)).filter((id) => id.startsWith('table'))
+  expect(ids.length).toBeGreaterThan(5)
+  const small: string[] = []
+  for (const id of ids) {
+    await page.goto(`/#/screens/${id}/pt-BR/phone`)
+    const canvas = page.locator(`main.view[data-screen="${id}"] .canvas`)
+    await expect(canvas).toBeVisible()
+    const found = await canvas.evaluate((root) => {
+      const out: string[] = []
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const text = n.textContent?.trim() ?? ''
+        const el = n.parentElement
+        if (!text || !el || el.getBoundingClientRect().width === 0) continue
+        const size = parseFloat(getComputedStyle(el).fontSize)
+        if (size < 18) out.push(`${size}px "${text.slice(0, 30)}"`)
+      }
+      return out
+    })
+    for (const f of found) small.push(`${id}: ${f}`)
+  }
+  expect(small).toEqual([])
+})

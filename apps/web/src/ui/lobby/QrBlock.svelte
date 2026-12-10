@@ -2,6 +2,7 @@
   // QR da sala, desenhado em SVG pelo gerador próprio (src/lib/qr.ts, sem dependência).
   // Módulos escuros sobre fundo claro, com a zona de silêncio de 4 módulos que os leitores pedem.
   import type { Text } from '../../game/text.ts'
+  import { displayLink } from '../../lib/links.ts'
   import { encodeQr } from '../../lib/qr.ts'
 
   interface Props {
@@ -9,8 +10,10 @@
     url: string
     tx: Text
     size?: number
+    /** Mostra o endereço embaixo do QR (a mesa mostra o endereço em destaque, fora daqui). */
+    caption?: boolean
   }
-  let { code, url, tx, size = 260 }: Props = $props()
+  let { code, url, tx, size = 260, caption = true }: Props = $props()
 
   const QUIET = 4
   const qr = $derived(encodeQr(url, { level: 'M' }))
@@ -43,7 +46,7 @@
     <rect width={total} height={total} fill="#ffffff" />
     <path d={path} fill="#000000" />
   </svg>
-  <figcaption>{url}</figcaption>
+  {#if caption}<figcaption>{displayLink(url)}</figcaption>{/if}
 </figure>
 
 <style>

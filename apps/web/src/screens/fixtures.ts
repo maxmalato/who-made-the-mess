@@ -85,7 +85,7 @@ function voteAll(s: Scene, target?: SeatId): Scene {
 function lobby(n: number, youIndex: number): LobbyInfo {
   return {
     code: 'K7P4QX',
-    joinUrl: 'https://example.com/#/join/K7P4QX',
+    joinUrl: 'https://example.com/K7P4QX',
     minPlayers: gameData.rules.players.min,
     maxPlayers: gameData.rules.players.max,
     options: {

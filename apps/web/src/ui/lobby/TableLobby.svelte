@@ -5,6 +5,7 @@
   import Badge from '../pieces/Badge.svelte'
   import Icon from '../pieces/Icon.svelte'
   import Stage from '../pieces/Stage.svelte'
+  import { displayLink } from '../../lib/links.ts'
   import symbol from '../../lib/symbol-nobg.svg'
   import OptionsSummary from './OptionsSummary.svelte'
   import QrBlock from './QrBlock.svelte'
@@ -22,11 +23,12 @@
         <h1>{tx.t('appName')}</h1>
       </header>
       <p class="how">{tx.t('lobby.tableHow')}</p>
+      <p class="address">{displayLink(lobby.joinUrl)}</p>
       <div class="codebox">
         <span class="muted">{tx.t('lobby.code')}</span>
         <span class="code">{lobby.code}</span>
       </div>
-      <QrBlock code={lobby.code} url={lobby.joinUrl} {tx} size={230} />
+      <QrBlock code={lobby.code} url={lobby.joinUrl} {tx} size={220} caption={false} />
     </section>
     <section class="people">
       <h2 class="label">
@@ -83,6 +85,14 @@
     font-size: 1.4rem;
     text-align: center;
   }
+  .address {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-size: 1.8rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
   .codebox {
     display: flex;
     flex-direction: column;
@@ -133,7 +143,7 @@
     border-radius: 999px;
     background: var(--panel-2);
     color: var(--text-3);
-    font-size: 0.95rem;
+    font-size: 1.15rem;
   }
   .status {
     margin: 14px 0;

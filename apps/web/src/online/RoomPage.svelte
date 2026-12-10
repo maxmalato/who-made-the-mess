@@ -3,6 +3,7 @@
   // assento. As telas são as mesmas do sandbox; aqui só se liga a conexão de rede a elas.
   import { onDestroy } from 'svelte'
   import type { Text } from '../game/text.ts'
+  import { joinLink } from '../lib/links.ts'
   import { NetConnection } from '../net/net-connection.svelte.ts'
   import type { LobbyInfo, LobbyOptions } from '../ui/lobby/types.ts'
   import PhoneLobby from '../ui/lobby/PhoneLobby.svelte'
@@ -15,8 +16,11 @@
     code: string
     role: 'table' | 'seat'
     tx: Text
+    /** Aviso no topo (por exemplo: a tela era pequena para a mesa). */
+    notice?: string | null
   }
-  let { code, role, tx }: Props = $props()
+  let { code, role, tx, notice = null }: Props = $props()
+  let showNotice = $state(true)
 
   // A conexão vive enquanto a página da sala estiver aberta (o código não muda nela).
   // svelte-ignore state_referenced_locally
@@ -28,7 +32,7 @@
     if (!lobby) return null
     return {
       code: lobby.code,
-      joinUrl: `${location.origin}/#/join/${lobby.code}`,
+      joinUrl: joinLink(location.origin, lobby.code),
       seats: lobby.seats.map((s) => ({
         nickname: s.nickname,
         badge: s.badge,
@@ -57,6 +61,12 @@
   }
 </script>
 
+{#if notice && showNotice}
+  <p class="notice" role="status">
+    <span>{notice}</span>
+    <button class="btn" onclick={() => (showNotice = false)}>{tx.t('room.noticeOk')}</button>
+  </p>
+{/if}
 {#if conn.error}
   <RoomProblem error={conn.error} {tx} onplayhere={() => conn.reconnect()} />
 {:else if !lobby || !info}
@@ -87,6 +97,21 @@
 {/if}
 
 <style>
+  .notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 520px;
+    margin: 12px auto 0;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: var(--panel-2);
+    color: var(--text);
+    font-weight: 700;
+  }
+  .notice span {
+    margin-right: 12px;
+  }
   .wait {
     display: flex;
     align-items: center;

@@ -50,7 +50,7 @@
               {code}
             </span>{/if}
         </header>
-        <HouseBar {view} {tx} variant="card" />
+        <HouseBar {view} {tx} variant="card" big />
         <section class="clock card">
           <p class="muted">{tx.t('table.partyIn')}</p>
           <p class="big" role="timer">{partyClockText(partyRemaining(view, now))}</p>

@@ -127,7 +127,7 @@
     color: var(--ink);
   }
   .small {
-    font-size: 1.1rem;
+    font-size: 1.25rem;
     font-weight: 800;
   }
   .time {

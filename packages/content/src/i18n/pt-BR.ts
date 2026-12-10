@@ -435,7 +435,7 @@ export const ptBR = {
   'table.votesPrivate':
     'Quem votou em quem aparece só no celular de cada pessoa. Na TV, só o total.',
   'lobby.qrLabel': 'QR para entrar na sala {code}',
-  'lobby.tableHow': 'Abra a câmera do celular no QR ou digite o código em',
+  'lobby.tableHow': 'Aponte a câmera do celular para o QR ou abra o endereço:',
   'lobby.code': 'Código da sala',
   'lobby.players': 'Na sala: {n} de {max}',
   'lobby.host': 'anfitrião',
@@ -490,6 +490,8 @@ export const ptBR = {
   'room.errorTitle': 'Algo deu errado',
   'room.errorText': 'Tente de novo em instantes.',
   'room.playHere': 'Jogar aqui',
+  'room.tableTooSmall': 'Esta tela é pequena para ser a mesa. Você entrou como jogador.',
+  'room.noticeOk': 'OK',
   'room.reload': 'Recarregar',
   'notice.seatAway': '{name} perdeu a conexão.',
   'notice.botTookOver': 'Um bot está jogando por {name} até a volta.',

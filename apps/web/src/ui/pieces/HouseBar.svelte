@@ -8,16 +8,18 @@
     tx: Text
     /** compact: uma linha (aba Sala); card: painel grande (aba Casa e mesa). */
     variant?: 'compact' | 'card'
+    /** Letras maiores (mesa: legível a 3 m). */
+    big?: boolean
     showTricksters?: boolean
   }
-  let { view, tx, variant = 'compact', showTricksters = false }: Props = $props()
+  let { view, tx, variant = 'compact', showTricksters = false, big = false }: Props = $props()
   const pct = $derived(housePercent(view))
   const pts = $derived(
     tx.tf('ui.pointsOf', { earned: view.houseProgress.earned, total: view.houseProgress.total }),
   )
 </script>
 
-<section class="house {variant}" aria-label={tx.t('ui.house')}>
+<section class="house {variant}" class:big aria-label={tx.t('ui.house')}>
   {#if variant === 'card'}
     <div class="top">
       <span class="name">{tx.t('ui.house')}</span>
@@ -73,5 +75,9 @@
   .foot {
     margin: 10px 0 0;
     color: var(--text-2);
+  }
+  .big .top,
+  .big .foot {
+    font-size: 1.3rem;
   }
 </style>

@@ -422,7 +422,7 @@ export const en: Messages = {
   'table.votesPrivate':
     "Who voted for whom shows only on each person's phone. The TV shows only the totals.",
   'lobby.qrLabel': 'QR code to join room {code}',
-  'lobby.tableHow': 'Point your phone camera at the QR code or type the code at',
+  'lobby.tableHow': 'Point your phone camera at the QR code or open the address:',
   'lobby.code': 'Room code',
   'lobby.players': 'In the room: {n} of {max}',
   'lobby.host': 'host',
@@ -478,6 +478,8 @@ export const en: Messages = {
   'room.errorTitle': 'Something went wrong',
   'room.errorText': 'Try again in a moment.',
   'room.playHere': 'Play here',
+  'room.tableTooSmall': 'This screen is too small to be the table. You joined as a player.',
+  'room.noticeOk': 'OK',
   'room.reload': 'Reload',
   'notice.seatAway': '{name} lost connection.',
   'notice.botTookOver': 'A bot is playing for {name} until they return.',
