@@ -24,7 +24,7 @@
     type WordsView,
   } from '@who-made-the-mess/puzzles'
   import type { Connection } from '../../game/connection.svelte.ts'
-  import { localStates, recordMove, telemetryFor } from '../../game/puzzle-local.svelte.ts'
+  import { recordMove } from '../../game/puzzle-local.svelte.ts'
   import type { Text } from '../../game/text.ts'
   import HintPanel from './HintPanel.svelte'
   import Lights from './Lights.svelte'
@@ -48,7 +48,7 @@
   const key = $derived(`${puzzle.station}#${puzzle.generation}`)
   const local = $derived(localPuzzle(puzzle.type))
   const client = $derived(puzzle.kind === 'client-verifiable')
-  const current = $derived(client ? (localStates[key] ?? puzzle.state) : puzzle.state)
+  const current = $derived(client ? (conn.puzzles.states[key] ?? puzzle.state) : puzzle.state)
   const paused = $derived(puzzle.pausedUntil !== null && now < puzzle.pausedUntil)
   const pview = $derived(puzzle.view)
   const task = $derived(view.tasks.find((t) => t.station === puzzle.station))
@@ -64,9 +64,9 @@
     words: 'rule.words',
   } as const
 
-  const tel = $derived(telemetryFor(key, now))
+  const tel = $derived(conn.puzzles.telemetryFor(key, now))
   // Relido a cada tique (`now`): a telemetria local não é reativa.
-  const mistakes = $derived(client ? telemetryFor(key, now).mistakes : puzzle.mistakes)
+  const mistakes = $derived(client ? conn.puzzles.telemetryFor(key, now).mistakes : puzzle.mistakes)
   const blink = $derived(mistakes >= gameData.rules.hints.offerAfterMistakes)
 
   function snapshot<T>(value: T): T {
@@ -85,7 +85,7 @@
     if (next === null) return
     // Sequência: errar um botão zera a entrada (conta como erro).
     if (puzzle.type === 'sequence' && (next as SequenceState).input.length === 0) tel.mistakes++
-    localStates[key] = next
+    conn.puzzles.states[key] = next
     if (local.isSolved(pview, next)) {
       conn.act({ type: 'puzzle-submit', station: puzzle.station, finalState: next })
     }
@@ -125,7 +125,7 @@
 
   function restartFromHint(): void {
     const st = (hintData as { state?: unknown } | null)?.state
-    if (client && st !== undefined) localStates[key] = st
+    if (client && st !== undefined) conn.puzzles.states[key] = st
   }
 </script>
 

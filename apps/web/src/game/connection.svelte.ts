@@ -10,6 +10,7 @@ import type {
   TableView,
 } from '@who-made-the-mess/engine'
 import type { RoomNotice, RoomStatus } from '@who-made-the-mess/protocol'
+import { PuzzleLocal } from './puzzle-local.svelte.ts'
 
 /** Tempo real, atualizado 5 vezes por segundo, para as contagens regressivas. */
 export const ticker = $state({ real: performance.now() })
@@ -58,6 +59,8 @@ const LOG_SIZE = 30
 
 export abstract class Connection {
   update = $state<Update | null>(null)
+  /** Puzzles jogados neste aparelho (só desta partida). */
+  readonly puzzles = new PuzzleLocal()
   reject = $state<{ reason: RejectReason | string; real: number } | null>(null)
   /** Situação pública da sala no servidor (modo, mesa, bots); `null` no sandbox. */
   room = $state<RoomStatus | null>(null)
@@ -83,7 +86,10 @@ export abstract class Connection {
     const restarted = this.update !== null && update.view.now < this.update.view.now
     this.update = update
     this.receivedAt = performance.now()
-    if (restarted) this.log = []
+    if (restarted) {
+      this.log = []
+      this.puzzles.reset()
+    }
     if (update.events.length > 0) {
       const real = this.receivedAt
       const entries = update.events.map((event) => ({ id: this.nextLogId++, real, event }))
@@ -102,6 +108,7 @@ export abstract class Connection {
   /** A sala voltou ao lobby (jogar de novo): esquece a partida que acabou. */
   clearGame(): void {
     this.update = null
+    this.puzzles.reset()
     this.log = []
     this.roomLog = []
     this.reject = null
