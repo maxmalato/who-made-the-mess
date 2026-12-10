@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { EventPayload, GameEvent } from '@who-made-the-mess/engine'
-import { CUES, cueLength, cueOf, pickCue, type Cue } from '../src/lib/sound.ts'
+import { buzzes, CUES, cueLength, cueOf, pickCue, type Cue } from '../src/lib/sound.ts'
 
 const ev = (payload: EventPayload): GameEvent =>
   ({ at: 0, to: { kind: 'all' }, payload }) as GameEvent
@@ -17,6 +17,17 @@ describe('sons', () => {
         ev({ type: 'scare-witnessed', actor: null, victim: 's2', room: 'hall' } as EventPayload),
       ),
     ).toBeNull()
+  })
+
+  it('vibra só na travessura e na reunião; nunca no susto (nem no de quem levou)', () => {
+    expect(buzzes(ev({ type: 'prank-started', prank: 'blackout' }))).toBe(true)
+    expect(buzzes(ev({ type: 'meeting-started' } as EventPayload))).toBe(true)
+    expect(
+      buzzes(
+        ev({ type: 'scare-witnessed', actor: 's1', victim: 's2', room: 'hall' } as EventPayload),
+      ),
+    ).toBe(false)
+    expect(buzzes(ev({ type: 'task-done', station: 'k1', points: 2 } as EventPayload))).toBe(false)
   })
 
   it('vários eventos juntos: toca só o mais importante', () => {

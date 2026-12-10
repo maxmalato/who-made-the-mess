@@ -48,6 +48,16 @@ export const CUES: Record<Cue, readonly Note[]> = {
 const PRIORITY: readonly Cue[] = ['end', 'meeting', 'prank']
 
 /** O som de um evento, ou null. Só eventos públicos (veja o comentário no topo). */
+/**
+ * Vibra só nos avisos públicos que pedem atenção já: travessura e reunião (decisão de
+ * 10/12/2026, ponto em aberto 27 das regras). Nunca no susto: com todos na mesma sala de
+ * verdade, a vibração contaria a eliminação antes de alguém achar a sombra.
+ */
+export function buzzes(event: GameEvent): boolean {
+  const t = event.payload.type
+  return t === 'prank-started' || t === 'meeting-started'
+}
+
 export function cueOf(event: GameEvent): Cue | null {
   const p = event.payload
   if (p.type === 'prank-started') return 'prank'

@@ -60,7 +60,7 @@ Anote o modelo e o ano de cada aparelho e, se der, a versão do navegador. Na TV
 - [ ] Os botões são fáceis de tocar; nada fica escondido atrás da barra do navegador ou do "notch".
 - [ ] Puzzles: dá para jogar os 8 tipos com o dedo.
 - [ ] **Teclado do chat aberto:** o campo de texto e o botão de enviar continuam visíveis.
-- [ ] Vibração (Android) junto do alerta visual.
+- [ ] Vibração (Android) junto do alerta visual, só na travessura e na reunião (nunca no susto).
 - [ ] Bloqueie a tela por 30 s e volte: o jogo reconecta sozinho, no mesmo assento (se passou de 20 s, um bot jogou nesse tempo e o aviso aparece).
 - [ ] Troque de app e volte; troque de Wi-Fi para 4G no meio da partida: reconecta.
 - [ ] **(HTTPS)** Durante a partida, a tela **não** apaga sozinha (Wake Lock). No iPhone, isso exige iOS 16.4 ou mais novo.

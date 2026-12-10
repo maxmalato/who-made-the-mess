@@ -269,7 +269,7 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
 
 - Nada depende só de cor: cada pessoa tem **forma, cor e letra**; o alarme tem texto, contagem e cor; níveis têm texto ("Fácil · 1 ponto").
 - Alvos de toque de pelo menos 44 px, contraste mínimo 4,5:1, foco visível, rótulos para leitores de tela, avisos e alarmes em `aria-live`, `prefers-reduced-motion` respeitado. Leitura fácil para 8 anos.
-- Na TV, textos legíveis a 3 m. Sem informação passada só por som. Vibração apenas onde o navegador permitir (o Safari do iPhone não permite) e sempre com alerta visual.
+- Na TV, textos legíveis a 3 m. Sem informação passada só por som. Vibração apenas onde o navegador permitir (o Safari do iPhone não permite), sempre com alerta visual e só em aviso público (travessura e reunião), nunca no susto.
 - Os 12 símbolos de pessoa precisam ser distinguíveis por forma e letra (as 12 fichas finais entraram na Etapa 8, mockup 19). A ficha de quem foi eliminado fica vazada, com borda tracejada e o texto "eliminado".
 
 ## 15. Originalidade e propriedade intelectual
@@ -363,12 +363,14 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
     - **Duração com 5 assentos:** 7,0 min (meta 8 a 14), porque os bots fazem tudo no tempo-meta; com bots 1,5× mais lentos, 8,9 min.
     - **Duração de 5 a 8 assentos com o chat de 60 s (10/12/2026):** 6,4, 7,4, 7,7 e 7,8 min (meta 8 a 14; com 90 s eram 7,0, 8,5, 8,7 e 8,9). As reuniões dos bots ficaram 30 s mais curtas e os bots continuam fazendo tudo no tempo-meta. A meta não mudou: rever com o tempo real das pessoas.
     - Essas diferenças estão em `ci.knownGaps` (`sim-targets.json`): a CI mostra, mas não quebra por elas.
-27. **Vibração de quem levou um susto (achado na revisão de acessibilidade, Etapa 8).** Hoje o celular de quem levou o susto vibra junto do aviso na tela. Com todo mundo na mesma sala de verdade, quem está ao lado pode sentir ou ouvir a vibração e saber da eliminação antes de alguém achar a sombra. Sugestão: vibrar só na travessura e na reunião, que são públicas. A decidir pelo dono do projeto (`docs/accessibility.md`).
+27. ~~**Vibração de quem levou um susto (achado na revisão de acessibilidade, Etapa 8).**~~ **Decidido em 10/12/2026:** o celular vibra só na travessura e na reunião (registro de decisões).
 
 ## 19. Registro de decisões
 
 Decisão nova entra no topo, com data e motivo.
 
+- **10/12/2026 — O celular vibra só em aviso público (ponto em aberto 27, decidido pelo dono do projeto).** A vibração fica só na travessura e na reunião, sempre junto do aviso na tela e só onde o navegador permite. O celular de quem levou um susto não vibra mais.
+  Motivo: com todos na mesma sala de verdade, quem está ao lado sentiria ou ouviria a vibração e saberia da eliminação antes de alguém achar a sombra.
 - **10/12/2026 — Nome e logo aprovados pelo dono do projeto.** "Quem Bagunçou?" e o logo "Casa torta" (`docs/brand/`) deixam de ser provisórios para o projeto. Continuam dependendo da consulta ao INPI e da revisão jurídica, na Etapa 9, antes da publicação; por isso o nome segue em uma única constante (`appName`).
 - **10/12/2026 — Sons originais só para avisos públicos (Etapa 8, aprovado pelo dono do projeto).** Três sons curtos, gerados no próprio navegador (WebAudio, sem arquivos de áudio): travessura começou, reunião começou e fim da partida. Com mesa, o som toca na TV e os celulares ficam quietos; sem mesa, toca nos celulares. Botão "Som" (ligado ou desligado, guardado no aparelho) no lobby do celular, no lobby da mesa e na aba Casa. Nenhum som é o único aviso: cada um vem junto de um alarme ou de uma tela.
   Motivo: um som de tarefa feita, de dica ou de susto no celular seria ouvido por quem está perto e contaria algo privado.

@@ -7,6 +7,7 @@
   import type { SeatView } from '@who-made-the-mess/engine'
   import { ticker, type Connection } from '../../game/connection.svelte.ts'
   import type { Text } from '../../game/text.ts'
+  import { buzzes } from '../../lib/sound.ts'
   import AlarmBanner from '../pieces/AlarmBanner.svelte'
   import GameOverCard from '../pieces/GameOverCard.svelte'
   import SoundCues from '../pieces/SoundCues.svelte'
@@ -95,16 +96,13 @@
       : null,
   )
 
-  // Vibração opcional (sempre junto do alerta visual).
+  // Vibração opcional (sempre junto do alerta visual), só em aviso público (`buzzes`).
   let lastBuzz = 0
   $effect(() => {
     const first = conn.log[0]
     if (!haptics || !first || first.id === lastBuzz) return
     lastBuzz = first.id
-    const p = first.event.payload
-    const strong = p.type === 'prank-started' || p.type === 'meeting-started'
-    const mine = p.type === 'scare-witnessed' && view && p.victim === view.me.seat
-    if ((strong || mine) && typeof navigator.vibrate === 'function') navigator.vibrate(200)
+    if (buzzes(first.event) && typeof navigator.vibrate === 'function') navigator.vibrate(200)
   })
 
   const screen = $derived.by(() => {

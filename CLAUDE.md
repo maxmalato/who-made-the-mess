@@ -149,7 +149,7 @@ Limites conferidos em 08/12/2026 (confirmar de novo antes de publicar): 100.000 
 ## Qualidade e acessibilidade
 
 - Nada depende só de cor: pessoa com forma + cor + letra; alarme com texto + contagem + cor; eliminado com borda tracejada e texto; nível da sala com texto ("Médio · 2 pontos").
-- Alvos de toque de pelo menos 44 px (botões principais de 56 a 64 px), contraste mínimo 4,5:1, foco visível, rótulos claros, avisos e alarmes em `aria-live`, `prefers-reduced-motion` respeitado, vibração só onde existir e sempre com alerta visual. Linguagem de leitura fácil (8 anos). Texto da mesa legível a 3 m.
+- Alvos de toque de pelo menos 44 px (botões principais de 56 a 64 px), contraste mínimo 4,5:1, foco visível, rótulos claros, avisos e alarmes em `aria-live`, `prefers-reduced-motion` respeitado, vibração só onde existir, sempre com alerta visual e só em aviso público (travessura e reunião; nunca no susto). Linguagem de leitura fácil (8 anos). Texto da mesa legível a 3 m.
 - axe-core em todas as telas. Alvos de toque do celular conferidos no E2E (`e2e/dev/screens.spec.ts`).
 - Revisão de acessibilidade em `docs/accessibility.md` e medição de desempenho em aparelho modesto (processador 4x e 6x mais lento, rede Slow 4G) em `docs/performance.md`. Repita as duas antes de publicar e depois de mudanças grandes nas telas.
 - A tela da mesa só aparece quando `Math.min(screen.width, screen.height) >= 600` (tela física) **e** o aparelho não se declara celular (`navigator.userAgentData.mobile` ou "Mobi" no user agent): celular nunca vê a mesa, em pé ou deitado (`apps/web/src/lib/table.ts`). Teste em aparelho real: iPhone e Android (Wake Lock, tela apagando, reconexão, teclado do chat), tablet, notebook e **navegador de Smart TV** antes de fechar a etapa de mesa.
