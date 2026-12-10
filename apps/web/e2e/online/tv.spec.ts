@@ -1,5 +1,13 @@
 import { expect, test } from '@playwright/test'
-import { checkFrames, closeAll, codeFromUrl, openDevice, pt, seeRole } from './support.ts'
+import {
+  checkFrames,
+  closeAll,
+  codeFromUrl,
+  expectStageShown,
+  openDevice,
+  pt,
+  seeRole,
+} from './support.ts'
 
 // Mesa num "navegador de Smart TV antigo": antes de o app carregar, apagam-se as APIs que o
 // Chromium 69 (alvo mínimo; spec, seção 2) não tem. O app precisa abrir, criar a sala, mostrar
@@ -74,6 +82,7 @@ test('mesa em TV antiga (sem APIs depois do Chromium 69): lobby e partida', asyn
   await host.page.getByRole('button', { name: pt('lobby.start') }).click()
   for (const d of phones) await seeRole(d.page)
   await expect(tv.page.locator('.roster')).toBeVisible()
+  await expectStageShown(tv.page)
   // A partida começou: o celular pediu a tela acesa.
   await expect
     .poll(() => host.page.evaluate(() => (window as unknown as Fake).__wake.requests))

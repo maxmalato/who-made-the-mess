@@ -82,7 +82,9 @@
   <div class="wait" role="status"><p>{tx.t('home.connecting')}</p></div>
 {:else if lobby.phase === 'lobby'}
   {#if role === 'table'}
-    <TableLobby lobby={info} {tx} tip={screenTip ? tx.t('room.screenTipTable') : null} />
+    <div class="table">
+      <TableLobby lobby={info} {tx} tip={screenTip ? tx.t('room.screenTipTable') : null} />
+    </div>
   {:else}
     <div class="phone-lobby">
       <PhoneLobby
@@ -101,7 +103,7 @@
     </div>
   {/if}
 {:else if role === 'table'}
-  <TableScreen {conn} {tx} {code} />
+  <div class="table"><TableScreen {conn} {tx} {code} /></div>
 {:else}
   <div class="phone"><PhoneScreen {conn} {tx} haptics /></div>
 {/if}
@@ -131,6 +133,11 @@
     color: var(--text-2);
   }
   .phone {
+    height: 100vh;
+    height: 100dvh;
+  }
+  /* O palco da mesa escala para caber na altura e na largura: precisa de uma caixa com altura. */
+  .table {
     height: 100vh;
     height: 100dvh;
   }

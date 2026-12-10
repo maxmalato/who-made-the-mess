@@ -115,3 +115,20 @@ export async function seeRole(page: Page): Promise<void> {
 export async function closeAll(devices: Device[]): Promise<void> {
   for (const d of devices) await d.context.close()
 }
+
+/**
+ * O palco da mesa aparece de verdade: ocupa a altura da janela e o conteúdo escalado fica dentro
+ * dela. (Um texto cortado por `overflow: hidden` ainda passa em `toBeVisible`; isto não passa.)
+ */
+export async function expectStageShown(page: Page): Promise<void> {
+  const viewport = page.viewportSize()
+  if (!viewport) throw new Error('Sem viewport')
+  const stage = await page.locator('.stage').boundingBox()
+  expect(stage?.height ?? 0).toBeGreaterThan(viewport.height * 0.9)
+  const canvas = await page.locator('.stage .canvas').boundingBox()
+  expect(canvas).not.toBeNull()
+  const c = canvas as { x: number; y: number; width: number; height: number }
+  expect(c.y).toBeGreaterThanOrEqual(-1)
+  expect(c.y + c.height).toBeLessThanOrEqual(viewport.height + 1)
+  expect(c.height).toBeGreaterThan(viewport.height * 0.5)
+}

@@ -4,6 +4,7 @@ import {
   closeAll,
   codeFromUrl,
   expectNoAxe,
+  expectStageShown,
   openDevice,
   pt,
   reopen,
@@ -24,6 +25,7 @@ test('mesa + celulares: queda, bot, volta e mesa que cai; nada vaza', async ({ b
   const code = codeFromUrl(table.page)
   await expect(table.page.locator('.codebox .code')).toHaveText(code)
   await expect(table.page.getByRole('img', { name: new RegExp(code) })).toBeVisible()
+  await expectStageShown(table.page)
   await expectNoAxe(table.page)
 
   const phones: Device[] = []
@@ -41,6 +43,7 @@ test('mesa + celulares: queda, bot, volta e mesa que cai; nada vaza', async ({ b
   await host.page.getByRole('button', { name: pt('lobby.start') }).click()
   for (const d of phones) await seeRole(d.page)
   await expect(table.page.locator('.roster')).toBeVisible()
+  await expectStageShown(table.page)
   await expectNoAxe(table.page)
 
   // Um celular cai: depois de cerca de 20 s, um bot joga por ele; os outros são avisados.
