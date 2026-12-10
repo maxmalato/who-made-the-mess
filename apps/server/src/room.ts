@@ -29,7 +29,7 @@ import {
 } from '@who-made-the-mess/protocol'
 import type { BotMemory } from '@who-made-the-mess/bots'
 import type { Action, GameEvent, GameState } from '@who-made-the-mess/engine'
-import { mansionGame, nicknamesFor, type GameOptions, type GameView } from './game.ts'
+import { mansionGame, nicknamesFor, stateToStore, type GameOptions, type GameView } from './game.ts'
 import { USAGE_NAME } from './usage.ts'
 
 type Core = RoomCore<GameState, Action, GameEvent, GameOptions, GameView, BotMemory>
@@ -429,8 +429,10 @@ export class Room extends DurableObject<Env> {
     const core = this.core
     if (!core) return
     this.lastPersist = Date.now()
+    const data = core.data
     await this.ctx.storage.put<Stored>(KEY, {
-      data: core.data,
+      // O chat da reunião nunca é gravado.
+      data: data.game ? { ...data, game: stateToStore(data.game) } : data,
       locale: this.locale,
       activeAt: this.activeAt,
     })

@@ -21,6 +21,7 @@ interface RoomInternals {
   wakeTimer: ReturnType<typeof setTimeout> | null
   scheduleWake(): void
   afterChange(): Promise<void>
+  persist(): Promise<void>
 }
 
 const stub = (code: string) => env.ROOM.get(env.ROOM.idFromName(code))
@@ -316,6 +317,37 @@ describe('tempo, expiração e uso', () => {
       state.storage.get<{ data: { seats: unknown } }>('room'),
     )
     expect(JSON.stringify(stored?.data.seats)).toBe(before)
+  })
+
+  it('o chat da reunião nunca é gravado (só fica em memória)', async () => {
+    const { code } = await startedPhones()
+    const SECRET = 'texto-do-chat-de-teste'
+    await internals(code, async (r) => {
+      const core = r.core
+      const game = core?.data.game
+      if (!core || !game) throw new Error('sem partida')
+      core.data.game = {
+        ...game,
+        meeting: {
+          caller: 's1',
+          reason: 'bell',
+          findingVictim: null,
+          findingRoom: null,
+          startedAt: game.now,
+          phase: 'chat',
+          phaseEndsAt: game.now + 60_000,
+          chat: [{ id: 1, from: 's1', at: game.now, kind: 'text', text: SECRET }],
+          nextChatId: 2,
+          votes: {},
+          outcome: null,
+        },
+      } as GameState
+      await r.persist()
+      expect(core.data.game?.meeting?.chat).toHaveLength(1)
+    })
+    const stored = await runInDurableObject(stub(code), (_i, state) => state.storage.get('room'))
+    expect(JSON.stringify(stored)).not.toContain(SECRET)
+    expect((stored as { data: { game: GameState } }).data.game.meeting?.chat).toEqual([])
   })
 
   it('servidor cheio: passou do teto do dia, a criação responde 503', async () => {

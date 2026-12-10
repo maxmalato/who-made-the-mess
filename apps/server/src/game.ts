@@ -216,3 +216,12 @@ export function nicknamesFor(locale: Locale): NicknameSource {
     check: (raw, taken) => checkName(raw, taken, roomParams.nameLength, blockedWords),
   }
 }
+
+/**
+ * O que vai para o armazenamento: o estado sem o chat da reunião, que é efêmero (só em memória,
+ * nunca gravado). Se a sala reiniciar no meio de uma reunião, o chat volta vazio.
+ */
+export function stateToStore(state: GameState): GameState {
+  if (!state.meeting || state.meeting.chat.length === 0) return state
+  return { ...state, meeting: { ...state.meeting, chat: [] } }
+}
