@@ -93,6 +93,10 @@ destacada (borda tracejada laranja, ícone no canto e "Conserte aqui").
 | 6 | Começo da partida, 5 pessoas |
 | 7 | Inglês, com Pane e nomes longos |
 
+**Avisos da casa:** a mesa mostra **no máximo os 5 avisos mais novos**, e só os que cabem **inteiros**
+no cartão. Um aviso que não cabe não aparece (nunca aparece cortado embaixo). O histórico completo
+continua no estado; só a mesa limita o que mostra.
+
 Mudanças de layout em relação à mesa atual: os avisos passam para a coluna da esquerda; a lista de
 pessoas vira uma linha por pessoa à direita (cabem 12); as travessuras ganham um espaço fixo acima do
 mapa (com duas ou três, viram linhas mais baixas), para o mapa não pular de lugar. A tela da reunião

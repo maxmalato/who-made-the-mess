@@ -625,7 +625,9 @@
               `<div class="who ${p.out ? 'out' : ''}">${badge(i, p.name, p.out)}<span class="nm">${p.name}</span>${p.out ? `<span class="tag">${t.out}</span>` : ''}</div>`,
           )
           .join('')
+        // Até os 5 avisos mais novos (a lista vem do mais novo para o mais antigo).
         const notices = cfg.notices
+          .slice(0, MAX_NOTICES)
           .map(([cls, text]) => `<p class="${cls}">${text}</p>`)
           .join('')
         const fixPranks = alarms.map(([p]) => p).filter((p) => FIX[p])
@@ -665,12 +667,18 @@
         { name: 'Coruja Atenta' },
         { name: 'Girafa Esperta' },
       ]
+      const MAX_NOTICES = 5
+      // Histórico longo (9 avisos): a mesa só usa os 5 mais novos e só os que cabem inteiros.
       const NOTICES_PT = [
         ['', 'Tartaruga Sorridente achou a sombra de Bruno no Porão.'],
         ['', 'Hugo saiu. Era Morador.'],
         ['old', 'Conserto feito: Apagão!'],
         ['old', 'Um bot está jogando por Diego até a volta.'],
         ['old', 'Fim da travessura: Porta trancada.'],
+        ['old', 'Diego voltou.'],
+        ['old', 'Conserto feito: Pane!'],
+        ['old', 'Reunião: ninguém saiu.'],
+        ['old', 'A partida começou.'],
       ]
       const SCENES = [
         {
@@ -684,7 +692,7 @@
           people: PEOPLE_12,
           notices: NOTICES_PT,
           caption: `<ul>
-            <li><b>Esquerda:</b> casa arrumada, relógio e avisos da casa (os mais novos em cima; os que não cabem somem por baixo).</li>
+            <li><b>Esquerda:</b> casa arrumada, relógio e avisos da casa: os mais novos em cima, <b>no máximo 5</b>, e só os que cabem <b>inteiros</b> no cartão (aqui o histórico tem 9 avisos; o 5º não cabe e não aparece, em vez de aparecer cortado).</li>
             <li><b>Centro:</b> espaço fixo para as travessuras (sem travessura: "Nenhuma travessura agora") e o <b>mapa</b>: 9 salas com nível, portas e passagens secretas. Nenhuma pessoa aparece no mapa.</li>
             <li><b>Direita:</b> quem está na partida, uma linha por pessoa (cabem 12, com apelido de bot de 20 letras). Eliminado: ficha cinza, borda tracejada e o texto "eliminado".</li>
             <li>Todo texto com pelo menos 18 px na base 1280 × 720.</li></ul>`,
@@ -698,7 +706,7 @@
           total: 108,
           clock: '7:55',
           people: PEOPLE_12,
-          notices: [['alarm', 'Travessura: Pane!'], ...NOTICES_PT.slice(0, 4)],
+          notices: [['alarm', 'Travessura: Pane!'], ...NOTICES_PT],
           caption: `<ul>
             <li>O alerta grande fica no topo do centro, com texto e contagem.</li>
             <li>Sótão e Garagem ganham borda laranja tracejada, ícone da válvula e "Conserte aqui". As salas das válvulas são sempre as mesmas (já estão no "Como jogar"): o mapa não revela nada novo.</li></ul>`,
@@ -712,7 +720,7 @@
           total: 108,
           clock: '7:31',
           people: PEOPLE_12,
-          notices: [['alarm', 'Travessura: Apagão!'], ...NOTICES_PT.slice(0, 4)],
+          notices: [['alarm', 'Travessura: Apagão!'], ...NOTICES_PT],
           caption: `<ul><li>Porão em destaque, com o ícone do raio e "Conserte aqui".</li></ul>`,
         },
         {
@@ -724,7 +732,7 @@
           total: 108,
           clock: '7:02',
           people: PEOPLE_12,
-          notices: [['alarm', 'Travessura: Porta trancada!'], ...NOTICES_PT.slice(0, 4)],
+          notices: [['alarm', 'Travessura: Porta trancada!'], ...NOTICES_PT],
           caption: `<ul><li>A mesa <b>não</b> mostra qual porta está trancada: isso diria onde o Traquinas estava. Só quem está na sala da porta vê o cadeado no celular.</li></ul>`,
         },
         {
@@ -744,7 +752,7 @@
             ['alarm', 'Travessura: Porta trancada!'],
             ['alarm', 'Travessura: Apagão!'],
             ['alarm', 'Travessura: Pane!'],
-            ...NOTICES_PT.slice(0, 2),
+            ...NOTICES_PT,
           ],
           caption: `<ul><li>Com duas ou três travessuras, os alertas viram linhas mais baixas (título e contagem), no mesmo espaço, para o mapa não pular de lugar. O mapa destaca as três salas de conserto.</li></ul>`,
         },
@@ -787,11 +795,23 @@
             ['', 'Easygoing Chameleon found the shade of Bruno in the Basement.'],
             ['', 'Hugo left. Was a Resident.'],
             ['old', 'Fixed: Blackout!'],
+            ['old', 'A bot is playing for Diego until they return.'],
+            ['old', 'Prank over: Door lock.'],
+            ['old', 'The game started.'],
           ],
           caption: `<ul><li>Conferência de espaço com os textos em inglês, que são mais longos (alerta da Pane, "Conservatory", apelidos).</li></ul>`,
         },
       ]
       document.getElementById('shots').innerHTML = SCENES.map(frame).join('')
+      // Tira de baixo para cima o aviso que não cabe inteiro no cartão (nada aparece cortado).
+      for (const feed of document.querySelectorAll('.feed')) {
+        const box = feed.getBoundingClientRect()
+        const limit = box.bottom - parseFloat(getComputedStyle(feed).paddingBottom)
+        for (const p of [...feed.querySelectorAll('p')].reverse()) {
+          if (p.getBoundingClientRect().bottom <= limit) break
+          p.remove()
+        }
+      }
     </script>
   </body>
 </html>
