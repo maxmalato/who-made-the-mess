@@ -100,7 +100,7 @@ export type RejectReason =
 export type Audience = { kind: 'all' } | { kind: 'seats'; seats: SeatId[] }
 
 export type EventPayload =
-  | { type: 'person-left'; seat: SeatId | null; room: RoomId }
+  | { type: 'person-left'; seat: SeatId | null; room: RoomId; viaPassage: boolean }
   | { type: 'person-arrived'; seat: SeatId | null; room: RoomId; viaPassage: boolean }
   | { type: 'scare-witnessed'; actor: SeatId | null; victim: SeatId; room: RoomId }
   | { type: 'task-done'; station: StationId; points: number }
