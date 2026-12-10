@@ -1,22 +1,25 @@
 <script lang="ts">
   // Botão "Como jogar": com texto em tablet, computador e TV; só um "?" destacado no celular
-  // (o nome do botão continua "Como jogar" para o leitor de tela). `text`: sempre com texto.
+  // (o nome do botão continua "Como jogar" para o leitor de tela). `text`: sempre com texto;
+  // `compact`: sempre só o "?" (topo do celular, ao lado do relógio).
   import type { Text } from '../../game/text.ts'
   import HowToPlay from './HowToPlay.svelte'
 
   interface Props {
     tx: Text
     text?: boolean
+    compact?: boolean
     /** Janela com letra maior (mesa). */
     big?: boolean
   }
-  let { tx, text = false, big = false }: Props = $props()
+  let { tx, text = false, compact = false, big = false }: Props = $props()
   let open = $state(false)
 </script>
 
 <button
   class="help"
   class:text
+  class:compact
   aria-label={tx.t('how.open')}
   aria-haspopup="dialog"
   onclick={() => (open = true)}
@@ -57,6 +60,16 @@
   .txt {
     margin-left: 8px;
     white-space: nowrap;
+  }
+  .compact {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+    background: var(--yellow);
+  }
+  .compact .txt {
+    display: none;
   }
   /* Celular: só o "?" (o botão inteiro amarelo, para destacar). */
   @media (max-width: 599px) {

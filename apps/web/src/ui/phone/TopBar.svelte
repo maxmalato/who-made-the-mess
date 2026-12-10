@@ -1,7 +1,9 @@
 <script lang="ts">
-  // Topo do celular: ficha + apelido + papel (ou "eliminado") e o relógio da festa.
+  // Topo do celular: ficha + apelido + papel (ou "eliminado"), o relógio da festa e o "?" do
+  // "Como jogar" (só nos aparelhos; a mesa tem o próprio botão).
   import type { SeatView } from '@who-made-the-mess/engine'
   import { badgeOf, nameOf, partyClockText, partyRemaining, type Text } from '../../game/text.ts'
+  import HelpButton from '../help/HelpButton.svelte'
   import Badge from '../pieces/Badge.svelte'
 
   interface Props {
@@ -20,8 +22,11 @@
     <Badge badge={badgeOf(view, view.me.seat)} {name} size={34} out={!view.me.alive} />
     <span class="txt" class:out={!view.me.alive}>{name} · {role}</span>
   </span>
-  <span class="pill clock" role="timer" aria-label={tx.tf('ui.partyLeft', { time: clock })}>
-    <span aria-hidden="true">{clock}</span>
+  <span class="end">
+    <span class="pill clock" role="timer" aria-label={tx.tf('ui.partyLeft', { time: clock })}>
+      <span aria-hidden="true">{clock}</span>
+    </span>
+    <span class="help"><HelpButton {tx} compact /></span>
   </span>
 </header>
 
@@ -49,6 +54,14 @@
   }
   .out {
     color: var(--text-3);
+  }
+  .end {
+    display: flex;
+    flex: none;
+    align-items: center;
+  }
+  .help {
+    margin-left: 8px;
   }
   .clock {
     min-height: 48px;
