@@ -14,11 +14,13 @@ export interface BatchOptions {
   /** Primeira partida (índice) e quantas rodar. */
   from: number
   count: number
-  skill?: Partial<BotSkill>
+  /** Remendo sobre `DEFAULT_SKILL` (objetos juntados por chave). */
+  skill?: unknown
 }
 
 export function runBatch(opts: BatchOptions): GameMetrics[] {
-  const skill: BotSkill = { ...DEFAULT_SKILL, ...opts.skill }
+  // Remendo profundo: `{"solveMs":{"hard":90000}}` mantém os outros níveis.
+  const skill: BotSkill = mergePatch(DEFAULT_SKILL, opts.skill ?? {})
   const out: GameMetrics[] = []
   for (let i = opts.from; i < opts.from + opts.count; i++) {
     out.push(
