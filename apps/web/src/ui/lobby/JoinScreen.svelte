@@ -2,6 +2,7 @@
   // Entrar numa sala pelo código (quando não veio pelo QR). Só letras e números, 6 caracteres.
   import type { Text } from '../../game/text.ts'
   import symbol from '../../lib/symbol-nobg.svg'
+  import HelpButton from '../help/HelpButton.svelte'
 
   let {
     tx,
@@ -24,6 +25,7 @@
     if (clean.length === 6) onjoin?.(clean)
   }}
 >
+  <div class="top"><HelpButton {tx} /></div>
   <img src={symbol} alt="" width="110" height="110" />
   <h1>{tx.t('appName')}</h1>
   <label for="room-code" class="lbl">{tx.t('lobby.enterCode')}</label>
@@ -49,7 +51,13 @@
     flex: 1;
     flex-direction: column;
     align-items: center;
-    padding: 32px 20px;
+    padding: 16px 20px 32px;
+  }
+  .top {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    max-width: 480px;
   }
   h1 {
     margin: 8px 0 24px;

@@ -535,6 +535,52 @@ export const ptBR = {
   'reject.name-blocked': 'Esse nome não pode.',
   'reject.name-taken': 'Esse nome já está na sala.',
   'reject.unknown': 'Não deu certo.',
+  // Como jogar (leitura fácil). Os números vêm dos dados; regra nova, texto novo (CLAUDE.md).
+  'how.title': 'Como jogar',
+  'how.open': 'Como jogar',
+  'how.close': 'Fechar',
+  'how.or': 'ou',
+  'how.and': 'e',
+  'how.goal.title': 'A festa',
+  'how.goal.text':
+    'Uma festa vai começar na mansão, mas alguém anda bagunçando tudo. Cada pessoa recebe um papel em segredo: Morador ou Traquinas.',
+  'how.players': 'De {min} a {max} jogadores (bots completam a sala). Traquinas: {list}.',
+  'how.tricksterRange': '{n} com {from} a {to} jogadores',
+  'how.residents.title': 'Moradores',
+  'how.residents.walk':
+    'Toque numa porta para ir à sala vizinha (leva {s} s). Você só vê quem está na mesma sala que você.',
+  'how.residents.tasks':
+    'Faça as suas {n} tarefas: são puzzles espalhados pelas salas. Sala fácil vale {easy}, média vale {medium} e difícil vale {hard}. Os pontos enchem a barra "{bar}".',
+  'how.residents.help':
+    'Travou? Toque em "{hint}". Dicas grátis: {free}. Depois, cada dica chega em {s} s. Você pode sair do puzzle sem perder o que já fez.',
+  'how.tricksters.title': 'Traquinas',
+  'how.tricksters.text':
+    'Os Traquinas se conhecem. Eles fingem fazer tarefas e dão sustos em quem ficar sozinho com eles numa sala (um susto a cada {s} s). Nos primeiros {protect} s, ninguém leva susto.',
+  'how.tricksters.passages': 'Só os Traquinas usam as passagens secretas: {list}.',
+  'how.tricksters.blackout':
+    'Apagão: os Moradores não veem quem está na sala. Conserto: os fusíveis {fuses}.',
+  'how.tricksters.doorLock': 'Porta trancada: uma porta fecha por {s} s.',
+  'how.tricksters.breakdown':
+    'Pane: duas pessoas seguram as válvulas {a} e {b} ao mesmo tempo. Sem conserto em {s} s, os Traquinas ganham.',
+  'how.shade.title': 'Sombras',
+  'how.shade.text':
+    'Quem leva um susto vira sombra. Ninguém vê a sombra. Ela continua fazendo tarefas, mas não fala nem vota nas reuniões.',
+  'how.meeting.title': 'Reunião',
+  'how.meeting.call':
+    'Achou uma sombra? Toque em "{report}". Ou toque o sino {bell} (uma vez por pessoa). Os dois chamam uma reunião.',
+  'how.meeting.vote':
+    'Na reunião, todos conversam por {chat} s e depois votam ({vote} s). Quem tiver mais votos sai da partida. "Pular" também conta: com empate, ninguém sai.',
+  'how.win.title': 'Quem ganha',
+  'how.win.residents': 'Moradores: arrumam 100% da casa ou tiram todos os Traquinas.',
+  'how.win.tricksters':
+    'Traquinas: ficam em número igual ou maior que o de Moradores, deixam uma Pane sem conserto ou chegam ao fim do relógio da festa ({list} minutos, o anfitrião escolhe).',
+  'how.specials.title': 'Papéis especiais (se o anfitrião ligar)',
+  'how.specials.watcher': 'Vigia (Morador): espia uma sala e vê quem está lá por {s} s.',
+  'how.specials.caretaker': 'Zeladora (Moradora): conserta o Apagão e a Pane na metade do tempo.',
+  'how.specials.sneaky': 'Escorregadio (Traquinas): usa as passagens secretas sem esperar.',
+  'how.screens.title': 'TV e celular',
+  'how.screens.text':
+    'A TV (se tiver) mostra só o que é de todos: relógio, pontos, avisos e reunião. Ela nunca mostra onde as pessoas estão. Sem TV, veja tudo isso na aba {tab} do celular.',
   'end.playAgain': 'Jogar de novo',
   'end.waitHost': 'O anfitrião pode começar outra partida. Você continua na sala.',
   'table.playAgain': 'Para jogar de novo, o anfitrião toca em "Jogar de novo" no celular.',

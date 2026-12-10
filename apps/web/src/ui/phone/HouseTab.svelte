@@ -3,6 +3,7 @@
   // Tudo público: nunca mostra onde as pessoas estão.
   import type { SeatView } from '@who-made-the-mess/engine'
   import type { Text } from '../../game/text.ts'
+  import HelpButton from '../help/HelpButton.svelte'
   import HouseBar from '../pieces/HouseBar.svelte'
   import NoticeFeed from '../pieces/NoticeFeed.svelte'
   import Roster from '../pieces/Roster.svelte'
@@ -23,9 +24,14 @@
   <h2 class="label">{tx.tf('ui.rosterCount', { n: inGame, total: view.roster.length })}</h2>
   <Roster {view} {tx} me={view.me.seat} />
   <NoticeFeed {view} {tx} />
+  <div class="help"><HelpButton {tx} text /></div>
 </div>
 
 <style>
+  .help {
+    margin: 16px 0 8px;
+    text-align: center;
+  }
   .house {
     padding-top: 8px;
   }

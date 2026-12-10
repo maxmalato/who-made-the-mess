@@ -6,6 +6,7 @@
   import type { ChatMode } from '@who-made-the-mess/engine'
   import type { Text } from '../../game/text.ts'
   import { loadLastName } from '../../lib/last-name.ts'
+  import HelpButton from '../help/HelpButton.svelte'
   import Badge from '../pieces/Badge.svelte'
   import Icon from '../pieces/Icon.svelte'
   import symbol from '../../lib/symbol-nobg.svg'
@@ -127,6 +128,7 @@
     <span class="code" aria-label={tx.tf('table.codeLabel', { code: lobby.code })}>
       {lobby.code}
     </span>
+    <span class="help"><HelpButton {tx} /></span>
   </header>
 
   {#if me && asking}
@@ -291,6 +293,9 @@
     margin: 0 0 0 10px;
     color: var(--yellow);
     font-size: 1.5rem;
+  }
+  .help {
+    margin-left: 10px;
   }
   .code {
     margin-left: auto;

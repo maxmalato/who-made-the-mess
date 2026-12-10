@@ -522,6 +522,53 @@ export const en: Messages = {
   'reject.name-blocked': 'That name is not allowed.',
   'reject.name-taken': 'That name is already in the room.',
   'reject.unknown': 'That did not work.',
+  // How to play (easy reading). Numbers come from the data; new rule, new text (CLAUDE.md).
+  'how.title': 'How to play',
+  'how.open': 'How to play',
+  'how.close': 'Close',
+  'how.or': 'or',
+  'how.and': 'and',
+  'how.goal.title': 'The party',
+  'how.goal.text':
+    'A party is about to start at the mansion, but someone keeps making a mess. Everyone gets a secret role: Resident or Trickster.',
+  'how.players': '{min} to {max} players (bots fill the room). Tricksters: {list}.',
+  'how.tricksterRange': '{n} with {from} to {to} players',
+  'how.residents.title': 'Residents',
+  'how.residents.walk':
+    'Tap a door to go to the next room (it takes {s} s). You only see who is in the same room as you.',
+  'how.residents.tasks':
+    'Do your {n} tasks: puzzles spread around the rooms. An easy room is worth {easy}, a medium one {medium} and a hard one {hard}. Points fill the "{bar}" bar.',
+  'how.residents.help':
+    'Stuck? Tap "{hint}". Free hints: {free}. After that, each hint arrives in {s} s. You can leave a puzzle without losing what you did.',
+  'how.tricksters.title': 'Tricksters',
+  'how.tricksters.text':
+    'Tricksters know each other. They pretend to do tasks and scare anyone left alone with them in a room (one scare every {s} s). Nobody can be scared in the first {protect} s.',
+  'how.tricksters.passages': 'Only Tricksters use the secret passages: {list}.',
+  'how.tricksters.blackout':
+    'Blackout: Residents cannot see who is in the room. Fix: the fuses {fuses}.',
+  'how.tricksters.doorLock': 'Locked door: a door closes for {s} s.',
+  'how.tricksters.breakdown':
+    'Breakdown: two people hold the valves {a} and {b} at the same time. If it is not fixed in {s} s, the Tricksters win.',
+  'how.shade.title': 'Shades',
+  'how.shade.text':
+    'Whoever gets scared becomes a shade. Nobody sees the shade. It keeps doing tasks, but cannot talk or vote in meetings.',
+  'how.meeting.title': 'Meeting',
+  'how.meeting.call':
+    'Found a shade? Tap "{report}". Or ring the bell {bell} (once per person). Both call a meeting.',
+  'how.meeting.vote':
+    'In the meeting, everyone talks for {chat} s and then votes ({vote} s). Whoever gets the most votes leaves the game. "Skip" counts too: on a tie, nobody leaves.',
+  'how.win.title': 'Who wins',
+  'how.win.residents': 'Residents: tidy 100% of the house or vote out every Trickster.',
+  'how.win.tricksters':
+    'Tricksters: equal or outnumber the Residents, leave a Breakdown unfixed, or reach the end of the party clock ({list} minutes, the host chooses).',
+  'how.specials.title': 'Special roles (if the host turns them on)',
+  'how.specials.watcher': 'Watcher (Resident): peeks into a room and sees who is there for {s} s.',
+  'how.specials.caretaker':
+    'Caretaker (Resident): fixes the Blackout and the Breakdown in half the time.',
+  'how.specials.sneaky': 'Sneaky (Trickster): uses the secret passages without waiting.',
+  'how.screens.title': 'TV and phone',
+  'how.screens.text':
+    'The TV (if you have one) only shows what is public: clock, points, notices and meetings. It never shows where people are. With no TV, see all of that in the {tab} tab on the phone.',
   'end.playAgain': 'Play again',
   'end.waitHost': 'The host can start another game. You stay in the room.',
   'table.playAgain': 'To play again, the host taps "Play again" on their phone.',

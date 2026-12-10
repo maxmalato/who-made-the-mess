@@ -14,6 +14,20 @@ test('a página inicial não tem violações de acessibilidade', async ({ page }
   expect(results.violations).toEqual([])
 })
 
+test('"Como jogar" abre as regras, sem violações, e fecha com Esc', async ({ page }) => {
+  await page.goto('/')
+  const open = page.getByRole('button', { name: /^(Como jogar|How to play)$/ })
+  await open.click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('heading', { level: 3 }).first()).toBeVisible()
+  const results = await new AxeBuilder({ page }).analyze()
+  expect(results.violations).toEqual([])
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  await expect(open).toBeVisible()
+})
+
 test('o manifesto do PWA está publicado', async ({ request }) => {
   const response = await request.get('/manifest.webmanifest')
   expect(response.ok()).toBe(true)

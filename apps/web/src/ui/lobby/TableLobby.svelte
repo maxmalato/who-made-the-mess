@@ -1,7 +1,8 @@
 <script lang="ts">
   // Lobby da mesa: logo, código de 6 caracteres e QR (sempre visíveis), quem já entrou e as
-  // opções da sala. A mesa não tem botões: quem começa é o anfitrião no celular.
+  // opções da sala. Quem começa é o anfitrião no celular; a mesa só tem o "Como jogar".
   import type { Text } from '../../game/text.ts'
+  import HelpButton from '../help/HelpButton.svelte'
   import Badge from '../pieces/Badge.svelte'
   import Icon from '../pieces/Icon.svelte'
   import Stage from '../pieces/Stage.svelte'
@@ -14,6 +15,7 @@
   /** `tip`: dica no fim (por exemplo, quando a TV não deixa pedir a tela acesa). */
   let { lobby, tx, tip = null }: { lobby: LobbyInfo; tx: Text; tip?: string | null } = $props()
   const enough = $derived(lobby.seats.length >= lobby.minPlayers)
+  const unnamed = $derived(lobby.seats.some((s) => s.nickname === ''))
 </script>
 
 <Stage label={tx.t('table.label')}>
@@ -52,13 +54,16 @@
       </ul>
       <p class="status" aria-live="polite">
         {enough
-          ? tx.t('lobby.waitHost')
+          ? unnamed
+            ? tx.t('lobby.needNames')
+            : tx.t('lobby.waitHost')
           : lobby.minPlayers - lobby.seats.length === 1
             ? tx.t('lobby.needMoreOne')
             : tx.tf('lobby.needMore', { n: lobby.minPlayers - lobby.seats.length })}
       </p>
       <OptionsSummary options={lobby.options} {tx} big />
       {#if tip}<p class="tip">{tip}</p>{/if}
+      <div class="help"><HelpButton {tx} text big /></div>
     </section>
   </div>
 </Stage>
@@ -154,6 +159,10 @@
     background: var(--panel-2);
     color: var(--text-3);
     font-size: 1.15rem;
+  }
+  .help {
+    margin-top: 16px;
+    font-size: 1.2rem;
   }
   .tip {
     margin: 14px 0 0;

@@ -5,6 +5,7 @@
   import { canShowTable } from '../lib/table.ts'
   import { createRoom } from '../net/net-connection.svelte.ts'
   import symbol from '../lib/symbol-nobg.svg'
+  import HelpButton from '../ui/help/HelpButton.svelte'
   import ServerFull from '../ui/lobby/ServerFull.svelte'
 
   let { tx }: { tx: Text } = $props()
@@ -26,6 +27,7 @@
   <div class="page"><ServerFull {tx} reason="server" /></div>
 {:else}
   <main class="home">
+    <div class="top"><HelpButton {tx} /></div>
     <img src={symbol} alt="" width="120" height="120" />
     <h1>{tx.t('appName')}</h1>
     <p class="tag">{tx.t('tagline')}</p>
@@ -59,6 +61,11 @@
     min-height: 100vh;
     min-height: 100dvh;
   }
+  .top {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+  }
   .home {
     display: flex;
     flex-direction: column;
@@ -67,7 +74,7 @@
     min-height: 100vh;
     min-height: 100dvh;
     margin: 0 auto;
-    padding: 32px 20px;
+    padding: 16px 20px 32px;
     text-align: center;
   }
   h1 {
