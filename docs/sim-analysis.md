@@ -2,6 +2,8 @@
 
 Documento para o portão da Etapa 4. Base: [`sim-report.md`](sim-report.md) (10.000 partidas por número de assentos, dados atuais) e [`sim-calibration.md`](sim-calibration.md) (cenários com valores trocados, 1.000 partidas cada). **Nenhum valor das regras foi mudado:** as recomendações abaixo esperam a decisão do dono do projeto.
 
+> **Atualização (10/12/2026):** o chat da reunião passou de 90 s para 60 s (registro de decisões das regras) e o `sim-report.md` foi gerado de novo. A vitória dos Moradores não mudou além do ruído; a duração mediana caiu de 0,6 a 2 min e, de 5 a 8 assentos, ficou abaixo de 8 min (6,5, 7,5, 7,7 e 7,7 min). As tabelas e os números desta análise são os da Etapa 4, com o chat de 90 s.
+
 ## O que a simulação mede (e o que não mede)
 
 Os bots são uma **régua mecânica**. O Morador faz a tarefa mais perto e resolve cada puzzle exatamente no tempo-meta do nível (20, 40 e 60 s), sem errar e sem dica. O Traquinas assusta quando está a sós e foge. Na reunião, os bots usam só frases prontas ("Vi X na sala", "Acho que é X"). Ninguém conversa livremente, lê comportamento ou mente com intenção. Por isso a simulação serve para comparar **números entre si** (o que muda quando um valor muda), e não para prever a taxa de vitória com pessoas.
@@ -58,4 +60,4 @@ Com os bots 1,5× mais lentos nos puzzles (30, 60 e 90 s), a vitória dos Morado
 
 ## Checagem na CI
 
-`simulate:check` roda 200 partidas de 5 a 8 assentos a cada envio e quebra o build se uma meta sair do intervalo (com margem de 2 desvios-padrão na taxa de vitória). As diferenças já explicadas aqui (vitória dos Moradores de 5 a 8 assentos e duração com 5) estão em `ci.knownGaps` (`packages/content/src/data/sim-targets.json`). Elas aparecem na saída, mas não quebram o build. Quando a calibração for aprovada, a lista diminui.
+`simulate:check` roda 200 partidas de 5 a 8 assentos a cada envio e quebra o build se uma meta sair do intervalo (com margem de 2 desvios-padrão na taxa de vitória). As diferenças já explicadas aqui (vitória dos Moradores de 5 a 8 assentos e duração de 5 a 8, esta desde o chat de 60 s) estão em `ci.knownGaps` (`packages/content/src/data/sim-targets.json`). Elas aparecem na saída, mas não quebram o build. Quando a calibração for aprovada, a lista diminui.

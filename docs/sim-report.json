@@ -14,457 +14,457 @@
     {
       "players": 5,
       "games": 10000,
-      "residentWinRate": 0.7004,
+      "residentWinRate": 0.7032,
       "byReason": {
-        "tasks": 0.683,
-        "allTricksters": 0.0174,
-        "parity": 0.2843,
-        "breakdown": 0.0153,
+        "tasks": 0.6862,
+        "allTricksters": 0.017,
+        "parity": 0.2805,
+        "breakdown": 0.0163,
         "clock": 0
       },
       "durationMs": {
-        "p10": 301241,
-        "median": 421521,
-        "p90": 532356
+        "p10": 290137,
+        "median": 387339,
+        "p90": 473179
       },
       "meetings": {
-        "perGame": 1.3582,
+        "perGame": 1.3608,
         "bell": 0,
-        "finding": 1.3582,
+        "finding": 1.3608,
         "rate": 0.9178
       },
       "pranks": {
         "blackout": {
-          "perGame": 1.9628,
-          "rate": 0.9217
+          "perGame": 1.9645,
+          "rate": 0.9155
         },
         "doorLock": {
-          "perGame": 2.0574,
-          "rate": 0.9233
+          "perGame": 2.0671,
+          "rate": 0.9219
         },
         "breakdown": {
-          "perGame": 1.2755,
-          "rate": 0.8721
+          "perGame": 1.2792,
+          "rate": 0.8754
         }
       },
-      "scaresPerGame": 1.9597,
-      "unfoundPerGame": 0.6015,
+      "scaresPerGame": 1.9556,
+      "unfoundPerGame": 0.5948,
       "votedOut": {
         "trickster": 0,
         "resident": 0.0021,
-        "nobody": 1.3382
+        "nobody": 1.3417
       },
       "aloneEncounters": {
-        "early": 10.9995,
-        "mid": 2.3662,
+        "early": 10.9954,
+        "mid": 2.3614,
         "late": 0
       },
       "taskMedianMs": {
-        "easy": 21553,
-        "medium": 41775,
-        "hard": 61981
+        "easy": 21550,
+        "medium": 41772,
+        "hard": 61988
       },
-      "houseFraction": 0.8985395833333312,
-      "shadeShare": 0.21858333333333332
+      "houseFraction": 0.9005499999999976,
+      "shadeShare": 0.21949166666666667
     },
     {
       "players": 6,
       "games": 10000,
-      "residentWinRate": 0.9039,
+      "residentWinRate": 0.9053,
       "byReason": {
-        "tasks": 0.8663,
-        "allTricksters": 0.0376,
-        "parity": 0.088,
-        "breakdown": 0.0081,
+        "tasks": 0.8662,
+        "allTricksters": 0.0391,
+        "parity": 0.0877,
+        "breakdown": 0.007,
         "clock": 0
       },
       "durationMs": {
-        "p10": 379136,
-        "median": 508361,
-        "p90": 632057
+        "p10": 349959,
+        "median": 447640,
+        "p90": 544515
       },
       "meetings": {
-        "perGame": 1.8227,
+        "perGame": 1.8262,
         "bell": 0,
-        "finding": 1.8227,
+        "finding": 1.8262,
         "rate": 0.9579
       },
       "pranks": {
         "blackout": {
-          "perGame": 2.0595,
-          "rate": 0.9275
+          "perGame": 2.0577,
+          "rate": 0.929
         },
         "doorLock": {
-          "perGame": 2.1662,
-          "rate": 0.9331
+          "perGame": 2.1504,
+          "rate": 0.9342
         },
         "breakdown": {
-          "perGame": 1.3415,
+          "perGame": 1.3406,
           "rate": 0.8924
         }
       },
-      "scaresPerGame": 2.2065,
-      "unfoundPerGame": 0.3838,
+      "scaresPerGame": 2.2014,
+      "unfoundPerGame": 0.3751,
       "votedOut": {
         "trickster": 0,
-        "resident": 0.0094,
-        "nobody": 1.7756
+        "resident": 0.0097,
+        "nobody": 1.7772
       },
       "aloneEncounters": {
-        "early": 12.4397,
-        "mid": 3.6059,
-        "late": 0
-      },
-      "taskMedianMs": {
-        "easy": 21554,
-        "medium": 41862,
-        "hard": 62292
-      },
-      "houseFraction": 0.9600583333333312,
-      "shadeShare": 0.23045166666666667
-    },
-    {
-      "players": 7,
-      "games": 10000,
-      "residentWinRate": 0.9776,
-      "byReason": {
-        "tasks": 0.9061,
-        "allTricksters": 0.0715,
-        "parity": 0.0177,
-        "breakdown": 0.0047,
-        "clock": 0
-      },
-      "durationMs": {
-        "p10": 387931,
-        "median": 521648,
-        "p90": 665182
-      },
-      "meetings": {
-        "perGame": 2.1127,
-        "bell": 0,
-        "finding": 2.1127,
-        "rate": 0.9773
-      },
-      "pranks": {
-        "blackout": {
-          "perGame": 2.0802,
-          "rate": 0.9275
-        },
-        "doorLock": {
-          "perGame": 2.1626,
-          "rate": 0.9345
-        },
-        "breakdown": {
-          "perGame": 1.3554,
-          "rate": 0.8955
-        }
-      },
-      "scaresPerGame": 2.3583,
-      "unfoundPerGame": 0.2456,
-      "votedOut": {
-        "trickster": 0,
-        "resident": 0.0223,
-        "nobody": 2.0188
-      },
-      "aloneEncounters": {
-        "early": 13.3407,
-        "mid": 4.6779,
+        "early": 12.348,
+        "mid": 3.5779,
         "late": 0
       },
       "taskMedianMs": {
         "easy": 21553,
-        "medium": 41922,
-        "hard": 64038
+        "medium": 41857,
+        "hard": 62321
       },
-      "houseFraction": 0.9641374999999983,
-      "shadeShare": 0.2082375
+      "houseFraction": 0.960048333333332,
+      "shadeShare": 0.23010833333333333
+    },
+    {
+      "players": 7,
+      "games": 10000,
+      "residentWinRate": 0.9789,
+      "byReason": {
+        "tasks": 0.9059,
+        "allTricksters": 0.073,
+        "parity": 0.0158,
+        "breakdown": 0.0053,
+        "clock": 0
+      },
+      "durationMs": {
+        "p10": 355866,
+        "median": 461456,
+        "p90": 571848
+      },
+      "meetings": {
+        "perGame": 2.0955,
+        "bell": 0,
+        "finding": 2.0955,
+        "rate": 0.9773
+      },
+      "pranks": {
+        "blackout": {
+          "perGame": 2.0826,
+          "rate": 0.9272
+        },
+        "doorLock": {
+          "perGame": 2.1593,
+          "rate": 0.9318
+        },
+        "breakdown": {
+          "perGame": 1.334,
+          "rate": 0.8877
+        }
+      },
+      "scaresPerGame": 2.3452,
+      "unfoundPerGame": 0.2497,
+      "votedOut": {
+        "trickster": 0,
+        "resident": 0.0243,
+        "nobody": 1.9982
+      },
+      "aloneEncounters": {
+        "early": 13.306,
+        "mid": 4.6011,
+        "late": 0
+      },
+      "taskMedianMs": {
+        "easy": 21553,
+        "medium": 41911,
+        "hard": 63368
+      },
+      "houseFraction": 0.9642430555555551,
+      "shadeShare": 0.20765694444444444
     },
     {
       "players": 8,
       "games": 10000,
-      "residentWinRate": 0.3244,
+      "residentWinRate": 0.3297,
       "byReason": {
-        "tasks": 0.3228,
-        "allTricksters": 0.0016,
-        "parity": 0.6625,
+        "tasks": 0.3267,
+        "allTricksters": 0.003,
+        "parity": 0.6572,
         "breakdown": 0.0131,
         "clock": 0
       },
       "durationMs": {
-        "p10": 359269,
-        "median": 531228,
-        "p90": 655681
+        "p10": 315431,
+        "median": 464069,
+        "p90": 565687
       },
       "meetings": {
-        "perGame": 2.3756,
+        "perGame": 2.3951,
         "bell": 0,
-        "finding": 2.3756,
+        "finding": 2.3951,
         "rate": 0.9915
       },
       "pranks": {
         "blackout": {
-          "perGame": 3.2729,
-          "rate": 0.9856
+          "perGame": 3.2809,
+          "rate": 0.9829
         },
         "doorLock": {
-          "perGame": 3.2179,
-          "rate": 0.9832
+          "perGame": 3.2571,
+          "rate": 0.9821
         },
         "breakdown": {
-          "perGame": 1.7369,
-          "rate": 0.9644
+          "perGame": 1.7462,
+          "rate": 0.9675
         }
       },
-      "scaresPerGame": 3.4472,
-      "unfoundPerGame": 1.0627,
+      "scaresPerGame": 3.4428,
+      "unfoundPerGame": 1.0399,
       "votedOut": {
-        "trickster": 0.0981,
-        "resident": 0.1092,
-        "nobody": 2.128
+        "trickster": 0.0987,
+        "resident": 0.1075,
+        "nobody": 2.1435
       },
       "aloneEncounters": {
-        "early": 23.3233,
-        "mid": 3.5792,
+        "early": 23.4559,
+        "mid": 3.62,
         "late": 0
       },
       "taskMedianMs": {
         "easy": 21635,
-        "medium": 45622,
-        "hard": 107985
+        "medium": 45859,
+        "hard": 101395
       },
-      "houseFraction": 0.7451263888888884,
-      "shadeShare": 0.22988055555555556
+      "houseFraction": 0.7506541666666636,
+      "shadeShare": 0.232575
     },
     {
       "players": 9,
       "games": 10000,
-      "residentWinRate": 0.563,
+      "residentWinRate": 0.5583,
       "byReason": {
-        "tasks": 0.5569,
-        "allTricksters": 0.0061,
-        "parity": 0.4281,
-        "breakdown": 0.0089,
+        "tasks": 0.5512,
+        "allTricksters": 0.0071,
+        "parity": 0.4314,
+        "breakdown": 0.0103,
         "clock": 0
       },
       "durationMs": {
-        "p10": 500158,
-        "median": 644750,
-        "p90": 777437
+        "p10": 427659,
+        "median": 553137,
+        "p90": 657727
       },
       "meetings": {
-        "perGame": 3.127,
+        "perGame": 3.1273,
         "bell": 0,
-        "finding": 3.127,
+        "finding": 3.1273,
         "rate": 0.998
       },
       "pranks": {
         "blackout": {
-          "perGame": 3.6787,
-          "rate": 0.9917
+          "perGame": 3.6619,
+          "rate": 0.9923
         },
         "doorLock": {
-          "perGame": 3.6337,
-          "rate": 0.991
+          "perGame": 3.6229,
+          "rate": 0.9911
         },
         "breakdown": {
-          "perGame": 1.8407,
-          "rate": 0.9843
+          "perGame": 1.8364,
+          "rate": 0.9828
         }
       },
-      "scaresPerGame": 3.9131,
-      "unfoundPerGame": 0.7746,
+      "scaresPerGame": 3.9152,
+      "unfoundPerGame": 0.7769,
       "votedOut": {
-        "trickster": 0.1407,
-        "resident": 0.176,
-        "nobody": 2.7727
+        "trickster": 0.1382,
+        "resident": 0.1717,
+        "nobody": 2.779
       },
       "aloneEncounters": {
-        "early": 26.0749,
-        "mid": 6.4818,
+        "early": 26.1017,
+        "mid": 6.423,
         "late": 0
       },
       "taskMedianMs": {
-        "easy": 21641,
-        "medium": 72604,
-        "hard": 166533
+        "easy": 21643,
+        "medium": 71389,
+        "hard": 136570
       },
-      "houseFraction": 0.8768428571428504,
-      "shadeShare": 0.2794035714285714
+      "houseFraction": 0.8739511904761809,
+      "shadeShare": 0.2783047619047619
     },
     {
       "players": 10,
       "games": 10000,
-      "residentWinRate": 0.7534,
+      "residentWinRate": 0.7521,
       "byReason": {
-        "tasks": 0.7378,
-        "allTricksters": 0.0156,
-        "parity": 0.24,
-        "breakdown": 0.0066,
+        "tasks": 0.7359,
+        "allTricksters": 0.0162,
+        "parity": 0.2416,
+        "breakdown": 0.0063,
         "clock": 0
       },
       "durationMs": {
-        "p10": 545717,
-        "median": 733948,
-        "p90": 882211
+        "p10": 472785,
+        "median": 617650,
+        "p90": 734285
       },
       "meetings": {
-        "perGame": 3.6668,
+        "perGame": 3.6691,
         "bell": 0,
-        "finding": 3.6668,
+        "finding": 3.6691,
         "rate": 0.999
       },
       "pranks": {
         "blackout": {
-          "perGame": 3.8717,
-          "rate": 0.9944
+          "perGame": 3.8682,
+          "rate": 0.993
         },
         "doorLock": {
-          "perGame": 3.7925,
-          "rate": 0.9941
+          "perGame": 3.7839,
+          "rate": 0.9926
         },
         "breakdown": {
-          "perGame": 1.8723,
-          "rate": 0.9889
+          "perGame": 1.8771,
+          "rate": 0.989
         }
       },
-      "scaresPerGame": 4.2119,
-      "unfoundPerGame": 0.5346,
+      "scaresPerGame": 4.2161,
+      "unfoundPerGame": 0.5354,
       "votedOut": {
-        "trickster": 0.2188,
-        "resident": 0.23,
-        "nobody": 3.176
+        "trickster": 0.215,
+        "resident": 0.2392,
+        "nobody": 3.1767
       },
       "aloneEncounters": {
-        "early": 27.8412,
-        "mid": 8.9431,
+        "early": 27.8223,
+        "mid": 8.9998,
         "late": 0
       },
       "taskMedianMs": {
-        "easy": 21654,
-        "medium": 133216,
-        "hard": 169826
+        "easy": 21653,
+        "medium": 105708,
+        "hard": 139845
       },
-      "houseFraction": 0.9426531250000013,
-      "shadeShare": 0.2931020833333333
+      "houseFraction": 0.9416333333333341,
+      "shadeShare": 0.292834375
     },
     {
       "players": 11,
       "games": 10000,
-      "residentWinRate": 0.1969,
+      "residentWinRate": 0.1834,
       "byReason": {
-        "tasks": 0.1966,
-        "allTricksters": 0.0003,
-        "parity": 0.7941,
-        "breakdown": 0.009,
+        "tasks": 0.1826,
+        "allTricksters": 0.0008,
+        "parity": 0.8066,
+        "breakdown": 0.01,
         "clock": 0
       },
       "durationMs": {
-        "p10": 393072,
-        "median": 606906,
-        "p90": 782033
+        "p10": 332722,
+        "median": 506058,
+        "p90": 660560
       },
       "meetings": {
-        "perGame": 3.2087,
-        "bell": 0.0001,
-        "finding": 3.2086,
+        "perGame": 3.2019,
+        "bell": 0,
+        "finding": 3.2019,
         "rate": 0.9974
       },
       "pranks": {
         "blackout": {
-          "perGame": 4.3007,
-          "rate": 0.9969
+          "perGame": 4.2704,
+          "rate": 0.9957
         },
         "doorLock": {
-          "perGame": 4.0066,
-          "rate": 0.996
+          "perGame": 3.985,
+          "rate": 0.9947
         },
         "breakdown": {
-          "perGame": 1.8809,
-          "rate": 0.9856
+          "perGame": 1.8821,
+          "rate": 0.9873
         }
       },
-      "scaresPerGame": 4.4126,
-      "unfoundPerGame": 1.1826,
+      "scaresPerGame": 4.4147,
+      "unfoundPerGame": 1.1917,
       "votedOut": {
-        "trickster": 0.2283,
-        "resident": 0.376,
-        "nobody": 2.4957
+        "trickster": 0.2264,
+        "resident": 0.3889,
+        "nobody": 2.4659
       },
       "aloneEncounters": {
-        "early": 34.7597,
-        "mid": 4.3487,
+        "early": 34.6511,
+        "mid": 4.0928,
         "late": 0
       },
       "taskMedianMs": {
-        "easy": 21733,
-        "medium": 146508,
-        "hard": 171164
+        "easy": 21734,
+        "medium": 116630,
+        "hard": 141371
       },
-      "houseFraction": 0.656895833333335,
-      "shadeShare": 0.21949583333333333
+      "houseFraction": 0.6497031250000028,
+      "shadeShare": 0.2177
     },
     {
       "players": 12,
       "games": 10000,
-      "residentWinRate": 0.3461,
+      "residentWinRate": 0.3456,
       "byReason": {
-        "tasks": 0.3439,
+        "tasks": 0.3434,
         "allTricksters": 0.0022,
-        "parity": 0.6478,
-        "breakdown": 0.0061,
+        "parity": 0.6476,
+        "breakdown": 0.0068,
         "clock": 0
       },
       "durationMs": {
-        "p10": 529683,
-        "median": 738178,
-        "p90": 903194
+        "p10": 442956,
+        "median": 616988,
+        "p90": 752766
       },
       "meetings": {
-        "perGame": 4.0119,
+        "perGame": 4.0059,
         "bell": 0,
-        "finding": 4.0119,
+        "finding": 4.0059,
         "rate": 0.9988
       },
       "pranks": {
         "blackout": {
-          "perGame": 4.8374,
-          "rate": 0.9979
+          "perGame": 4.8162,
+          "rate": 0.9974
         },
         "doorLock": {
-          "perGame": 4.5046,
-          "rate": 0.9981
+          "perGame": 4.476,
+          "rate": 0.9977
         },
         "breakdown": {
-          "perGame": 1.9364,
-          "rate": 0.9941
+          "perGame": 1.9445,
+          "rate": 0.9948
         }
       },
-      "scaresPerGame": 5.0288,
-      "unfoundPerGame": 0.9897,
+      "scaresPerGame": 5.0302,
+      "unfoundPerGame": 0.9974,
       "votedOut": {
-        "trickster": 0.3154,
-        "resident": 0.5082,
-        "nobody": 3.0788
+        "trickster": 0.318,
+        "resident": 0.4989,
+        "nobody": 3.081
       },
       "aloneEncounters": {
-        "early": 38.4995,
-        "mid": 7.7446,
+        "early": 38.4963,
+        "mid": 7.4943,
         "late": 0
       },
       "taskMedianMs": {
-        "easy": 21739,
-        "medium": 147845,
-        "hard": 186978
+        "easy": 21740,
+        "medium": 118057,
+        "hard": 159368
       },
-      "houseFraction": 0.7816879629629695,
-      "shadeShare": 0.271425
+      "houseFraction": 0.778512037037041,
+      "shadeShare": 0.2710194444444444
     }
   ],
   "checks": [
     {
       "players": 5,
       "name": "residentWinRate",
-      "value": 0.7004,
+      "value": 0.7032,
       "min": 0.4,
       "max": 0.6,
       "ok": false
@@ -472,7 +472,7 @@
     {
       "players": 5,
       "name": "medianDurationMs",
-      "value": 421521,
+      "value": 387339,
       "min": 480000,
       "max": 840000,
       "ok": false
@@ -488,7 +488,7 @@
     {
       "players": 5,
       "name": "prankUseRate.blackout",
-      "value": 0.9217,
+      "value": 0.9155,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -496,7 +496,7 @@
     {
       "players": 5,
       "name": "prankUseRate.doorLock",
-      "value": 0.9233,
+      "value": 0.9219,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -504,7 +504,7 @@
     {
       "players": 5,
       "name": "prankUseRate.breakdown",
-      "value": 0.8721,
+      "value": 0.8754,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -512,7 +512,7 @@
     {
       "players": 6,
       "name": "residentWinRate",
-      "value": 0.9039,
+      "value": 0.9053,
       "min": 0.4,
       "max": 0.6,
       "ok": false
@@ -520,10 +520,10 @@
     {
       "players": 6,
       "name": "medianDurationMs",
-      "value": 508361,
+      "value": 447640,
       "min": 480000,
       "max": 840000,
-      "ok": true
+      "ok": false
     },
     {
       "players": 6,
@@ -536,7 +536,7 @@
     {
       "players": 6,
       "name": "prankUseRate.blackout",
-      "value": 0.9275,
+      "value": 0.929,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -544,7 +544,7 @@
     {
       "players": 6,
       "name": "prankUseRate.doorLock",
-      "value": 0.9331,
+      "value": 0.9342,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -560,7 +560,7 @@
     {
       "players": 7,
       "name": "residentWinRate",
-      "value": 0.9776,
+      "value": 0.9789,
       "min": 0.4,
       "max": 0.6,
       "ok": false
@@ -568,10 +568,10 @@
     {
       "players": 7,
       "name": "medianDurationMs",
-      "value": 521648,
+      "value": 461456,
       "min": 480000,
       "max": 840000,
-      "ok": true
+      "ok": false
     },
     {
       "players": 7,
@@ -584,7 +584,7 @@
     {
       "players": 7,
       "name": "prankUseRate.blackout",
-      "value": 0.9275,
+      "value": 0.9272,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -592,7 +592,7 @@
     {
       "players": 7,
       "name": "prankUseRate.doorLock",
-      "value": 0.9345,
+      "value": 0.9318,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -600,7 +600,7 @@
     {
       "players": 7,
       "name": "prankUseRate.breakdown",
-      "value": 0.8955,
+      "value": 0.8877,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -608,7 +608,7 @@
     {
       "players": 8,
       "name": "residentWinRate",
-      "value": 0.3244,
+      "value": 0.3297,
       "min": 0.45,
       "max": 0.55,
       "ok": false
@@ -616,10 +616,10 @@
     {
       "players": 8,
       "name": "medianDurationMs",
-      "value": 531228,
+      "value": 464069,
       "min": 480000,
       "max": 840000,
-      "ok": true
+      "ok": false
     },
     {
       "players": 8,
@@ -632,7 +632,7 @@
     {
       "players": 8,
       "name": "prankUseRate.blackout",
-      "value": 0.9856,
+      "value": 0.9829,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -640,7 +640,7 @@
     {
       "players": 8,
       "name": "prankUseRate.doorLock",
-      "value": 0.9832,
+      "value": 0.9821,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -648,7 +648,7 @@
     {
       "players": 8,
       "name": "prankUseRate.breakdown",
-      "value": 0.9644,
+      "value": 0.9675,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -656,7 +656,7 @@
     {
       "players": 9,
       "name": "medianDurationMs",
-      "value": 644750,
+      "value": 553137,
       "min": 480000,
       "max": 840000,
       "ok": true
@@ -672,7 +672,7 @@
     {
       "players": 9,
       "name": "prankUseRate.blackout",
-      "value": 0.9917,
+      "value": 0.9923,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -680,7 +680,7 @@
     {
       "players": 9,
       "name": "prankUseRate.doorLock",
-      "value": 0.991,
+      "value": 0.9911,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -688,7 +688,7 @@
     {
       "players": 9,
       "name": "prankUseRate.breakdown",
-      "value": 0.9843,
+      "value": 0.9828,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -696,7 +696,7 @@
     {
       "players": 10,
       "name": "medianDurationMs",
-      "value": 733948,
+      "value": 617650,
       "min": 480000,
       "max": 840000,
       "ok": true
@@ -712,7 +712,7 @@
     {
       "players": 10,
       "name": "prankUseRate.blackout",
-      "value": 0.9944,
+      "value": 0.993,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -720,7 +720,7 @@
     {
       "players": 10,
       "name": "prankUseRate.doorLock",
-      "value": 0.9941,
+      "value": 0.9926,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -728,7 +728,7 @@
     {
       "players": 10,
       "name": "prankUseRate.breakdown",
-      "value": 0.9889,
+      "value": 0.989,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -736,7 +736,7 @@
     {
       "players": 11,
       "name": "medianDurationMs",
-      "value": 606906,
+      "value": 506058,
       "min": 480000,
       "max": 840000,
       "ok": true
@@ -752,7 +752,7 @@
     {
       "players": 11,
       "name": "prankUseRate.blackout",
-      "value": 0.9969,
+      "value": 0.9957,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -760,7 +760,7 @@
     {
       "players": 11,
       "name": "prankUseRate.doorLock",
-      "value": 0.996,
+      "value": 0.9947,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -768,7 +768,7 @@
     {
       "players": 11,
       "name": "prankUseRate.breakdown",
-      "value": 0.9856,
+      "value": 0.9873,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -776,7 +776,7 @@
     {
       "players": 12,
       "name": "medianDurationMs",
-      "value": 738178,
+      "value": 616988,
       "min": 480000,
       "max": 840000,
       "ok": true
@@ -792,7 +792,7 @@
     {
       "players": 12,
       "name": "prankUseRate.blackout",
-      "value": 0.9979,
+      "value": 0.9974,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -800,7 +800,7 @@
     {
       "players": 12,
       "name": "prankUseRate.doorLock",
-      "value": 0.9981,
+      "value": 0.9977,
       "min": 0.3333,
       "max": 1,
       "ok": true
@@ -808,7 +808,7 @@
     {
       "players": 12,
       "name": "prankUseRate.breakdown",
-      "value": 0.9941,
+      "value": 0.9948,
       "min": 0.3333,
       "max": 1,
       "ok": true
