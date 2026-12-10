@@ -2,7 +2,7 @@
   // Totais da votação (públicos): por pessoa e Pular. Quem votou em quem nunca aparece aqui.
   import type { PublicView, VoteTally } from '@who-made-the-mess/engine'
   import { nameOf, type Text } from '../../game/text.ts'
-  import { BADGES } from './Badge.svelte'
+  import { BADGES } from '../../lib/badges.ts'
 
   interface Props {
     view: PublicView
