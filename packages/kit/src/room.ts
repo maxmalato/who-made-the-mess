@@ -451,11 +451,17 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
     return Number.isFinite(wake) ? wake : null
   }
 
+  /**
+   * Aplica os prazos vencidos. Sem prazo vencido, nada muda: o estado fica como está e nenhuma
+   * visão é reenviada (os clientes contam o tempo a partir do relógio do servidor).
+   */
   private advanceTo(now: number): void {
     const d = this.data
     if (d.game === null) return
+    const deadline = this.def.nextDeadline(d.game)
+    if (deadline === null || deadline > now) return
     const due = this.def.advance(d.game, now)
-    if (due.state !== d.game || due.events.length > 0) this.apply(due.state, due.events, now)
+    this.apply(due.state, due.events, now)
   }
 
   private apply(state: State, events: Event[], now: number): void {

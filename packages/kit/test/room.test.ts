@@ -212,6 +212,36 @@ describe('partida', () => {
     expect(r.act('s1', { type: 'inc' }, 63_000)).toEqual({ ok: false, reason: 'wrong-phase' })
   })
 
+  it('sem prazo vencido nem jogada, nada é reenviado (nem depois de ação recusada)', () => {
+    // Um jogo cujo `advance` sempre copia o estado (como o motor fazia): o kit nem chama.
+    const copying = {
+      ...toyGame,
+      advance: (state: Parameters<typeof toyGame.advance>[0], now: number) => {
+        const due = toyGame.advance(state, now)
+        return { ...due, state: { ...due.state } }
+      },
+    }
+    const r = RoomCore.create(copying, RULES, toyNicknames, {
+      code: 'K7P4QX',
+      mode: 'phones',
+      now: 0,
+      seed: 42,
+      tableTokenHash: null,
+    })
+    const a = joinNamed(r, 'hash-a', 'Ana').seat
+    joinNamed(r, 'hash-b', 'Bruno')
+    r.lobby(a, { type: 'add-bot' }, 0)
+    expect(r.lobby(a, { type: 'start' }, 1000)).toEqual({ ok: true })
+    r.drain()
+    // Antes do bot pensar e sem prazo vencido: nada a fazer.
+    r.tick(1001)
+    expect(r.drain().stateChanged).toBe(false)
+    const before = r.data.game
+    expect(r.act(a, { type: 'big' }, 1002)).toEqual({ ok: false, reason: 'not-allowed' })
+    expect(r.data.game).toBe(before)
+    expect(r.drain().stateChanged).toBe(false)
+  })
+
   it('prazo vencido é aplicado antes da ação da pessoa', () => {
     const { r, a } = started()
     expect(r.act(a, { type: 'inc' }, 70_000)).toEqual({ ok: false, reason: 'wrong-phase' })

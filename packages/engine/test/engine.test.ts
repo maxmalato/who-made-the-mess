@@ -1,6 +1,6 @@
 import fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
-import { GAME_ID } from '../src/index.ts'
+import { GAME_ID, advance, nextDeadline } from '../src/index.ts'
 import { cloneState } from '../src/util.ts'
 import { deepFreeze, isDeepFrozen } from './support/deep-freeze.ts'
 import { start } from './support/fixtures.ts'
@@ -57,5 +57,18 @@ describe('cloneState (cópia do estado a cada passo)', () => {
     expect(c.players[seat]?.tasks[0]).not.toBe(task)
     expect(c.players[seat]?.cooldowns).not.toBe(s.players[seat]?.cooldowns)
     expect(c.effects).not.toBe(s.effects)
+  })
+})
+
+describe('advance sem prazo vencido', () => {
+  it('não copia o estado: devolve a entrada ou só anda o relógio', () => {
+    const s = start(8, 1)
+    const deadline = nextDeadline(s) as number
+    expect(advance(s, s.now).state).toBe(s)
+    const later = advance(s, deadline - 1)
+    expect(later.events).toEqual([])
+    expect(later.state.now).toBe(deadline - 1)
+    expect(later.state.players).toBe(s.players)
+    expect(s.now).toBe(0)
   })
 })

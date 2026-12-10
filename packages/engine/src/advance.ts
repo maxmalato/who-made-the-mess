@@ -152,11 +152,18 @@ export function runDue(d: Draft, now: number): void {
   d.s.now = now
 }
 
-/** Aplica tudo o que venceu até `now`, sem mutar a entrada. */
+/**
+ * Aplica tudo o que venceu até `now`, sem mutar a entrada. Sem prazo vencido, não copia o
+ * estado inteiro: só anda o relógio (cópia rasa) ou devolve a própria entrada.
+ */
 export function advance(
   state: GameState,
   now: number,
 ): { ok: true; state: GameState; events: GameEvent[] } {
+  const deadline = nextDeadline(state)
+  if (deadline === null || deadline > now) {
+    return { ok: true, state: now > state.now ? { ...state, now } : state, events: [] }
+  }
   const d = new Draft(cloneState(state))
   runDue(d, now)
   return { ok: true, state: d.s, events: d.events }
