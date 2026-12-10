@@ -562,7 +562,7 @@ export const ptBR = {
   'how.meeting.call':
     'Achou uma sombra? Toque em "{report}". Ou toque o sino {bell} (uma vez por pessoa). Os dois chamam uma reunião.',
   'how.meeting.vote':
-    'Na reunião, todos conversam por {chat} s e depois votam ({vote} s). Quem tiver mais votos sai da partida. "Pular" também conta: com empate, ninguém sai.',
+    'Na reunião, todos conversam por {chat} s e depois votam ({vote} s). Quem tiver mais votos sai da partida. "Pular" também conta: com empate, ninguém sai. Ninguém vota em si mesmo.',
   'how.win.title': 'Quem ganha',
   'how.win.residents': 'Moradores: arrumam 100% da casa ou tiram todos os Traquinas.',
   'how.win.tricksters': 'Traquinas ganham se:',

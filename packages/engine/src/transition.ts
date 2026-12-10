@@ -392,6 +392,8 @@ function applyMeetingAction(d: Draft, me: Player, action: Action): void {
     need(m.votes[me.seat] === undefined, 'already-voted')
     const target = action.target
     need(target === 'skip' || d.publicCandidates().includes(target), 'invalid-target')
+    // Ninguém vota em si mesmo (decidido em 10/12/2026).
+    need(target !== me.seat, 'invalid-target')
     m.votes[me.seat] = target
     const votesCast = Object.keys(m.votes).length
     const voters = d.publicCandidates().length

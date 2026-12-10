@@ -316,12 +316,19 @@ describe('reunião', () => {
     expect(reject(s, m, { type: 'vote', target: t }, voteAt)).toBe('not-alive')
     expect(reject(s, m, { type: 'chat', text: 'oi' }, voteAt)).toBe('not-alive')
     expect(reject(s, M[1] as SeatId, { type: 'vote', target: m }, voteAt)).toBe('invalid-target')
+    // Ninguém vota em si mesmo.
+    expect(reject(s, M[1] as SeatId, { type: 'vote', target: M[1] as SeatId }, voteAt)).toBe(
+      'invalid-target',
+    )
     const half = s.seatOrder.filter((x) => s.players[x]?.alive)
     half.forEach((seat, i) => {
       s = act(
         s,
         seat,
-        { type: 'vote', target: i % 2 === 0 ? 'skip' : (M[2] as SeatId) },
+        {
+          type: 'vote',
+          target: i % 2 === 0 ? 'skip' : ((seat === M[2] ? M[3] : M[2]) as SeatId),
+        },
         voteAt,
       ).state
     })
@@ -411,8 +418,10 @@ describe('reunião', () => {
     ).state
     const voteAt = now + R.meeting.openingMs + R.meeting.chatMs
     state = at(state, voteAt)
-    for (const seat of state.seatOrder)
-      state = act(state, seat, { type: 'vote', target: T[0] as SeatId }, voteAt).state
+    for (const seat of state.seatOrder) {
+      const target = seat === T[0] ? 'skip' : (T[0] as SeatId)
+      state = act(state, seat, { type: 'vote', target }, voteAt).state
+    }
     state = at(state, voteAt + R.meeting.voteMs)
     expect(state.result).toMatchObject({ winner: 'resident', reason: 'allTricksters' })
     expect(viewFor(state, 'table').result?.roles[T[0] as SeatId]).toBe('trickster')

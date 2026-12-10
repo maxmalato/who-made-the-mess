@@ -548,7 +548,7 @@ export const en: Messages = {
   'how.meeting.call':
     'Found a shade? Tap "{report}". Or ring the bell {bell} (once per person). Both call a meeting.',
   'how.meeting.vote':
-    'In the meeting, everyone talks for {chat} s and then votes ({vote} s). Whoever gets the most votes leaves the game. "Skip" counts too: on a tie, nobody leaves.',
+    'In the meeting, everyone talks for {chat} s and then votes ({vote} s). Whoever gets the most votes leaves the game. "Skip" counts too: on a tie, nobody leaves. Nobody can vote for themselves.',
   'how.win.title': 'Who wins',
   'how.win.residents': 'Residents: tidy 100% of the house or vote out every Trickster.',
   'how.win.tricksters': 'Tricksters win if:',

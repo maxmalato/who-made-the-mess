@@ -191,7 +191,7 @@ Só **Traquinas vivos** usam travessuras. Todos os valores são **(inicial)**.
 
 1. **Abertura (3 s):** o aviso mostra quem chamou (sino ou achado). Todos os vivos voltam ao **Hall** ao fim da reunião; o relógio da festa e todos os cronômetros **pausam** durante a reunião (os cronômetros são deslocados pelo tempo da reunião).
 2. **Discussão com chat (60 s)** **(inicial)**: todos os vivos escrevem no chat; os eliminados só leem. A turma também pode falar em voz alta, se estiver junta.
-3. **Votação (30 s):** entra **automaticamente** quando o tempo do chat acaba. Cada pessoa viva vota em alguém ou em **Pular**; o voto não pode ser trocado. Dá para votar em qualquer pessoa que aparece "na partida" (inclusive uma sombra ainda não achada, para não revelar quem está eliminado). Quem não votar conta como Pular. **A votação acaba antes dos 30 s quando todos que aparecem "na partida" já votaram** (decidido em 09/12/2026). Se houver uma sombra ainda não achada, ela não vota e a votação vai até o fim do prazo: acabar com "7 de 8" revelaria a eliminação.
+3. **Votação (30 s):** entra **automaticamente** quando o tempo do chat acaba. Cada pessoa viva vota em alguém ou em **Pular**; o voto não pode ser trocado. **Ninguém vota em si mesmo** (decidido em 10/12/2026). Dá para votar em qualquer pessoa que aparece "na partida" (inclusive uma sombra ainda não achada, para não revelar quem está eliminado). Quem não votar conta como Pular. **A votação acaba antes dos 30 s quando todos que aparecem "na partida" já votaram** (decidido em 09/12/2026). Se houver uma sombra ainda não achada, ela não vota e a votação vai até o fim do prazo: acabar com "7 de 8" revelaria a eliminação.
 4. **Resultado (10 s):** mostra os totais (quem votou em quem aparece só no celular de cada um; a TV mostra só o total). O mais votado é **eliminado**. **Pular conta como candidato:** se Pular for o mais votado, ou se houver empate no topo, ninguém é eliminado. Se a revelação estiver ligada, o papel aparece ("Era Traquinas!") e o número de Traquinas restantes.
 5. **Volta ao jogo:** todos no Hall, descansos de susto em 20 s, travessuras em andamento canceladas **(a testar)**.
 
@@ -369,6 +369,7 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
 
 Decisão nova entra no topo, com data e motivo.
 
+- **10/12/2026 — Ninguém vota em si mesmo (decisão do dono do projeto).** O motor recusa o voto no próprio assento (`invalid-target`) e a tela não oferece essa opção. Motivo: votar em si mesmo não faz sentido no jogo. Os bots já não faziam isso, então a simulação não muda.
 - **10/12/2026 — Revisão jurídica e consulta ao INPI adiadas (decisão do dono do projeto, Etapa 9).** As duas não serão feitas agora e não bloqueiam a publicação. Continuam registradas como pendentes (seção 18, itens 9 e 10). Os riscos ficam aceitos pelo dono do projeto até a revisão. Nenhum documento afirma conformidade jurídica. Os riscos são:
   - **Chat livre com menores** (LGPD art. 14, ECA Digital): hoje a sala começa com o chat **livre**. As mitigações já existentes são o chat efêmero, só texto, a lista de palavras e o "silenciar" do anfitrião. O lobby também sugere "Só frases prontas" com crianças.
   - **Nome digitado**, que pode ser o nome real de uma criança. Some com a sala e nunca vai para log.
