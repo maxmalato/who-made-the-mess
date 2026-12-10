@@ -2,6 +2,7 @@
 // limite); o Worker só atende /api/* e /health:
 //   POST /api/rooms              cria a sala (mesa ou celular do anfitrião) e devolve código e token
 //   GET  /api/rooms/:code/ws     abre o WebSocket da sala (o token vai na primeira mensagem)
+//   GET  /api/status             o servidor funciona? (o app pergunta quando a conexão falha)
 // Tentativas de criar e de entrar têm limite por origem (hash do IP, nunca o IP em si).
 import { roomCodeFromBytes } from '@who-made-the-mess/kit'
 import {
@@ -9,6 +10,7 @@ import {
   parseCreateRoomRequest,
   type CreateRoomResponse,
   type ErrorCode,
+  type StatusResponse,
 } from '@who-made-the-mess/protocol'
 import { USAGE_NAME } from './usage.ts'
 
@@ -26,6 +28,10 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
   if (url.pathname === '/api/rooms') {
     if (request.method !== 'POST') return new Response(null, { status: 405 })
     return createRoom(request, env)
+  }
+  if (request.method === 'GET' && url.pathname === '/api/status') {
+    const usage = env.USAGE.get(env.USAGE.idFromName(USAGE_NAME))
+    return statusResponse(() => usage.read(Date.now()))
   }
   const ws = WS_PATH.exec(url.pathname)
   if (ws && request.method === 'GET') return openSocket(request, env, ws[1] as string)
@@ -67,6 +73,23 @@ async function openSocket(request: Request, env: Env, rawCode: string): Promise<
   } catch {
     return new Response(null, { status: 503 })
   }
+}
+
+/**
+ * Responde se o servidor funciona: faz uma leitura barata num Durable Object. No plano gratuito,
+ * passado um limite diário da Cloudflare (duração, por exemplo), as chamadas aos Durable Objects
+ * falham até 00:00 UTC; aí a resposta é "servidor cheio". (Passado o limite de requisições, nem o
+ * Worker roda: a Cloudflare responde 429, e o app trata igual.)
+ */
+export async function statusResponse(probe: () => Promise<unknown>): Promise<Response> {
+  let body: StatusResponse
+  try {
+    await probe()
+    body = { ok: true }
+  } catch {
+    body = { ok: false, error: 'server-full' }
+  }
+  return Response.json(body, { status: body.ok ? 200 : 503, headers: JSON_TYPE })
 }
 
 /** Limite de tentativas por origem. A chave é o hash do IP (o IP não é guardado nem registrado). */

@@ -1,5 +1,6 @@
 import { exports } from 'cloudflare:workers'
 import { describe, expect, it } from 'vitest'
+import { statusResponse } from '../src/router.ts'
 import { ORIGIN, createRoom } from './support/client.ts'
 
 describe('rotas do Worker', () => {
@@ -9,6 +10,15 @@ describe('rotas do Worker', () => {
     expect(await health.text()).toBe('ok')
     const missing = await exports.default.fetch(`${ORIGIN}/api/nada`)
     expect(missing.status).toBe(404)
+  })
+
+  it('/api/status: funciona ou, se os Durable Objects falham (limite diário), servidor cheio', async () => {
+    const ok = await exports.default.fetch(`${ORIGIN}/api/status`)
+    expect(ok.status).toBe(200)
+    expect(await ok.json()).toEqual({ ok: true })
+    const full = await statusResponse(() => Promise.reject(new Error('limite diário')))
+    expect(full.status).toBe(503)
+    expect(await full.json()).toEqual({ ok: false, error: 'server-full' })
   })
 
   it('cria sala com código de 6 caracteres e token de 43', async () => {

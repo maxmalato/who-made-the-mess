@@ -14,6 +14,7 @@ import {
 import type { GameEvent, SeatView, TableView } from '@who-made-the-mess/engine'
 import { Connection } from '../game/connection.svelte.ts'
 import type { LobbyOptions } from '../ui/lobby/types.ts'
+import { checkServer } from './server-status.ts'
 import { forgetToken, loadToken, saveToken, type TokenRole } from './tokens.ts'
 
 type Incoming = ServerMessage<SeatView | TableView, GameEvent, LobbyOptions>
@@ -23,6 +24,8 @@ export type FatalError = ErrorCode | 'not-found'
 
 const PING_MS = 20_000
 const RETRY_MS = [500, 1000, 2000, 4000, 8000]
+/** Tentativas seguidas sem conexão antes de perguntar ao servidor se ele chegou ao limite do dia. */
+const CHECK_AFTER_TRIES = 3
 
 /** Monta o endereço do WebSocket da sala no mesmo site (http → ws, https → wss). */
 export function socketUrl(code: string, origin: string = location.origin): string {
@@ -42,6 +45,8 @@ export class NetConnection extends Connection {
   private retryTimer: ReturnType<typeof setTimeout> | null = null
   private pingTimer: ReturnType<typeof setInterval> | null = null
   private closedByUs = false
+  /** Já perguntou ao servidor nesta sequência de falhas. */
+  private checked = false
 
   constructor(code: string, role: TokenRole) {
     super()
@@ -108,15 +113,33 @@ export class NetConnection extends Connection {
       this.online = false
       this.stopTimers()
       if (this.closedByUs || this.error) return
-      // Nunca entrou e a conexão caiu de cara: a sala não existe (ou a rede está fora).
+      // Nunca entrou e a conexão caiu de cara: a sala não existe, a rede está fora ou o servidor
+      // chegou ao limite do dia (aí, "servidor cheio" no lugar de "sala não encontrada").
       if (!this.joined && this.tries >= 2) {
-        this.error = 'not-found'
+        void this.failAfterCheck('not-found')
         return
+      }
+      // Já estava na sala e não volta: talvez o servidor tenha chegado ao limite do dia.
+      if (this.joined && this.tries >= CHECK_AFTER_TRIES && !this.checked) {
+        this.checked = true
+        void this.failAfterCheck(null)
       }
       const wait = RETRY_MS[Math.min(this.tries, RETRY_MS.length - 1)] as number
       this.tries += 1
       this.retryTimer = setTimeout(() => this.open(), wait)
     })
+  }
+
+  /** Pergunta ao servidor; cheio vira `server-full`, senão `otherwise` (ou segue tentando). */
+  private async failAfterCheck(otherwise: FatalError | null): Promise<void> {
+    const status = await checkServer()
+    if (this.closedByUs || this.error || this.online) return
+    if (status === 'full') {
+      this.stopTimers()
+      this.error = 'server-full'
+    } else if (otherwise !== null) {
+      this.error = otherwise
+    }
   }
 
   private handle(msg: Incoming): void {
@@ -127,6 +150,7 @@ export class NetConnection extends Connection {
         this.joined = true
         this.online = true
         this.tries = 0
+        this.checked = false
         return
       case 'lobby':
         // Voltou ao lobby depois do fim (jogar de novo): a partida anterior some das telas.
@@ -188,8 +212,15 @@ export async function createRoom(
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ mode, locale }),
     })
-    const body = (await res.json()) as
-      { ok: true; code: string; token: string } | { ok: false; error: ErrorCode }
+    // Passado o limite de requisições do dia, a Cloudflare responde 429 sem o nosso JSON.
+    const body = (await res.json().catch(() => null)) as
+      { ok: true; code: string; token: string } | { ok: false; error: ErrorCode } | null
+    if (body === null) {
+      return {
+        ok: false,
+        error: res.status === 429 || res.status === 503 ? 'server-full' : 'network',
+      }
+    }
     if (!body.ok) return body
     saveToken(body.code, mode === 'table' ? 'table' : 'seat', body.token)
     return { ok: true, code: body.code }

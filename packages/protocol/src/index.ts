@@ -57,6 +57,13 @@ export type ErrorCode =
 export type CreateRoomResponse =
   { ok: true; code: string; token: string } | { ok: false; error: ErrorCode }
 
+/**
+ * `GET /api/status`: o servidor está funcionando? O app pergunta só quando a conexão falha, para
+ * distinguir "limite diário da Cloudflare atingido" (servidor cheio) de "sala não existe" ou de
+ * rede fora do ar.
+ */
+export type StatusResponse = { ok: true } | { ok: false; error: 'server-full' }
+
 export function parseCreateRoomRequest(raw: unknown): CreateRoomRequest | null {
   if (!isObject(raw)) return null
   if (raw.mode !== 'table' && raw.mode !== 'phones') return null

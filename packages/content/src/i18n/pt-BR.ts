@@ -475,7 +475,7 @@ export const ptBR = {
   'lobby.join': 'Entrar',
   'full.serverTitle': 'Servidor cheio',
   'full.serverText':
-    'Hoje já jogaram muitas partidas. Tente de novo mais tarde (o limite volta às 21h, horário de Brasília).',
+    'Hoje o jogo chegou ao limite do servidor. Dá para jogar de novo a partir das {time}.',
   'full.roomTitle': 'Sala cheia',
   'full.roomText': 'Esta sala já começou ou não tem mais lugar.',
   // Etapa 6: salas online (criar, entrar, avisos da sala e recusas do kit).

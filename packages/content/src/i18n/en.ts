@@ -462,7 +462,7 @@ export const en: Messages = {
   'lobby.join': 'Join',
   'full.serverTitle': 'Server full',
   'full.serverText':
-    'Lots of games were played today. Try again later (the limit resets at 00:00 UTC).',
+    "The game reached the server's limit for today. You can play again from {time}.",
   'full.roomTitle': 'Room full',
   'full.roomText': 'This room has already started or has no free seats.',
   // Stage 6: online rooms (create, join, room notices and kit rejections).
