@@ -9,6 +9,7 @@ import {
   sequence,
   SHAPES,
   sliding,
+  slidingSolvable,
   solveSliding,
   sudoku,
   vaultBounds,
@@ -45,6 +46,19 @@ describe('Deslizante', () => {
     expect(sliding.apply(inst, st, { cell: 0 })).toBeNull()
     expect(solveSliding(3, inst.board)).toEqual([7, 8])
     expect(sliding.parseState(inst, { board: [1, 1, 3, 4, 5, 6, 0, 7, 8] })).toBeNull()
+  })
+
+  it('tabuleiro sem solução (duas peças trocadas) é recusado e não gasta busca', () => {
+    const inst = { size: 3, board: [1, 2, 3, 4, 5, 6, 0, 7, 8] }
+    const swapped = [2, 1, 3, 4, 5, 6, 7, 8, 0]
+    expect(slidingSolvable(3, [1, 2, 3, 4, 5, 6, 7, 8, 0])).toBe(true)
+    expect(slidingSolvable(3, inst.board)).toBe(true)
+    expect(slidingSolvable(3, swapped)).toBe(false)
+    expect(sliding.parseState(inst, { board: swapped })).toBeNull()
+    expect(solveSliding(3, swapped)).toBeNull()
+    // 4×4: o vazio numa linha par muda a regra; a paridade continua certa.
+    expect(slidingSolvable(4, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 15])).toBe(true)
+    expect(slidingSolvable(4, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 14, 0])).toBe(false)
   })
 })
 

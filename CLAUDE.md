@@ -144,7 +144,7 @@ Convenções do código:
 
 Limites conferidos em 08/12/2026 (confirmar de novo antes de publicar): 100.000 requisições/dia, **13.000 GB-s de duração/dia**, só Durable Objects com SQLite, mensagens WebSocket recebidas na razão de 20 para 1, reinício às 00:00 UTC (21:00 em Brasília). **O gargalo é a duração** (estimativa: 80 a 110 partidas por dia; medir na Etapa 6). Mantenha um contador de uso e a mensagem "servidor cheio". O plano pago (cerca de US$ 5/mês, confirmar) é a saída se o jogo crescer.
 
-**Decidido em 09/12/2026:** a publicação será no **plano gratuito**. Na Etapa 6, confira na documentação oficial também o limite de CPU (por requisição, mensagem e alarme) e meça o pior caso de gerar um puzzle no Worker (Encanamento difícil: cerca de 21 ms na máquina de desenvolvimento). Se não couber, ajuste os dados (`puzzleParams`), não o plano.
+**Decidido em 09/12/2026:** a publicação será no **plano gratuito**. Na Etapa 6, confira na documentação oficial também o limite de CPU (por requisição, mensagem e alarme) e meça o pior caso de gerar um puzzle no Worker (Encanamento difícil: cerca de 3 ms na máquina de desenvolvimento desde a otimização de 10/12/2026; eram 21 ms). Se não couber, ajuste os dados (`puzzleParams`), não o plano.
 
 ## Qualidade e acessibilidade
 

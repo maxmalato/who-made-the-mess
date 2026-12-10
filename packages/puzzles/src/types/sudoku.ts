@@ -21,8 +21,21 @@ export interface SudokuMove {
   value: number
 }
 
+/** Vizinhas de cada casa, calculadas uma vez por formato de grade (a busca consulta muito). */
+const PEERS = new Map<string, readonly (readonly number[])[]>()
+
 /** Casas que dividem linha, coluna ou caixa com `cell` (sem ela mesma). */
-function peers(v: SudokuView, cell: number): number[] {
+function peers(v: SudokuView, cell: number): readonly number[] {
+  const key = `${v.size}:${v.boxRows}:${v.boxCols}`
+  let table = PEERS.get(key)
+  if (!table) {
+    table = Array.from({ length: v.size * v.size }, (_, c) => peersOf(v, c))
+    PEERS.set(key, table)
+  }
+  return table[cell] as readonly number[]
+}
+
+function peersOf(v: SudokuView, cell: number): number[] {
   const { size, boxRows, boxCols } = v
   const r = Math.floor(cell / size)
   const c = cell % size
@@ -40,8 +53,11 @@ function peers(v: SudokuView, cell: number): number[] {
 }
 
 function candidates(v: SudokuView, grid: readonly number[], cell: number): number[] {
-  const used = new Set(peers(v, cell).map((p) => grid[p]))
-  return Array.from({ length: v.size }, (_, i) => i + 1).filter((n) => !used.has(n))
+  let used = 0
+  for (const p of peers(v, cell)) used |= 1 << (grid[p] as number)
+  const out: number[] = []
+  for (let n = 1; n <= v.size; n++) if ((used & (1 << n)) === 0) out.push(n)
+  return out
 }
 
 /**

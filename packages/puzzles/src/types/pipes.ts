@@ -69,8 +69,8 @@ function connected(view: PipesView, st: PipesState): boolean {
   const goal = view.sink * size + size - 1
   const seen = new Set([start])
   const queue = [start]
-  while (queue.length > 0) {
-    const cell = queue.shift() as number
+  for (let head = 0; head < queue.length; head++) {
+    const cell = queue[head] as number
     const open = openings(view, st, cell)
     if (cell === goal && open & E) return true
     for (const dir of DIRS) {
@@ -92,21 +92,59 @@ const turnsWith = (shape: number, need: number): number[] =>
 /** Cliques (no sentido horário) para ir do giro atual a um giro alvo. */
 const clicks = (from: number, to: number): number => (((to - from) % 4) + 4) % 4
 
+/**
+ * Giros pedidos, já em ordem de menos cliques a partir do giro atual (tabela calculada uma vez:
+ * a busca consulta isto em cada nó). Índice: forma (0-15), aberturas (0-15), giro atual (0-3).
+ */
+const TURNS_BY_CLICKS: readonly (readonly number[])[] = Array.from(
+  { length: 16 * 16 * 4 },
+  (_, i) => {
+    const shape = i >> 6
+    const need = (i >> 2) & 15
+    const current = i & 3
+    return turnsWith(shape, need).sort((a, b) => clicks(current, a) - clicks(current, b))
+  },
+)
+const turnsByClicks = (shape: number, need: number, current: number): readonly number[] =>
+  TURNS_BY_CLICKS[(shape << 6) | (need << 2) | current] as readonly number[]
+
+/** Vizinhos de cada casa num tabuleiro `size` × `size` (calculado uma vez por tamanho). */
+const NEIGHBORS = new Map<number, readonly (readonly number[])[]>()
+function neighborsTable(size: number): readonly (readonly number[])[] {
+  let table = NEIGHBORS.get(size)
+  if (!table) {
+    table = Array.from({ length: size * size }, (_, cell) =>
+      DIRS.map((dir) => step(size, cell, dir)).filter((next) => next !== null),
+    )
+    NEIGHBORS.set(size, table)
+  }
+  return table
+}
+
 /** Ordem das saídas: primeiro para a coluna da saída (leste), depois norte/sul, oeste por último. */
 const EXIT_ORDER = [E, N, S, W] as const
 
-/** A saída ainda é alcançável a partir de `from` sem passar por casas já usadas? */
-function canReach(size: number, from: number, goal: number, used: ReadonlySet<number>): boolean {
-  const seen = new Set([from])
-  const queue = [from]
-  while (queue.length > 0) {
-    const cell = queue.pop() as number
+/**
+ * A saída ainda é alcançável a partir de `from` sem passar por casas já usadas? `used` marca as
+ * casas do caminho atual; `seen` é um rascunho do mesmo tamanho, reaproveitado entre chamadas.
+ */
+function canReach(
+  neighbors: readonly (readonly number[])[],
+  from: number,
+  goal: number,
+  used: Uint8Array,
+  seen: Uint32Array,
+  mark: number,
+): boolean {
+  seen[from] = mark
+  const stack = [from]
+  while (stack.length > 0) {
+    const cell = stack.pop() as number
     if (cell === goal) return true
-    for (const dir of DIRS) {
-      const next = step(size, cell, dir)
-      if (next !== null && !used.has(next) && !seen.has(next)) {
-        seen.add(next)
-        queue.push(next)
+    for (const next of neighbors[cell] as readonly number[]) {
+      if (used[next] === 0 && seen[next] !== mark) {
+        seen[next] = mark
+        stack.push(next)
       }
     }
   }
@@ -129,24 +167,24 @@ export function solvePipes(
   const goal = view.sink * size + size - 1
   let best: { cost: number; plan: [number, number][] } | null = null
   let nodes = 0
-  const visited = new Set<number>()
+  const neighbors = neighborsTable(size)
+  const visited = new Uint8Array(size * size)
+  const seen = new Uint32Array(size * size)
+  let mark = 0
   const plan: [number, number][] = []
   const dfs = (cell: number, entry: number, cost: number): void => {
     if (++nodes > budget || (firstFound && best)) return
     if (best && cost >= best.cost) return
     const shape = view.shapes[cell] as number
     const current = st.rot[cell] as number
-    visited.add(cell)
+    visited[cell] = 1
     for (const exit of EXIT_ORDER) {
       if (exit === entry) continue
       const atGoal = cell === goal && exit === E
       const next = atGoal ? null : step(size, cell, exit)
-      if (!atGoal && (next === null || visited.has(next))) continue
-      if (next !== null && !canReach(size, next, goal, visited)) continue
-      const turns = turnsWith(shape, entry | exit).sort(
-        (a, b) => clicks(current, a) - clicks(current, b),
-      )
-      for (const t of turns) {
+      if (!atGoal && (next === null || visited[next] === 1)) continue
+      if (next !== null && !canReach(neighbors, next, goal, visited, seen, ++mark)) continue
+      for (const t of turnsByClicks(shape, entry | exit, current)) {
         const c = cost + clicks(current, t)
         if (best && c >= best.cost) continue
         plan.push([cell, t])
@@ -155,7 +193,7 @@ export function solvePipes(
         plan.pop()
       }
     }
-    visited.delete(cell)
+    visited[cell] = 0
   }
   dfs(start, W, 0)
   if (!best) return null
