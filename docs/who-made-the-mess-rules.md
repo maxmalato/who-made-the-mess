@@ -18,7 +18,7 @@ O jogo é **em tempo real** (não por turnos). Cada celular mostra só a **sala 
 | --- | --- |
 | Jogadores | 5 a 12 assentos (pessoa ou bot), com pelo menos 3 pessoas (**a testar**). Seção 4. |
 | Traquinas | 1 (5 a 7 jogadores), 2 (8 a 10), 3 (11 a 12) **(inicial)**. O número é mostrado a todos. |
-| Tempo | **Tempo real.** Andar entre salas leva cerca de 2 s. Relógio da festa de cerca de 12 minutos. Cronômetros (descansos, travessuras, reunião) pelo relógio do servidor. |
+| Tempo | **Tempo real.** Andar entre salas leva cerca de 2 s. Relógio da festa de cerca de 15 minutos. Cronômetros (descansos, travessuras, reunião) pelo relógio do servidor. |
 | Mapa | **A Mansão:** 9 salas em grade 3 × 3, 10 portas e 2 passagens secretas. Cada pessoa vê **só quem está na própria sala**. Seção 3. |
 | Informação escondida | Papéis, posições, tarefas de cada pessoa, descansos e a identidade de quem levou susto (até ser achado). O que é público: barra de pontos, relógio, alarmes, avisos da casa, quem já foi eliminado (conhecido) e a reunião. |
 | Tarefas | 6 por Morador: **2 fáceis, 2 médias, 2 difíceis**. O **nível pertence à sala**. O tipo de puzzle é **sorteado a cada partida**. Seção 6. |
@@ -90,7 +90,7 @@ Os dados do mapa (níveis, estações, portas, passagens) ficam em arquivo de da
 - **Tarefas:** cada Morador recebe 6 tarefas em 6 estações diferentes: **2 de sala fácil, 2 de sala média e 2 de sala difícil** (sorteadas). O total de pontos da casa é a soma dos pontos das tarefas de todos os Moradores (com 8 pessoas e 6 Moradores: 6 × 12 = **72** pontos). Os Traquinas recebem 6 **tarefas de fachada** (seção 5.5), que não contam.
 - **Estações e puzzles:** para cada estação, o servidor sorteia o **tipo de puzzle** (seção 6.2). O tipo vale para todos naquela estação, mas **cada pessoa recebe a sua própria instância** (semente própria).
 - **Início:** todos começam no Hall. Há **45 s de início protegido** em que nenhum susto é possível **(inicial)**.
-- **Relógio da festa:** cerca de 12 minutos (10, 12 ou 15 no lobby) **(inicial)**.
+- **Relógio da festa:** cerca de 15 minutos (10, 15 ou 20 no lobby) **(inicial)**. O relógio para durante as reuniões, então a partida dura um pouco mais que a festa.
 
 ## 5. A casa em tempo real
 
@@ -238,7 +238,7 @@ Depois da v1: Curiosa (pergunta "X esteve em Y?"), Guardião (protege alguém um
 
 - **Mesa + celulares:** a TV (ou notebook ou tablet) cria a sala e mostra código, endereço curto e **QR sempre**. Mostra **só o público**: barra "Casa arrumada" (pontos), relógio, alarmes (Pane, Apagão, porta trancada), avisos da casa, quem está na partida (sem posições) e a reunião (totais de votos e resultado). **Nunca mostra posições.** A tela da mesa só é oferecida quando `Math.min(screen.width, screen.height) ≥ 600` e o aparelho não é celular (nunca em celular, em pé ou deitado).
 - **Só celulares (TV opcional):** a criação da sala é feita por um celular (anfitrião) e a informação pública vai para a **aba Casa**. O celular tem 3 abas no rodapé: **Sala · Tarefas · Casa**. O **alerta (Pane, Apagão etc.) fica fixo no topo de todas as telas**, com contagem regressiva. A aba Casa mostra pontos, quem está na partida, número de Traquinas e avisos (com selo de avisos novos). Reunião, votação e resultado aparecem no próprio celular.
-- **Lobby:** o anfitrião escolhe duração da festa (10, 12 ou 15 min), papéis especiais (ligado ou desligado), modo do chat (livre, só frases prontas ou desligado), revelação do papel ao eliminar (ligada ou desligada) e adiciona bots. Entrar só é possível antes da partida; depois, só volta quem já tinha assento.
+- **Lobby:** o anfitrião escolhe duração da festa (10, 15 ou 20 min; padrão 15), papéis especiais (ligado ou desligado), modo do chat (livre, só frases prontas ou desligado), revelação do papel ao eliminar (ligada ou desligada) e adiciona bots. Entrar só é possível antes da partida; depois, só volta quem já tinha assento.
 - **Código da sala:** sempre **6 caracteres** (maiúsculas e números, sem os ambíguos 0/O e 1/I/L; confirmar com o `kit`) e, na mesa, QR sempre. Sem senha separada. O servidor limita tentativas de entrada. Sala expira em 12 h.
 - **Presencial e à distância:** a v1 funciona presencial (voz + chat) e à distância (chat; voz fora do app, por conta do grupo).
 - **Desconexão:** quando alguém fica sem conexão por cerca de **20 s**, um **bot assume** (com aviso a todos). A pessoa volta quando quiser e retoma no início do próximo momento seguro (nunca no meio de uma votação já enviada). Na reunião, voto ausente conta como Pular. O assento não é removido por inatividade.
@@ -368,6 +368,8 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
 
 Decisão nova entra no topo, com data e motivo.
 
+- **10/12/2026 — Festa de 10, 15 ou 20 min, com 15 min como padrão (antes 10, 12 ou 15, padrão 12).** Pedido do dono do projeto (`partyDurationsMs` em `rules.json`, ainda **(inicial)**). Simulação com 1.000 partidas por número de assentos e cada duração como padrão: resultados iguais com 10, 15 e 20 min, porque os bots terminam antes do relógio (o relógio para nas reuniões); a escolha só pesa com pessoas. No plano gratuito, a partida mais longa gasta mais cota (pior caso razoável: cerca de 85 partidas por dia com 15 min e 68 com 20 min, spec, seção 9). O teto de 90 partidas por dia não mudou: o uso esperado é de menos de 50 partidas por dia, e se a cota da Cloudflare acabar antes, o app mostra "servidor cheio" com a hora da volta (21:00 em Brasília) em vez de "sala não encontrada" ou de tentar reconectar para sempre.
+  Motivo: mais tempo para as tarefas e a conversa com pessoas; 20 min para grupos maiores ou mais calmos.
 - **10/12/2026 — Chat da reunião de 90 s para 60 s.** Pedido do dono do projeto depois do teste em aparelhos (`meeting.chatMs` em `rules.json`, ainda **(inicial)**). Simulação antes e depois (2.000 partidas por número de assentos, mesmas sementes): a vitória dos Moradores não muda além do ruído (de 5 a 12 assentos: 70/90/98/33/56/75/18/34% com 90 s e 68/90/98/34/57/74/18/35% com 60 s), nem o número de reuniões, sustos e travessuras. A duração mediana cai de 0,6 a 2 min (por exemplo, 8 assentos: de 8,9 para 7,8 min; 12 assentos: de 12,3 para 10,3 min), e de 6 a 8 assentos fica abaixo da meta de 8 min (ponto em aberto 26; `ci.knownGaps`). No plano gratuito, o pior caso razoável de uma sala acordada cai de cerca de 1.080 s para 1.020 s (spec, seção 9). A reunião inteira fica em cerca de 1 min 43 s (3 + 60 + 30 + 10 s).
   Motivo: 90 s de chat parecia longo na partida de teste; a votação continua com 30 s.
 - **10/12/2026 — "Jogar de novo" e "Sair" na tela final.** O anfitrião leva todos de volta ao lobby (mesmos assentos, nomes, opções e bots); cada pessoa pode sair. A mesa avisa que o anfitrião começa a revanche pelo celular. Cada nova partida conta de novo no teto diário de partidas do servidor.

@@ -26,7 +26,7 @@ describe('Como jogar', () => {
       'Traquinas: 1 com 5 a 7 jogadores; 2 com 8 a 10 jogadores; 3 com 11 a 12 jogadores.',
     )
     expect(text).toContain(`por ${r.meeting.chatMs / 1000} s`)
-    expect(text).toContain('10, 12 ou 15 minutos')
+    expect(text).toContain('10, 15 ou 20 minutos')
     expect(text).toContain('Sótão ↔ Porão')
     expect(text).toContain('válvulas no Sótão e na Garagem')
     expect(text).toContain('fusíveis no Porão')

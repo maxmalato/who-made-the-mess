@@ -246,7 +246,7 @@ Tudo que as regras marcam **(inicial)** vive em dados validados por schema, não
 interface RulesData {
   players: { min: 5; max: 12; minHumans: 3 }
   tricksterCountByPlayers: Record<number, 1 | 2 | 3>      // {5:1,6:1,7:1,8:2,9:2,10:2,11:3,12:3}
-  partyDurationsMs: { default: 720000; options: [600000, 720000, 900000] }
+  partyDurationsMs: { default: 900000; options: [600000, 900000, 1200000] }
   walkMs: 2000; secretPassageMs: 1000; startProtectionMs: 45000
   scare: { cooldownMs: 30000; afterMeetingCooldownMs: 20000 }
   bell: { usesPerSeat: 1 }
@@ -320,7 +320,7 @@ Simulação com bots (`simulateGame`, 20 partidas por tamanho, sementes fixas; o
 | 8 | 508 s (674 s) | 412 (601) | 6,1 |
 | 12 | 721 s (921 s) | 721 (1.016) | 5,0 |
 
-Os bots resolvem rápido e acabam a casa antes do relógio. Com pessoas, a conta usa o pior caso razoável: festa de 12 min (padrão) mais 2 reuniões de cerca de 2 min 13 s (3 + 90 + 30 + 10 s), mais 1 min de lobby acordado e 30 s no fim ≈ **18 min (cerca de 1.080 s) acordada**. Com o chat de 60 s (10/12/2026), cada reunião fica em cerca de 1 min 43 s (3 + 60 + 30 + 10 s) e a sala fica acordada cerca de 1.020 s (≈ 130 GB-s, ≈ 100 partidas por dia); as contas abaixo continuam com 1.080 s, o lado mais seguro, e o teto de 90 partidas por dia não muda.
+Os bots resolvem rápido e acabam a casa antes do relógio. Com pessoas, a conta usa o pior caso razoável: festa de 12 min (padrão) mais 2 reuniões de cerca de 2 min 13 s (3 + 90 + 30 + 10 s), mais 1 min de lobby acordado e 30 s no fim ≈ **18 min (cerca de 1.080 s) acordada**. Com o chat de 60 s (10/12/2026), cada reunião fica em cerca de 1 min 43 s (3 + 60 + 30 + 10 s) e a sala fica acordada cerca de 1.020 s (≈ 130 GB-s, ≈ 100 partidas por dia); as contas abaixo continuam com 1.080 s, o lado mais seguro, e o teto de 90 partidas por dia não muda. Com a festa padrão de 15 min (10/12/2026), o pior caso razoável sobe para cerca de 1.200 s (≈ 153 GB-s, ≈ 85 partidas por dia), e com 20 min para cerca de 1.500 s (≈ 68 por dia). O teto de 90 ficou como está por decisão do dono do projeto (uso esperado abaixo de 50 partidas por dia); se a cota da Cloudflare acabar antes, o app avisa "servidor cheio" (seção 8).
 
 CPU por passo do motor no Node (máquina de desenvolvimento, 12 assentos, 10 partidas, 11.597 passos, incluindo a decisão dos bots): mediana 0,10 ms, p99 1,5 ms, **máximo 13,9 ms** (gerar um puzzle difícil ao abrir a estação). Montar as 13 visões de um passo: mediana 0,05 ms, máximo 2,5 ms.
 

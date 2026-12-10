@@ -14,8 +14,8 @@
     "12": 3
   },
   "partyDurationsMs": {
-    "default": 720000,
-    "options": [600000, 720000, 900000]
+    "default": 900000,
+    "options": [600000, 900000, 1200000]
   },
   "walkMs": 2000,
   "secretPassageMs": 1000,
