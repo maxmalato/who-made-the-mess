@@ -207,6 +207,32 @@ describe('sala só com celulares', () => {
     await host.waitClosed()
   })
 
+  it('depois do fim: o anfitrião leva todos de volta ao lobby e quem quiser sai', async () => {
+    const { code, host, b, c } = await startedPhones()
+    // Faz o relógio da festa zerar (o motor aplica o prazo vencido).
+    await internals(code, async (r) => {
+      r.core?.tick(Date.now() + 20 * 60_000)
+      await r.afterChange()
+    })
+    for (const p of [host, b, c]) await p.next('lobby', (m) => m.lobby.phase === 'finished')
+    const over = await host.next('state', (m) => (m.view as SeatView).result !== null)
+    expect((over.view as SeatView).result?.reason).toBe('clock')
+    b.send({ t: 'lobby', cmd: { type: 'play-again' } })
+    expect((await b.next('rejected')).reason).toBe('not-host')
+    c.send({ t: 'lobby', cmd: { type: 'leave' } })
+    await c.waitClosed()
+    host.send({ t: 'lobby', cmd: { type: 'play-again' } })
+    const back = await b.next('lobby', (m) => m.lobby.phase === 'lobby')
+    expect(back.lobby.seats.map((s) => s.nickname).slice(0, 2)).toEqual(['Ana', 'Bruno'])
+    expect(back.lobby.seats).toHaveLength(4)
+    // Uma pessoa nova pode entrar de novo, e a revanche começa com novos papéis.
+    await TestClient.player(code, null, 'Diego')
+    await host.next('lobby', (m) => m.lobby.canStart)
+    host.send({ t: 'lobby', cmd: { type: 'start' } })
+    const again = await b.next('state', (m) => (m.view as SeatView).result === null)
+    expect((again.view as SeatView).me.seat).toBe('s2')
+  })
+
   it('limite de mensagens: avisa e depois fecha', async () => {
     const { code, token } = await createRoom('phones')
     const host = await TestClient.join(code, token)

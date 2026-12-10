@@ -535,4 +535,7 @@ export const ptBR = {
   'reject.name-blocked': 'Esse nome não pode.',
   'reject.name-taken': 'Esse nome já está na sala.',
   'reject.unknown': 'Não deu certo.',
+  'end.playAgain': 'Jogar de novo',
+  'end.waitHost': 'O anfitrião pode começar outra partida. Você continua na sala.',
+  'table.playAgain': 'Para jogar de novo, o anfitrião toca em "Jogar de novo" no celular.',
 }

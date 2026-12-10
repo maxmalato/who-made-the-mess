@@ -673,7 +673,7 @@ export const FIXTURES: Fixture[] = [
     isNew: true,
     make: () => {
       const s = base().at(gameData.rules.partyDurationsMs.default + 1000)
-      return { kind: 'table', conn: s.conn('table') }
+      return { kind: 'table', conn: s.conn('table'), code: 'K7P4QX' }
     },
   },
 ]

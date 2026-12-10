@@ -220,7 +220,7 @@ Só **Traquinas vivos** usam travessuras. Todos os valores são **(inicial)**.
 - **Moradores vencem** quando a casa chega a 100% dos pontos **ou** quando todos os Traquinas foram eliminados.
 - **Traquinas vencem** quando o número de Traquinas vivos é **maior ou igual** ao de Moradores vivos, **ou** uma Pane não é consertada a tempo, **ou** o relógio da festa zera com a casa abaixo de 100%.
 - **Ordem de precedência (decidida em 09/12/2026):** (1) num mesmo instante, os prazos vencidos são aplicados antes de qualquer ação; (2) os prazos são aplicados um de cada vez, em ordem de tempo (no mesmo ms, a Pane antes do relógio da festa), e a vitória é conferida depois de cada um; (3) dentro da conferência, a ordem é: todos os Traquinas eliminados, casa 100%, igualdade, Pane, relógio. Se as condições dos dois lados valessem juntas, venceriam os Moradores (não deve acontecer; há teste de propriedade).
-- A tela final mostra os papéis de todos, os pontos, as eliminações e o que cada um fez (linha do tempo simples). **Revanche:** mesma sala, novos papéis e sorteios.
+- A tela final mostra os papéis de todos, os pontos, as eliminações e o que cada um fez (linha do tempo simples). **Revanche ("Jogar de novo", decidido em 10/12/2026):** na tela final, o anfitrião leva todos de volta ao lobby da mesma sala, com os mesmos assentos, nomes, opções e bots; quem tinha um bot jogando no lugar volta como fora do ar. Cada pessoa pode **sair da sala** na tela final. No lobby, o anfitrião pode mudar as opções, e gente nova pode entrar. A partida nova tem novos papéis e sorteios.
 
 ## 11. Papéis especiais (v1)
 
@@ -367,6 +367,8 @@ Se uma meta falhar, a calibração mexe **nos dados** (pontos, descansos, duraç
 
 Decisão nova entra no topo, com data e motivo.
 
+- **10/12/2026 — "Jogar de novo" e "Sair" na tela final.** O anfitrião leva todos de volta ao lobby (mesmos assentos, nomes, opções e bots); cada pessoa pode sair. A mesa avisa que o anfitrião começa a revanche pelo celular. Cada nova partida conta de novo no teto diário de partidas do servidor.
+  Motivo: no teste em aparelhos, a partida acabava e nada acontecia; a revanche já estava prevista (seção 10), mas sem botão.
 - **10/12/2026 — Nome digitado no lobby, no lugar do apelido sorteado.** Pedido do dono do projeto depois do primeiro teste em aparelhos: cada pessoa digita o nome ou apelido (3 a 10 caracteres, inicial, em `room.json`), sem nome vazio, sem repetir na sala e sem palavrão ou palavra nojenta (lista em `blocked-words.json`, melhor esforço). O botão "Trocar" do apelido sorteado saiu; os bots continuam com apelido de listas. Substitui a regra "apelido montado por listas, sem texto livre fora do chat". Risco aceito: o nome pode ser o nome real de uma criança (dado pessoal); mitigação: some com a sala, nunca vai para logs, e o texto do campo sugere apelido. Revisão jurídica antes da publicação (seção 18, item 9).
   Motivo: em grupo, nomes conhecidos deixam a dedução e a conversa mais fáceis do que apelidos sorteados.
 - **10/12/2026 — Alvo de Smart TV e endereço curto (Etapa 7).**

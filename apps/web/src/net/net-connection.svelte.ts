@@ -77,7 +77,7 @@ export class NetConnection extends Connection {
     this.ws = null
   }
 
-  /** Sair da sala no lobby: libera o assento e esquece o token. */
+  /** Sair da sala (no lobby ou depois do fim): libera o assento e esquece o token. */
   leave(): void {
     this.lobbyCommand({ type: 'leave' })
     forgetToken(this.code, this.role)
@@ -129,6 +129,8 @@ export class NetConnection extends Connection {
         this.tries = 0
         return
       case 'lobby':
+        // Voltou ao lobby depois do fim (jogar de novo): a partida anterior some das telas.
+        if (msg.lobby.phase === 'lobby' && this.update !== null) this.clearGame()
         this.lobby = msg.lobby
         return
       case 'state':

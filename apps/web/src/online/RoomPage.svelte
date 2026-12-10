@@ -127,8 +127,27 @@
 {:else if role === 'table'}
   <div class="table"><TableScreen {conn} {tx} {code} /></div>
 {:else}
-  <div class="phone"><PhoneScreen {conn} {tx} haptics /></div>
+  <div class="phone">
+    <PhoneScreen
+      {conn}
+      {tx}
+      haptics
+      endActions={lobby.phase === 'finished' ? endActions : undefined}
+    />
+  </div>
 {/if}
+
+<!-- Fim da partida: o anfitrião leva todos de volta ao lobby; cada um pode sair. -->
+{#snippet endActions()}
+  {#if isHost}
+    <button class="btn btn-primary btn-block" onclick={() => command({ type: 'play-again' })}>
+      {tx.t('end.playAgain')}
+    </button>
+  {:else}
+    <p class="end-wait" aria-live="polite">{tx.t('end.waitHost')}</p>
+  {/if}
+  <button class="btn btn-ghost btn-block end-leave" onclick={leave}>{tx.t('lobby.leave')}</button>
+{/snippet}
 
 <style>
   .notice {
@@ -166,6 +185,14 @@
   .phone-lobby {
     max-width: 520px;
     margin: 0 auto;
+  }
+  .end-wait {
+    margin: 0;
+    color: var(--accent-2);
+    text-align: center;
+  }
+  .end-leave {
+    margin-top: 12px;
   }
   .tip {
     margin: 0 16px 24px;

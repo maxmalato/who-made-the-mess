@@ -37,6 +37,7 @@
         <span class="app">{tx.t('appName')}</span>
       </header>
       <GameOverCard {view} {tx} big />
+      {#if code}<p class="again">{tx.t('table.playAgain')}</p>{/if}
     </div>
   {:else if view.meeting}
     <TableMeeting {view} meeting={view.meeting} {now} {tx} />
@@ -141,5 +142,12 @@
     height: 100%;
     padding: 28px 40px;
     overflow: hidden;
+  }
+  .again {
+    margin: 10px 0 0;
+    color: var(--accent-2);
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-align: center;
   }
 </style>

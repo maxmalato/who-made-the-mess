@@ -73,8 +73,13 @@ export type LobbyCommand =
   /** Nome digitado pela pessoa. A forma vem aqui; o conteúdo, o servidor confere. */
   | { type: 'set-name'; name: string }
   | { type: 'start' }
-  /** Sair da sala no lobby (libera o assento). Na partida, o assento nunca é removido. */
+  /**
+   * Sair da sala no lobby ou depois do fim (libera o assento). Durante a partida, o assento
+   * nunca é removido.
+   */
   | { type: 'leave' }
+  /** Depois do fim: o anfitrião leva todos de volta ao lobby, com os mesmos assentos. */
+  | { type: 'play-again' }
 
 export type ClientMessage =
   /** Primeira mensagem. `token: null` = entrar como pessoa nova (só no lobby). */
@@ -133,6 +138,7 @@ function parseLobbyCommand(raw: unknown): LobbyCommand | null {
     case 'add-bot':
     case 'start':
     case 'leave':
+    case 'play-again':
       return { type: raw.type }
     default:
       return null

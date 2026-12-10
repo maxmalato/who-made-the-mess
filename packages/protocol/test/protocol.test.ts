@@ -44,6 +44,10 @@ describe('mensagens do cliente', () => {
       t: 'lobby',
       cmd: { type: 'set-name', name: 'Ana' },
     })
+    expect(parse({ t: 'lobby', cmd: { type: 'play-again' } })).toEqual({
+      t: 'lobby',
+      cmd: { type: 'play-again' },
+    })
     expect(parse({ t: 'action', action: { type: 'ring-bell' } })?.t).toBe('action')
     expect(parse({ t: 'resync' })).toEqual({ t: 'resync' })
   })

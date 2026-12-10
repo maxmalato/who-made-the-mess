@@ -219,6 +219,70 @@ describe('partida', () => {
   })
 })
 
+describe('depois do fim (jogar de novo e sair)', () => {
+  /** Sala começada em que `b` caiu e um bot assumiu; a partida acaba no prazo. */
+  function finished() {
+    const s = started()
+    s.r.connect(s.a)
+    s.r.connect(s.b)
+    s.r.disconnect(s.b, 2000)
+    for (let t = 1000; t <= 62_000; t += 500) s.r.tick(t)
+    expect(s.r.data.phase).toBe('finished')
+    expect(s.r.data.seats.find((x) => x.id === s.b)?.presence).toBe('bot')
+    s.r.drain()
+    return s
+  }
+
+  it('só o anfitrião leva todos de volta ao lobby, com os mesmos assentos e opções', () => {
+    const { r, a, b } = finished()
+    r.lobby(a, { type: 'set-options', options: { durationMs: 30_000 } }, 63_000)
+    expect(r.lobby(b, { type: 'play-again' }, 63_000)).toEqual({ ok: false, reason: 'not-host' })
+    expect(r.lobby('table', { type: 'play-again' }, 63_000)).toEqual({
+      ok: false,
+      reason: 'not-seat',
+    })
+    expect(r.lobby(a, { type: 'start' }, 63_000)).toEqual({ ok: false, reason: 'wrong-phase' })
+    expect(r.lobby(a, { type: 'play-again' }, 63_000)).toEqual({ ok: true })
+    const out = r.drain()
+    expect(out.lobbyChanged).toBe(true)
+    expect(out.persistNow).toBe(true)
+    expect(r.data.phase).toBe('lobby')
+    expect(r.data.game).toBeNull()
+    expect(r.data.bots).toEqual({})
+    expect(r.data.seats.map((x) => x.nickname)).toEqual(['Ana', 'Bruno', expect.any(String)])
+    // Quem estava com bot no lugar volta como fora do ar; ao reconectar, joga de novo.
+    expect(r.seat(b)?.presence).toBe('away')
+    expect(r.lobbyFor(a).phase).toBe('lobby')
+    expect(r.viewFor(a, [])).toBeNull()
+    // Nova partida: ninguém novo pode ter entrado durante a partida, mas agora pode.
+    expect(r.join('hash-c').ok).toBe(true)
+    r.lobby('s4', { type: 'set-name', name: 'Carla' }, 63_000)
+    expect(r.lobby(a, { type: 'start' }, 64_000)).toEqual({ ok: true })
+    expect(r.data.phase).toBe('playing')
+    expect(r.data.game?.seats).toEqual(['s1', 's2', 's3', 's4'])
+  })
+
+  it('cada um pode sair depois do fim; o anfitrião passa adiante', () => {
+    const { r, a, b } = finished()
+    expect(r.lobby(b, { type: 'leave' }, 63_000)).toEqual({ ok: true })
+    expect(r.resume('hash-b')).toBeNull()
+    expect(r.lobby(a, { type: 'leave' }, 63_000)).toEqual({ ok: true })
+    expect(r.data.hostSeat).toBeNull()
+    expect(r.data.seats.map((x) => x.kind)).toEqual(['bot'])
+  })
+
+  it('jogar de novo só vale depois do fim', () => {
+    const { r, a } = started()
+    expect(r.lobby(a, { type: 'play-again' }, 2000)).toEqual({ ok: false, reason: 'wrong-phase' })
+    const fresh = room()
+    joinNamed(fresh, 'h1', 'Ana')
+    expect(fresh.lobby('s1', { type: 'play-again' }, 0)).toEqual({
+      ok: false,
+      reason: 'wrong-phase',
+    })
+  })
+})
+
 describe('desconexão (spec, seção 10)', () => {
   it('fora do ar → bot assume depois de 20 s → a pessoa volta e retoma', () => {
     const { r, a } = started()

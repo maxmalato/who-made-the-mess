@@ -522,4 +522,7 @@ export const en: Messages = {
   'reject.name-blocked': 'That name is not allowed.',
   'reject.name-taken': 'That name is already in the room.',
   'reject.unknown': 'That did not work.',
+  'end.playAgain': 'Play again',
+  'end.waitHost': 'The host can start another game. You stay in the room.',
+  'table.playAgain': 'To play again, the host taps "Play again" on their phone.',
 }

@@ -2,6 +2,7 @@
   // Celular de uma pessoa (spec, seção 11): só desenha a própria SeatView e envia ações.
   // Nunca calcula regra; recusas do motor aparecem como aviso. Opção A: 3 abas no rodapé
   // (Sala · Tarefas · Casa) e alerta fixo no topo.
+  import type { Snippet } from 'svelte'
   import { gameData } from '@who-made-the-mess/content'
   import type { SeatView } from '@who-made-the-mess/engine'
   import { ticker, type Connection } from '../../game/connection.svelte.ts'
@@ -31,6 +32,8 @@
     initialTab?: 'room' | 'tasks' | 'house'
     /** Começa com a tela de espiar aberta (galeria de telas). */
     initialPeek?: boolean
+    /** Botões embaixo da tela final (jogar de novo, sair), quando a sala é online. */
+    endActions?: Snippet | undefined
   }
   let {
     conn,
@@ -39,6 +42,7 @@
     skipReveal = false,
     initialTab = 'room',
     initialPeek = false,
+    endActions,
   }: Props = $props()
 
   const TAB_KEY = { room: 'ui.tabRoom', tasks: 'ui.tabTasks', house: 'ui.tabHouse' } as const
@@ -121,6 +125,7 @@
     {:else if screen === 'over'}
       <div class="scroll">
         <GameOverCard {view} {tx} mySide={view.me.side} />
+        {#if endActions}<div class="end">{@render endActions()}</div>{/if}
       </div>
     {:else if screen === 'meeting'}
       <MeetingScreen {view} {now} {tx} {conn} settings={update.settings} />
@@ -198,6 +203,9 @@
     min-height: 0;
     overflow-y: auto;
     padding: 8px 16px 16px;
+  }
+  .end {
+    margin-top: 16px;
   }
   .tabs {
     display: flex;

@@ -99,6 +99,15 @@ export abstract class Connection {
     this.roomLog = [...entries.reverse(), ...this.roomLog].slice(0, LOG_SIZE)
   }
 
+  /** A sala voltou ao lobby (jogar de novo): esquece a partida que acabou. */
+  clearGame(): void {
+    this.update = null
+    this.log = []
+    this.roomLog = []
+    this.reject = null
+    this.room = null
+  }
+
   rejected(reason: RejectReason | string): void {
     this.reject = { reason, real: performance.now() }
   }

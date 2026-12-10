@@ -251,10 +251,12 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
   ): { ok: true } | { ok: false; reason: LobbyError } {
     const d = this.data
     now = this.clock(now)
-    if (d.phase !== 'lobby') return { ok: false, reason: 'wrong-phase' }
+    if (d.phase === 'playing') return { ok: false, reason: 'wrong-phase' }
     if (viewer === 'table') return { ok: false, reason: 'not-seat' }
     const me = this.seat(viewer)
     if (!me) return { ok: false, reason: 'not-seat' }
+    if (d.phase === 'finished') return this.afterGame(me, cmd, now)
+    if (cmd.type === 'play-again') return { ok: false, reason: 'wrong-phase' }
     if (cmd.type === 'set-name') {
       const taken = d.seats
         .filter((s) => s.id !== me.id && s.nickname !== '')
@@ -296,6 +298,39 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
       }
     }
     this.touchLobby()
+    return { ok: true }
+  }
+
+  /**
+   * Depois do fim: cada um pode sair, e o anfitrião leva todos de volta ao lobby (regras,
+   * seção 10: revanche na mesma sala, com novos papéis e sorteios). As opções e os bots
+   * continuam; quem estava com bot no lugar volta como fora do ar.
+   */
+  private afterGame(
+    me: SeatRecord,
+    cmd: LobbyCommand,
+    now: number,
+  ): { ok: true } | { ok: false; reason: LobbyError } {
+    const d = this.data
+    if (cmd.type === 'leave') {
+      this.removeSeat(me.id)
+      this.touchLobby()
+      return { ok: true }
+    }
+    if (cmd.type !== 'play-again') return { ok: false, reason: 'wrong-phase' }
+    if (d.hostSeat !== me.id) return { ok: false, reason: 'not-host' }
+    d.phase = 'lobby'
+    d.game = null
+    d.finishedAt = null
+    d.bots = {}
+    for (const s of d.seats) {
+      if (s.kind === 'human' && s.presence === 'bot') {
+        s.presence = 'away'
+        s.awaySince = now
+      }
+    }
+    this.outbox.lobbyChanged = true
+    this.outbox.persistNow = true
     return { ok: true }
   }
 

@@ -30,7 +30,9 @@ async function ringBell(page: Page): Promise<void> {
   }).toPass({ timeout: 70_000, intervals: [3000] })
 }
 
-test('só celulares: criar, entrar, lobby, jogar até o fim; nada vaza', async ({ browser }) => {
+test('só celulares: criar, entrar, lobby, jogar até o fim, de novo; nada vaza', async ({
+  browser,
+}) => {
   test.setTimeout(300_000)
   const host = await openDevice(browser, 'phone')
   await host.page.goto('/')
@@ -112,6 +114,24 @@ test('só celulares: criar, entrar, lobby, jogar até o fim; nada vaza', async (
   for (const d of all) {
     await expect(d.page.getByText(pt('winner.resident'))).toBeVisible({ timeout: 30_000 })
   }
+
+  // Fim: um convidado sai; o anfitrião leva os outros de volta ao lobby (mesmos nomes) e a
+  // revanche começa com um bot no lugar de quem saiu.
+  const leaving = guests[3] as Device
+  const staying = all.filter((d) => d !== leaving)
+  await expect(leaving.page.getByText(pt('end.waitHost'))).toBeVisible()
+  await expectNoAxe(host.page)
+  await leaving.page.getByRole('button', { name: pt('lobby.leave') }).click()
+  await expect(leaving.page.getByRole('button', { name: pt('home.createPhone') })).toBeVisible()
+  await host.page.getByRole('button', { name: pt('end.playAgain') }).click()
+  const inRoom = pt('lobby.players').replace('{n}', '4').replace('{max}', '12')
+  for (const d of staying) await expect(d.page.getByText(inRoom)).toBeVisible()
+  await expect(host.page.locator('.you .nick')).toHaveText('Ana')
+  await expect((guests[0] as Device).page.locator('.you .nick')).toHaveText('Bruno')
+  await host.page.getByRole('button', { name: pt('lobby.addBot') }).click()
+  await host.page.getByRole('button', { name: pt('lobby.start') }).click()
+  for (const d of staying) await seeRole(d.page)
+
   for (const d of all) {
     expect(checkFrames(d)).toBeGreaterThan(3)
     expect(d.errors).toEqual([])
