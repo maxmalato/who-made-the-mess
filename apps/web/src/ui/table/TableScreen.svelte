@@ -1,17 +1,20 @@
 <script lang="ts">
-  // Mesa (TV opcional; mockups 03 e 04): SÓ a TableView pública. Nunca mostra posições,
+  // Mesa (TV opcional; mockups 18 e 04): SÓ a TableView pública. Nunca mostra posições,
   // papéis (antes do fim) nem tarefas. Texto legível a 3 m na base 1280 × 720.
+  // Partida: à esquerda a casa, o relógio e os avisos; no centro as travessuras (espaço fixo) e
+  // o mapa da casa (sem pessoas); à direita quem está na partida.
   import { gameData } from '@who-made-the-mess/content'
   import type { TableView } from '@who-made-the-mess/engine'
   import type { Connection } from '../../game/connection.svelte.ts'
   import { partyClockText, partyRemaining, type Text } from '../../game/text.ts'
-  import AlarmBanner from '../pieces/AlarmBanner.svelte'
   import GameOverCard from '../pieces/GameOverCard.svelte'
   import HouseBar from '../pieces/HouseBar.svelte'
   import NoticeFeed from '../pieces/NoticeFeed.svelte'
-  import Roster from '../pieces/Roster.svelte'
   import Stage from '../pieces/Stage.svelte'
+  import TableAlarms from './TableAlarms.svelte'
+  import TableMap from './TableMap.svelte'
   import TableMeeting from './TableMeeting.svelte'
+  import TableRoster from './TableRoster.svelte'
   import symbol from '../../lib/symbol-nobg.svg'
 
   interface Props {
@@ -45,7 +48,7 @@
     <div class="game">
       <aside class="left">
         <header class="brand">
-          <img src={symbol} alt="" width="48" height="48" />
+          <img src={symbol} alt="" width="46" height="46" />
           <span class="app">{tx.t('appName')}</span>
           {#if code}<span class="code" aria-label={tx.tf('table.codeLabel', { code })}>
               {code}
@@ -56,14 +59,14 @@
           <p class="muted">{tx.t('table.partyIn')}</p>
           <p class="big" role="timer">{partyClockText(partyRemaining(view, now))}</p>
         </section>
-        <p class="card info">{tx.t('table.noPositions')}</p>
+        <div class="notices"><NoticeFeed {view} {tx} big limit={5} /></div>
       </aside>
       <main class="mid">
-        <AlarmBanner alarms={view.alarms} {now} {tx} map={gameData.map} big />
-        <Roster {view} {tx} big status />
+        <TableAlarms alarms={view.alarms} {now} {tx} map={gameData.map} />
+        <TableMap alarms={view.alarms} {tx} map={gameData.map} />
       </main>
       <aside class="right">
-        <NoticeFeed {view} {tx} big limit={7} />
+        <TableRoster {view} {tx} />
       </aside>
     </div>
   {/if}
@@ -83,60 +86,80 @@
     padding: 28px;
   }
   .left {
-    width: 340px;
+    display: flex;
+    flex-direction: column;
+    width: 300px;
     margin-right: 20px;
   }
   .mid {
-    flex: 1;
+    width: 504px;
     margin-right: 20px;
   }
   .right {
-    width: 300px;
-  }
-  .right :global(.feed) {
-    height: 100%;
+    width: 380px;
   }
   .brand {
     display: flex;
     align-items: center;
-    margin-bottom: 16px;
+    min-height: 60px;
+    margin-bottom: 12px;
+  }
+  .brand img {
+    flex: none;
   }
   .app {
-    margin-left: 10px;
+    margin-left: 8px;
     color: var(--yellow);
     font-family: var(--font-title);
-    font-size: 1.7rem;
+    font-size: 24px;
     font-weight: 700;
+    line-height: 1.05;
+  }
+  .game .app {
+    width: 130px;
+  }
+  .over .app {
+    margin-left: 10px;
+    font-size: 1.7rem;
   }
   .code {
     margin-left: auto;
     color: var(--text-3);
     font-family: var(--font-title);
-    font-size: 1.5rem;
-    letter-spacing: 0.15em;
+    font-size: 26px;
+    letter-spacing: 0.14em;
   }
   .left :global(.house) {
-    margin-bottom: 16px;
+    margin-bottom: 12px;
+    padding: 14px 20px 16px;
   }
   .clock {
-    margin-bottom: 16px;
+    margin-bottom: 12px;
+    padding: 12px 20px 10px;
   }
   .clock p {
     margin: 0;
   }
   .clock .muted {
-    font-size: 1.4rem;
+    font-size: 22px;
+    font-weight: 700;
   }
   .big {
     font-family: var(--font-title);
-    font-size: 4.4rem;
-    font-weight: 800;
+    font-size: 60px;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
-    line-height: 1.1;
+    line-height: 1.05;
   }
-  .info {
-    margin: 0;
-    font-size: 1.35rem;
+  .notices {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .notices :global(.feed) {
+    flex: 1;
+    min-height: 0;
   }
   .over {
     height: 100%;

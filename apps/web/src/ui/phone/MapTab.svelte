@@ -7,7 +7,18 @@
   import { gameData } from '@who-made-the-mess/content'
   import type { RoomId, SeatView } from '@who-made-the-mess/engine'
   import type { Text } from '../../game/text.ts'
-  import { houseMap, type MapLink, type MapRoom } from '../../lib/house-map.ts'
+  import {
+    cellX,
+    cellY,
+    doorRect,
+    houseMap,
+    nameLines,
+    passagePath,
+    type MapGeometry,
+    type MapLink,
+    type MapRoom,
+    type Rect,
+  } from '../../lib/house-map.ts'
 
   interface Props {
     view: SeatView
@@ -17,67 +28,30 @@
   const uid = $props.id()
 
   // Medidas do desenho (unidades do viewBox).
-  const SIDE = 18 // margem dos lados, para as passagens secretas
-  const TOP = 4
-  const W = 78
-  const H = 92
-  const GAP = 15
+  const G: MapGeometry = { side: 18, top: 4, w: 78, h: 92, gap: 15 }
   const m = $derived(houseMap(view, gameData.map))
-  const width = $derived(SIDE * 2 + m.cols * W + (m.cols - 1) * GAP)
-  const height = $derived(TOP * 2 + m.rows * H + (m.rows - 1) * GAP)
+  const width = $derived(G.side * 2 + m.cols * G.w + (m.cols - 1) * G.gap)
+  const height = $derived(G.top * 2 + m.rows * G.h + (m.rows - 1) * G.gap)
   const byId = $derived(new Map(m.rooms.map((r) => [r.id, r])))
-  const x = (r: MapRoom): number => SIDE + r.col * (W + GAP)
-  const y = (r: MapRoom): number => TOP + r.row * (H + GAP)
+  const x = (r: MapRoom): number => cellX(G, r)
+  const y = (r: MapRoom): number => cellY(G, r)
+  const W = G.w
+  const H = G.h
   const points = gameData.rules.points
 
-  /** Quebra o nome em até 2 linhas (o SVG não quebra texto sozinho). */
-  function lines(name: string): string[] {
-    const words = name.split(' ')
-    if (words.length === 1 || name.length <= 10) return [name]
-    let best = [name]
-    let bestLong = Infinity
-    for (let i = 1; i < words.length; i++) {
-      const parts = [words.slice(0, i).join(' '), words.slice(i).join(' ')]
-      const long = Math.max(parts[0]?.length ?? 0, parts[1]?.length ?? 0)
-      if (long < bestLong) {
-        best = parts
-        bestLong = long
-      }
-    }
-    return best
-  }
+  const lines = (name: string): string[] => nameLines(name, 10)
   const nameSize = (line: string): number => (line.length > 10 ? 10.5 : 12)
 
-  /** Porta: um retângulo no vão entre duas salas vizinhas. */
-  function door(d: MapLink): { x: number; y: number; w: number; h: number } | null {
+  function door(d: MapLink): Rect | null {
     const a = byId.get(d.a)
     const b = byId.get(d.b)
-    if (!a || !b) return null
-    if (a.row === b.row && Math.abs(a.col - b.col) === 1) {
-      const left = a.col < b.col ? a : b
-      return { x: x(left) + W, y: y(left) + H / 2 - 9, w: GAP, h: 18 }
-    }
-    if (a.col === b.col && Math.abs(a.row - b.row) === 1) {
-      const up = a.row < b.row ? a : b
-      return { x: x(up) + W / 2 - 9, y: y(up) + H, w: 18, h: GAP }
-    }
-    return null
+    return a && b ? doorRect(G, a, b, 18) : null
   }
 
-  /** Passagem secreta: curva por fora da casa (salas na mesma coluna) ou linha reta. */
   function passage(p: MapLink): string {
     const a = byId.get(p.a)
     const b = byId.get(p.b)
-    if (!a || !b) return ''
-    if (a.col === b.col) {
-      const left = a.col === 0
-      const sx = left ? x(a) : x(a) + W
-      const out = left ? sx - SIDE + 3 : sx + SIDE - 3
-      const ay = y(a) + H / 2
-      const by = y(b) + H / 2
-      return `M ${sx} ${ay} C ${out} ${ay}, ${out} ${by}, ${sx} ${by}`
-    }
-    return `M ${x(a) + W / 2} ${y(a) + H / 2} L ${x(b) + W / 2} ${y(b) + H / 2}`
+    return a && b ? passagePath(G, a, b, 3) : ''
   }
 
   const name = (id: RoomId): string => tx.room(id)

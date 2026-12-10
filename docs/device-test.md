@@ -38,6 +38,7 @@ Anote o modelo e o ano de cada aparelho e, se der, a versão do navegador. Na TV
 - [ ] O **QR** é lido pela câmera de um celular a 2 ou 3 m.
 - [ ] Nenhuma parte da tela fica cortada nas bordas (algumas TVs cortam as bordas: "overscan").
 - [ ] Durante a partida: relógio, barra "Casa arrumada", alarmes (Apagão, Pane) e avisos legíveis de 3 m. A mesa **nunca** mostra onde cada pessoa está.
+- [ ] Mapa da casa na mesa: salas, níveis, portas e passagens secretas legíveis de 3 m; na Pane (Sótão e Garagem) e no Apagão (Porão), a sala do conserto aparece em destaque. Os avisos da casa nunca aparecem cortados embaixo.
 - [ ] Reunião, votação, resultado e fim aparecem e são legíveis.
 - [ ] Depois de 10 a 15 minutos sem tocar no controle, a TV **não** apaga nem escurece. Se apagar: anote o modelo; a dica do lobby manda desligar a proteção de tela.
 - [ ] Desligue a Wi-Fi da TV por uns segundos: os celulares avisam "A mesa saiu do ar. A partida continua nos celulares." e a partida continua; ao voltar, a mesa retoma sozinha.

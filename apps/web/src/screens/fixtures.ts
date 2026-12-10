@@ -666,6 +666,31 @@ export const FIXTURES: Fixture[] = [
     },
   },
   {
+    id: 'table-calm',
+    group: 'table',
+    title: 'Mesa: sem travessura, histórico longo e apelidos de bot',
+    isNew: true,
+    make: () => {
+      const s = tableHistory()
+      return { kind: 'table', conn: s.conn('table'), code: 'K7P4QX' }
+    },
+  },
+  {
+    id: 'table-pranks',
+    group: 'table',
+    title: 'Mesa: três travessuras ao mesmo tempo',
+    isNew: true,
+    make: () => {
+      const s = tableHistory()
+      // Cada travessura por um Traquinas (as do histórico ainda estão em descanso).
+      s.do(s.seat('trickster', 0), { type: 'prank', prank: 'breakdown' }).wait(4000)
+      s.do(s.seat('trickster', 1), { type: 'prank', prank: 'blackout' }).wait(4000)
+      s.do(s.seat('trickster', 2), { type: 'prank', prank: 'doorLock', door: ['hall', 'kitchen'] })
+      s.wait(2000)
+      return { kind: 'table', conn: s.conn('table'), code: 'K7P4QX' }
+    },
+  },
+  {
     id: 'table-chat',
     group: 'table',
     title: 'Mesa: reunião (chat)',
@@ -701,6 +726,38 @@ export const FIXTURES: Fixture[] = [
     },
   },
 ]
+
+/**
+ * Mesa com 12 pessoas, apelidos de bot longos e um histórico de avisos maior que o cartão:
+ * Apagão, sombra achada (aviso longo), Morador votado e Porta trancada. Na mesa, o 5º aviso
+ * não cabe inteiro e some.
+ */
+function tableHistory(): Scene {
+  const s = new Scene({ seats: 12 }).at(AFTER_PROTECTION)
+  const t = s.seat('trickster')
+  const victim = s.seat('resident', 0)
+  const finder = s.seat('resident', 1)
+  // Apelidos de bot longos (até 20 letras), um deles em quem acha a sombra (aviso longo).
+  s.edit((st) => {
+    const rename = (seat: SeatId, name: string): void => {
+      const c = st.config.seats.find((x) => x.id === seat)
+      if (c) c.nickname = name
+    }
+    rename(finder, 'Tartaruga Sorridente')
+    rename(s.seat('resident', 5), 'Camaleão Corajoso')
+    rename(s.seat('resident', 7), 'Coruja Atenta')
+  })
+  s.do(t, { type: 'prank', prank: 'blackout' })
+  s.wait(gameData.rules.pranks.blackout.durationMs + 1000)
+  s.place(t, 'basement').place(victim, 'basement').do(t, { type: 'scare', target: victim })
+  s.place(t, 'kitchen').place(finder, 'basement')
+  s.do(finder, { type: 'report-finding', victim })
+  voteAll(toVote(s.wait(gameData.rules.meeting.openingMs + 10)), s.seat('resident', 4))
+  s.wait(gameData.rules.meeting.resultMs + 1000)
+  s.do(t, { type: 'prank', prank: 'doorLock', door: ['hall', 'kitchen'] })
+  s.wait(gameData.rules.pranks.doorLock.durationMs + 1000)
+  return s
+}
 
 /** Um Morador que não é o primeiro (para ser votado sem acabar a partida). */
 function s0Resident(s: Scene): SeatId {

@@ -167,7 +167,7 @@ interface PublicView {
   meeting: PublicMeeting | null              // fase, prazo, totais de votos, resultado
   result: GameState['result']
 }
-interface TableView extends PublicView {}     // sem posições, sem papéis
+interface TableView extends PublicView {}     // sem posições, sem papéis (o mapa da mesa usa só o mapa fixo e os alarmes)
 interface SeatView extends PublicView {
   me: { seat: SeatId; side: Side; special: SpecialRole | null; partners: SeatId[] /* só Traquinas */; alive: boolean }
   room: { id: RoomId; level: Level; people: PersonInRoom[] /* nomes ou 'someone' no Apagão */; doors: DoorView[]; stations: StationView[]; finding: { victim: SeatId } | null }

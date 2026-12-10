@@ -70,3 +70,33 @@ test('telas da mesa: nenhum texto menor que 18 px', async ({ page }) => {
   }
   expect(small).toEqual([])
 })
+
+// Avisos da casa na mesa (pedido do dono do projeto, 10/12/2026): no máximo 5, e só os que
+// cabem inteiros no cartão. Nenhum aviso visível pode passar da borda de baixo.
+test('mesa: avisos da casa sem aviso cortado', async ({ page }) => {
+  const ids = (await screenIds(page)).filter((id) => id.startsWith('table'))
+  const cut: string[] = []
+  for (const id of ids) {
+    for (const locale of ['pt-BR', 'en']) {
+      await page.goto(`/#/screens/${id}/${locale}/phone`)
+      const canvas = page.locator(`main.view[data-screen="${id}"] .canvas`)
+      await expect(canvas).toBeVisible()
+      const feed = canvas.locator('.feed.big')
+      if ((await feed.count()) === 0) continue
+      const found = await feed.evaluate((el) => {
+        // O palco da galeria é escalado: a borda interna também.
+        const box = el.getBoundingClientRect()
+        const scale = box.height / (el as HTMLElement).offsetHeight
+        const limit = box.bottom - parseFloat(getComputedStyle(el).paddingBottom) * scale
+        const items = Array.prototype.slice.call(el.querySelectorAll('li')) as HTMLElement[]
+        const shown = items.filter((li) => !li.hidden)
+        return {
+          count: shown.length,
+          cut: shown.filter((li) => li.getBoundingClientRect().bottom > limit + 0.5).length,
+        }
+      })
+      if (found.count > 5 || found.cut > 0) cut.push(`${id}/${locale}: ${JSON.stringify(found)}`)
+    }
+  }
+  expect(cut).toEqual([])
+})

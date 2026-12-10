@@ -18,7 +18,7 @@ Everyone is in a mansion with **9 rooms**. Each person walks from room to room (
 - **Residents win** when the house is 100% tidy or all Tricksters are eliminated. **Tricksters win** if they equal the Residents in number, if the Breakdown is not repaired, or if the party clock runs out with the house incomplete.
 - Optional special roles: Watcher, Caretaker and Sneaky.
 
-Two ways to play: **phones only** (each phone is that person's room, with 4 tabs: Room · Tasks · House · Map) or **table + phones** (a TV, tablet or laptop shows public information only, never positions).
+Two ways to play: **phones only** (each phone is that person's room, with 4 tabs: Room · Tasks · House · Map) or **table + phones** (a TV, tablet or laptop shows public information only, with the house map, but never positions).
 
 ## Documentation
 

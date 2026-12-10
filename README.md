@@ -18,7 +18,7 @@ Todos estão em uma mansão de **9 salas**. Cada pessoa anda de sala em sala (ce
 - **Moradores vencem** com a casa 100% arrumada ou eliminando todos os Traquinas. **Traquinas vencem** se igualarem os Moradores em número, se a Pane não for consertada ou se o relógio da festa zerar com a casa incompleta.
 - Papéis especiais opcionais: Vigia, Zeladora e Escorregadio.
 
-Dois modos de jogar: **só celulares** (cada celular é a sala da pessoa, com 4 abas: Sala · Tarefas · Casa · Mapa) ou **mesa + celulares** (uma TV, tablet ou notebook mostra só informação pública, nunca as posições).
+Dois modos de jogar: **só celulares** (cada celular é a sala da pessoa, com 4 abas: Sala · Tarefas · Casa · Mapa) ou **mesa + celulares** (uma TV, tablet ou notebook mostra só informação pública, com o mapa da casa, mas nunca as posições).
 
 ## Documentação
 

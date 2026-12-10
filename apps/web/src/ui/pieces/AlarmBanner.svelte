@@ -1,8 +1,9 @@
 <script lang="ts">
   // Alarmes públicos (Pane, Apagão, Porta trancada): texto + contagem + cor, nunca só cor.
-  // Fixo no topo do celular e em destaque na mesa. Sem local da porta (é público).
+  // Fixo no topo do celular (a mesa usa TableAlarms). Sem local da porta (é público).
   import type { MansionMap, PrankType, PublicAlarm } from '@who-made-the-mess/engine'
   import { clockText, type Text } from '../../game/text.ts'
+  import { repairRooms } from '../../lib/house-map.ts'
   import Icon, { type IconName } from './Icon.svelte'
 
   interface Props {
@@ -10,9 +11,8 @@
     now: number
     tx: Text
     map: MansionMap
-    big?: boolean
   }
-  let { alarms, now, tx, map, big = false }: Props = $props()
+  let { alarms, now, tx, map }: Props = $props()
 
   const ICON: Record<PrankType, IconName> = {
     breakdown: 'valve',
@@ -20,15 +20,13 @@
     doorLock: 'lock',
   }
   const valveRooms = $derived(
-    map.rooms
-      .filter((r) => r.stations.some((s) => s.kind === 'valve'))
-      .map((r) => tx.room(r.id))
+    repairRooms(map, 'breakdown')
+      .map((r) => tx.room(r))
       .join(` ${tx.t('ui.and')} `),
   )
 
   function title(prank: PrankType): string {
-    if (prank === 'breakdown')
-      return tx.tf(big ? 'alarm.breakdown.table' : 'alarm.breakdown.title', { rooms: valveRooms })
+    if (prank === 'breakdown') return tx.tf('alarm.breakdown.title', { rooms: valveRooms })
     return tx.t(prank === 'blackout' ? 'alarm.blackout.title' : 'alarm.doorLock.title')
   }
   function text(prank: PrankType): string {
@@ -37,12 +35,12 @@
   }
 </script>
 
-<div class="alarms" class:big aria-live="assertive">
+<div class="alarms" aria-live="assertive">
   {#each alarms as alarm (alarm.prank)}
     <div class="alarm {alarm.prank}" role="alert">
       <div class="words">
         <strong class="title">
-          <Icon name={ICON[alarm.prank]} size={big ? 34 : 22} />
+          <Icon name={ICON[alarm.prank]} size={22} />
           {title(alarm.prank)}
         </strong>
         <span class="text">{text(alarm.prank)}</span>
@@ -99,17 +97,5 @@
     font-size: 2.2rem;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
-  }
-  .big .alarm {
-    padding: 20px 28px;
-  }
-  .big .title {
-    font-size: 2.2rem;
-  }
-  .big .text {
-    font-size: 1.3rem;
-  }
-  .big .count {
-    font-size: 4rem;
   }
 </style>

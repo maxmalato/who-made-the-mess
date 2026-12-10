@@ -10,7 +10,7 @@ Os mockups são **referência visual**, não especificação. Em qualquer confli
 | --- | --- | --- |
 | `Main` (`png/01-Fluxo-geral.png`) | 1280 × 720 | Fluxo geral e quadro de telas |
 | `Mapa` (`png/02-Mapa-da-Mansao.png`) | 1280 × 720 | A Mansão: 9 salas, 10 portas, 2 passagens secretas, níveis |
-| `MesaJogo` (`png/03-Mesa-jogo.png`) | 1280 × 720 | Mesa (TV) durante a partida: só informação pública |
+| `MesaJogo` (`png/03-Mesa-jogo.png`) | 1280 × 720 | Mesa (TV) durante a partida: só informação pública (substituído pelo mockup 18, mesa com o mapa) |
 | `MesaReuniao` (`png/04-Mesa-reuniao.png`) | 1280 × 720 | Mesa durante a reunião |
 | `Papeis` (`png/05-Papeis.png`) | 1280 × 720 | Papéis, número de Traquinas e papéis especiais |
 | `CelPapel` (`png/06-Cel-papel.png`) | 390 × 844 | Papel em segredo (segure para ver) |
@@ -72,7 +72,7 @@ Diferenças da implementação em relação aos mockups (a aprovar):
   com o código e o endereço escritos embaixo.
 - Na mesa, com mais de 8 pessoas, a lista passa para 3 colunas para caber na tela.
 
-## Mesa com o mapa da casa (proposta de 10/12/2026, a aprovar)
+## Mesa com o mapa da casa (aprovada e implementada em 10/12/2026)
 
 Fonte: `source/MesaMapa.html` (abra no navegador depois do `pnpm install`, que traz as fontes).
 Imagens: `png/18-Mesa-mapa-1-sem-travessura.png` a `png/18-Mesa-mapa-7-ingles.png`, em 2x, cada uma
@@ -97,7 +97,11 @@ destacada (borda tracejada laranja, ícone no canto e "Conserte aqui").
 no cartão. Um aviso que não cabe não aparece (nunca aparece cortado embaixo). O histórico completo
 continua no estado; só a mesa limita o que mostra.
 
-Mudanças de layout em relação à mesa atual: os avisos passam para a coluna da esquerda; a lista de
+Implementação: `apps/web/src/ui/table/` (`TableAlarms`, `TableMap`, `TableRoster`) e
+`NoticeFeed` (avisos que cabem inteiros); na galeria, `table-calm`, `table-pranks`, `table-game` e
+`table-12`. A tela de partida da mesa substitui o mockup `03-Mesa-jogo`.
+
+Mudanças de layout em relação à mesa anterior: os avisos passam para a coluna da esquerda; a lista de
 pessoas vira uma linha por pessoa à direita (cabem 12); as travessuras ganham um espaço fixo acima do
 mapa (com duas ou três, viram linhas mais baixas), para o mapa não pular de lugar. A tela da reunião
 não muda.
