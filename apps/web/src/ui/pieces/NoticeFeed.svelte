@@ -32,8 +32,11 @@
     }
   }
 
+  // A lista é um array novo a cada mensagem do servidor: o encaixe (que mede o layout) só roda
+  // quando os avisos mostrados mudam de verdade.
+  const shown = $derived(list.map((n) => n.id).join(','))
   $effect(() => {
-    void list
+    void shown
     const el = box
     if (!big || !el) return
     fit(el)

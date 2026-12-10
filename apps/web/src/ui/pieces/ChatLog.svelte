@@ -15,9 +15,11 @@
   let { view, tx, me = null, big = false, onmute = null }: Props = $props()
   const list = $derived(view.chat ?? [])
   let box: HTMLOListElement | undefined = $state()
+  // Só a mensagem mais nova importa: um voto ou outro evento não puxa a leitura para baixo.
+  const lastId = $derived(list.at(-1)?.id ?? 0)
   $effect(() => {
     // Rola para a última mensagem quando chega uma nova.
-    if (list.length > 0 && box) box.scrollTop = box.scrollHeight
+    if (lastId > 0 && box) box.scrollTop = box.scrollHeight
   })
 </script>
 

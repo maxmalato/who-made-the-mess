@@ -120,7 +120,7 @@
       </p>
       <HoldButton
         held={holding}
-        progress={holding ? heldFor / holdMs : null}
+        progress={holding ? Math.min(1, heldFor / holdMs) : null}
         onhold={() => act({ type: 'repair', station: st.id, hold: true })}
         onrelease={() => act({ type: 'repair', station: st.id, hold: false })}
       >

@@ -97,6 +97,10 @@ export class NetConnection extends Connection {
       return
     }
     this.stopTimers()
+    // Uma conexão anterior ainda aberta (ex.: "jogar aqui" tocado duas vezes) é fechada antes.
+    const old = this.ws
+    this.ws = null
+    old?.close(1000, 'reopen')
     const ws = new WebSocket(socketUrl(this.code))
     this.ws = ws
     ws.addEventListener('open', () => {
@@ -104,8 +108,15 @@ export class NetConnection extends Connection {
       this.pingTimer = setInterval(() => ws.readyState === WebSocket.OPEN && ws.send(PING), PING_MS)
     })
     ws.addEventListener('message', (e) => {
-      if (typeof e.data !== 'string' || e.data === 'pong') return
-      this.handle(JSON.parse(e.data) as Incoming)
+      // Só a conexão atual fala com a tela.
+      if (this.ws !== ws || typeof e.data !== 'string' || e.data === 'pong') return
+      let msg: Incoming
+      try {
+        msg = JSON.parse(e.data) as Incoming
+      } catch {
+        return
+      }
+      this.handle(msg)
     })
     ws.addEventListener('close', () => {
       if (this.ws !== ws) return
