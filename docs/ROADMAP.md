@@ -24,7 +24,7 @@ Os números abertos (pontos por nível, custo da dica, número de Traquinas, dur
 | 5 – Telas (mesa e celular, em sandbox) | Concluída (09/12/2026; telas aprovadas pelo dono) | `v0.6-ui` |
 | 6 – Servidor e salas | Concluída (10/12/2026); teste de CPU na Cloudflare adiado para antes da publicação | `v0.7-server` |
 | 7 – Mesa na TV, PWA e aparelhos | Concluída (10/12/2026; teste em aparelhos reais aprovado pelo dono; Wake Lock e instalação do PWA com HTTPS adiados para a publicação de teste) | `v0.8-tv-pwa` |
-| 8 – Acabamento | Não iniciada | `v0.9-polish` |
+| 8 – Acabamento | Em andamento (10/12/2026); mockup das fichas e do ícone a aprovar | `v0.9-polish` |
 | 9 – Partidas reais e publicação | Não iniciada | `v1.0` |
 
 ## Etapa 0 – Fundação

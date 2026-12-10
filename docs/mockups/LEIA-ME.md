@@ -105,3 +105,19 @@ Mudanças de layout em relação à mesa anterior: os avisos passam para a colun
 pessoas vira uma linha por pessoa à direita (cabem 12); as travessuras ganham um espaço fixo acima do
 mapa (com duas ou três, viram linhas mais baixas), para o mapa não pular de lugar. A tela da reunião
 não muda.
+
+## Fichas de pessoa e ícone do app (Etapa 8, proposta de 10/12/2026, a aprovar)
+
+Fonte: `source/Fichas.html`. Imagens: `png/19-Fichas-1-formas.png` a `png/19-Fichas-4-icone-maskable.png`.
+
+| Imagem | Conteúdo |
+| --- | --- |
+| 1 | As 12 fichas, hoje e proposta, em 60, 36, 32 e 24 px |
+| 2 | Letras largas (M, W, Q, G, O, Ç) e simulação de daltonismo (protanopia, deuteranopia, tritanopia, sem cor) |
+| 3 | Ficha de quem foi eliminado: hoje (cinza cheio, letra com 3,7:1) e proposta (vazada, letra com 6,6:1) |
+| 4 | Ícone "maskable" do PWA nas máscaras dos celulares (círculo, squircle, quadrado arredondado, gota) |
+
+Propostas: fichas 9 a 12 finais (pentágono e divisa com cantos arredondados, estrela mais gorda,
+coração redondo, divisa com corte mais raso); cruz com braços mais grossos; letra em Nunito 800
+centrada pelo meio visual de cada forma; cores iguais às de hoje. Ficha de eliminado vazada.
+Ícone maskable a mais (o de hoje continua para iOS, favicon e telas que não recortam).
