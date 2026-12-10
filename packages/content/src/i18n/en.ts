@@ -585,7 +585,7 @@ export const en: Messages = {
   'how.screens.text':
     'The TV (if you have one) only shows what is public: clock, points, notices and meetings. It never shows where people are. With no TV, see all of that in the {tab} tab on the phone.',
   'how.screens.map':
-    'The {tab} tab on the phone shows the house map: where you are, the rooms of your tasks and the level of each room. The map never shows where other people are.',
+    'The {tab} tab on the phone shows the house map: where you are, the rooms of your tasks, the level of each room and the secret passages. The map never shows where other people are.',
   'end.playAgain': 'Play again',
   'end.waitHost': 'The host can start another game. You stay in the room.',
   'table.playAgain': 'To play again, the host taps "Play again" on their phone.',

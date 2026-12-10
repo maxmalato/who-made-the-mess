@@ -1,7 +1,8 @@
 <script lang="ts">
   // Aba Mapa: a casa em 3 × 3 salas, em pé, só para ver. Mostra o que a pessoa já sabe: onde ela
   // está, as salas das tarefas que faltam, o nível de cada sala, as portas trancadas vistas da
-  // própria sala e, para os Traquinas, as passagens secretas. Nunca mostra onde estão os outros.
+  // própria sala e as passagens secretas (todos veem; só os Traquinas usam). Nunca mostra onde
+  // estão os outros.
   // Desenho em SVG (sem recursos de CSS novos; spec, seção 2).
   import { gameData } from '@who-made-the-mess/content'
   import type { RoomId, SeatView } from '@who-made-the-mess/engine'

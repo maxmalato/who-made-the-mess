@@ -597,7 +597,7 @@ export const ptBR = {
   'how.screens.text':
     'A TV (se tiver) mostra só o que é de todos: relógio, pontos, avisos e reunião. Ela nunca mostra onde as pessoas estão. Sem TV, veja tudo isso na aba {tab} do celular.',
   'how.screens.map':
-    'Na aba {tab}, o celular mostra o mapa da casa: onde você está, as salas das suas tarefas e o nível de cada sala. O mapa nunca mostra onde estão as outras pessoas.',
+    'Na aba {tab}, o celular mostra o mapa da casa: onde você está, as salas das suas tarefas, o nível de cada sala e as passagens secretas. O mapa nunca mostra onde estão as outras pessoas.',
   'end.playAgain': 'Jogar de novo',
   'end.waitHost': 'O anfitrião pode começar outra partida. Você continua na sala.',
   'table.playAgain': 'Para jogar de novo, o anfitrião toca em "Jogar de novo" no celular.',

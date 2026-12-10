@@ -1,7 +1,8 @@
 // Aba Mapa (pedido do dono do projeto, 10/12/2026): o mapa fixo da casa com o que a própria
 // pessoa já sabe. Lê só o mapa (dados públicos) e a SeatView da própria pessoa: a sala onde ela
 // está (ou para onde anda), as salas das tarefas dela que faltam, o nível de cada sala, as portas
-// trancadas que ela vê da própria sala e, só para os Traquinas, as passagens secretas.
+// trancadas que ela vê da própria sala e as passagens secretas (públicas desde 10/12/2026: todos
+// sabem onde ficam; só os Traquinas usam).
 // Nunca mostra onde as outras pessoas estão (a SeatView nem tem essa informação).
 import type { Level, MansionMap, RoomId, SeatView } from '@who-made-the-mess/engine'
 
@@ -30,7 +31,7 @@ export interface HouseMap {
   cols: number
   rooms: MapRoom[]
   doors: MapLink[]
-  /** Passagens secretas: só para os Traquinas (vazio para os Moradores). */
+  /** Passagens secretas: todos veem, só os Traquinas usam. */
   passages: MapLink[]
 }
 
@@ -58,10 +59,7 @@ export function houseMap(view: SeatView, map: MansionMap): HouseMap {
       (a === view.me.room && lockedFromHere.has(b)) ||
       (b === view.me.room && lockedFromHere.has(a)),
   }))
-  const passages =
-    view.me.side === 'trickster'
-      ? map.secretPassages.map(([a, b]) => ({ a, b, locked: false }))
-      : []
+  const passages = map.secretPassages.map(([a, b]) => ({ a, b, locked: false }))
   return {
     rows: Math.max(...rooms.map((r) => r.row)) + 1,
     cols: Math.max(...rooms.map((r) => r.col)) + 1,
