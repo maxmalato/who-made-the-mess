@@ -60,6 +60,8 @@ export type CreateRoomResult = { ok: true; token: string } | { ok: false; error:
 
 const KEY = 'room'
 const SAFETY_ALARM_MS = 60_000
+/** Conexões a mais aceitas além dos assentos e da mesa (troca de aparelho, reconexão). */
+const SOCKET_SLACK = 4
 const RULES = {
   minHumans: roomParams.minHumans,
   botTakeoverMs: roomParams.botTakeoverMs,
@@ -79,6 +81,10 @@ export class Room extends DurableObject<Env> {
   private pendingNotices: RoomNotice[] = []
   /** Última vez que havia alguém conectado (para fechar a partida abandonada). */
   private lastSocketAt = 0
+  /** Alarme já marcado (evita regravar o mesmo horário). */
+  private alarmAt: number | null = null
+  /** Um "começar" esperando a reserva da partida no contador do dia (toque duplo). */
+  private startPending = false
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env)
@@ -119,6 +125,9 @@ export class Room extends DurableObject<Env> {
     if (request.headers.get('Upgrade') !== 'websocket')
       return new Response('Esperava WebSocket.', { status: 426 })
     if (!this.core) return new Response('Sala não encontrada.', { status: 404 })
+    // Conexões além dos assentos, da mesa e de uma folga (trocas e reconexões) são recusadas.
+    if (this.ctx.getWebSockets().length >= mansionGame.seats.max + 1 + SOCKET_SLACK)
+      return new Response('Sala cheia.', { status: 503 })
     const pair = new WebSocketPair()
     const [client, server] = [pair[0], pair[1]]
     this.ctx.acceptWebSocket(server)
@@ -156,8 +165,17 @@ export class Room extends DurableObject<Env> {
         return
       case 'lobby': {
         if (msg.cmd.type === 'start' && core.data.hostSeat === viewer && !core.startCheck()) {
-          if (!(await this.reserveGame()))
-            return this.send(ws, { t: 'rejected', reason: 'server-full' })
+          // A reserva é uma chamada a outro objeto: outras mensagens podem chegar no meio.
+          if (this.startPending) return
+          this.startPending = true
+          let reserved: boolean
+          try {
+            reserved = await this.reserveGame()
+          } finally {
+            this.startPending = false
+          }
+          if (!reserved) return this.send(ws, { t: 'rejected', reason: 'server-full' })
+          if (this.core !== core) return
         }
         const r = core.lobby(viewer, msg.cmd, now)
         if (!r.ok) return this.send(ws, { t: 'rejected', reason: r.reason })
@@ -191,6 +209,7 @@ export class Room extends DurableObject<Env> {
 
   override async alarm(): Promise<void> {
     await this.load()
+    this.alarmAt = null
     const core = this.core
     if (!core) return
     const now = Date.now()
@@ -270,7 +289,7 @@ export class Room extends DurableObject<Env> {
     if (this.lobbyDirty || this.stateDirty) this.scheduleFlush()
     const now = Date.now()
     if (out.persistNow || now - this.lastPersist >= roomParams.persistEveryMs) await this.persist()
-    if (this.ctx.getWebSockets().length > 0) this.lastSocketAt = now
+    if (this.identifiedSockets() > 0) this.lastSocketAt = now
     else if (core.data.phase === 'playing' && now - this.lastSocketAt >= roomParams.abandonedMs)
       return this.close()
     this.scheduleWake()
@@ -353,6 +372,11 @@ export class Room extends DurableObject<Env> {
     }
   }
 
+  /** Conexões que já disseram quem são (as que só abriram não contam como alguém na sala). */
+  private identifiedSockets(): number {
+    return this.ctx.getWebSockets().filter((ws) => attachmentOf(ws).viewer !== null).length
+  }
+
   private socketsOf(viewer: Viewer): WebSocket[] {
     return this.ctx.getWebSockets().filter((ws) => attachmentOf(ws).viewer === viewer)
   }
@@ -366,12 +390,16 @@ export class Room extends DurableObject<Env> {
     const core = this.core
     let at = core?.nextWake() ?? null
     if (!core || at === null) return
-    if (this.ctx.getWebSockets().length === 0)
+    if (this.identifiedSockets() === 0)
       at = Math.min(at, this.lastSocketAt + roomParams.abandonedMs)
     this.wakeTimer = setTimeout(
       () => {
         this.wakeTimer = null
-        core.tick(Date.now())
+        try {
+          core.tick(Date.now())
+        } catch {
+          // Sem log (nada privado sai daqui); a sala segue e o alarme de segurança continua.
+        }
         void this.afterChange()
       },
       Math.max(0, at - Date.now()),
@@ -391,6 +419,9 @@ export class Room extends DurableObject<Env> {
     else if (d.phase === 'finished') at = (d.finishedAt ?? Date.now()) + roomParams.finishedTtlMs
     else at = this.activeAt + roomParams.lobbyIdleMs
     at = Math.min(at, d.createdAt + roomParams.roomTtlMs)
+    // Depois do fim, o alvo não muda: não regrava o mesmo alarme.
+    if (d.phase !== 'playing' && at === this.alarmAt) return
+    this.alarmAt = at
     await this.ctx.storage.setAlarm(at)
   }
 
@@ -407,6 +438,7 @@ export class Room extends DurableObject<Env> {
   private async load(): Promise<void> {
     if (this.loaded) return
     const stored = await this.ctx.storage.get<Stored>(KEY)
+    this.alarmAt = await this.ctx.storage.getAlarm()
     this.loaded = true
     if (!stored) return
     this.locale = stored.locale
@@ -416,10 +448,16 @@ export class Room extends DurableObject<Env> {
     // assume no tempo de sempre e a pessoa retoma ao reconectar.
     const now = Date.now()
     this.lastSocketAt = now
+    // O que foi lido é o que está gravado: a próxima gravação periódica conta a partir daqui.
+    this.lastPersist = now
+    // A presença não é gravada: refeita a partir das conexões abertas.
     const online = new Set(this.ctx.getWebSockets().map((ws) => attachmentOf(ws).viewer))
-    if (!online.has('table')) this.core.disconnect('table', now)
-    for (const seat of stored.data.seats)
-      if (!online.has(seat.id)) this.core.disconnect(seat.id, now)
+    if (online.has('table')) this.core.connect('table')
+    else this.core.disconnect('table', now)
+    for (const seat of stored.data.seats) {
+      if (online.has(seat.id)) this.core.connect(seat.id)
+      else this.core.disconnect(seat.id, now)
+    }
     this.core.drain()
     // Depois de reiniciar, a partida continua: o temporizador volta a rodar.
     if (stored.data.phase === 'playing') this.scheduleWake()
@@ -447,6 +485,7 @@ export class Room extends DurableObject<Env> {
     this.wakeTimer = null
     this.flushTimer = null
     this.core = null
+    this.alarmAt = null
     await this.ctx.storage.deleteAlarm()
     await this.ctx.storage.deleteAll()
   }

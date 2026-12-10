@@ -208,7 +208,7 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
     if (viewer === 'table') {
       if (!d.tableOnline && d.phase === 'playing') this.notice({ kind: 'table-back' })
       d.tableOnline = true
-      this.touchLobby()
+      this.presenceChanged()
       return
     }
     const seat = this.seat(viewer)
@@ -222,7 +222,7 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
       this.notice({ kind: 'player-returned', seat: seat.id })
       this.outbox.stateChanged = true
     }
-    this.touchLobby()
+    this.presenceChanged()
   }
 
   /** A última conexão deste assento (ou da mesa) fechou. */
@@ -231,7 +231,7 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
     if (viewer === 'table') {
       if (d.tableOnline && d.phase === 'playing') this.notice({ kind: 'table-away' })
       d.tableOnline = false
-      this.touchLobby()
+      this.presenceChanged()
       return
     }
     const seat = this.seat(viewer)
@@ -239,7 +239,7 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
     seat.presence = 'away'
     seat.awaySince = now
     if (d.phase === 'playing') this.notice({ kind: 'seat-away', seat: seat.id })
-    this.touchLobby()
+    this.presenceChanged()
   }
 
   // ---------- Lobby ----------
@@ -428,13 +428,18 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
     for (const [seatId, slot] of Object.entries(d.bots)) {
       if (d.phase !== 'playing' || d.game === null) break
       if (slot.nextThinkAt > now) continue
-      const view = this.def.viewFor(d.game, seatId)
-      const out = this.def.bot.move(view, slot.memory, now, [this.roll(), this.roll(), this.roll()])
-      slot.memory = out.memory
+      const rolls: [number, number, number] = [this.roll(), this.roll(), this.roll()]
       slot.nextThinkAt = now + this.thinkDelay()
-      if (out.action === null) continue
-      const r = this.def.transition(d.game, seatId, out.action, now)
-      if (r.ok) this.apply(r.state, r.events, now)
+      let r: ReturnType<typeof this.def.transition> | null = null
+      try {
+        const out = this.def.bot.move(this.def.viewFor(d.game, seatId), slot.memory, now, rolls)
+        slot.memory = out.memory
+        if (out.action !== null) r = this.def.transition(d.game, seatId, out.action, now)
+      } catch {
+        // Um bot com problema não para a partida: ele só perde a vez (como a ação recusada).
+        continue
+      }
+      if (r?.ok) this.apply(r.state, r.events, now)
     }
   }
 
@@ -615,6 +620,14 @@ export class RoomCore<State, Action, Event, Options, View, Memory> {
 
   private notice(notice: RoomNotice): void {
     this.outbox.notices.push(notice)
+  }
+
+  /**
+   * Quem está no ar mudou: só o lobby é reenviado. A presença não é gravada (o servidor a refaz
+   * a partir das conexões abertas quando a sala volta).
+   */
+  private presenceChanged(): void {
+    this.outbox.lobbyChanged = true
   }
 
   private touchLobby(): void {

@@ -5,7 +5,7 @@ import { env } from 'cloudflare:workers'
 import { runDurableObjectAlarm, runInDurableObject } from 'cloudflare:test'
 import { describe, expect, it } from 'vitest'
 import type { GameState, SeatView, TableView, Viewer } from '@who-made-the-mess/engine'
-import { roomParams } from '@who-made-the-mess/content'
+import { gameData, roomParams } from '@who-made-the-mess/content'
 import { assertNoLeak } from '../../../packages/engine/test/support/leak.ts'
 import type { Room } from '../src/room.ts'
 import { USAGE_NAME, Usage, utcDay } from '../src/usage.ts'
@@ -232,6 +232,19 @@ describe('sala só com celulares', () => {
     host.send({ t: 'lobby', cmd: { type: 'start' } })
     const again = await b.next('state', (m) => (m.view as SeatView).result === null)
     expect((again.view as SeatView).me.seat).toBe('s2')
+  })
+
+  it('conexões sem identificação têm teto e não contam como alguém na sala', async () => {
+    const { code } = await createRoom('phones')
+    const max = gameData.rules.players.max + 1 + 4
+    const open: TestClient[] = []
+    for (let i = 0; i < max; i++) open.push(await TestClient.open(code))
+    await expect(TestClient.open(code)).rejects.toThrow('503')
+    const identified = await internals(code, (r) =>
+      (r as unknown as { identifiedSockets(): number }).identifiedSockets(),
+    )
+    expect(identified).toBe(0)
+    for (const c of open) c.close()
   })
 
   it('limite de mensagens: avisa e depois fecha', async () => {

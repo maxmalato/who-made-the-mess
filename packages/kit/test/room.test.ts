@@ -242,6 +242,48 @@ describe('partida', () => {
     expect(r.drain().stateChanged).toBe(false)
   })
 
+  it('bot que dá erro só perde a vez; a partida continua', () => {
+    let calls = 0
+    const flaky = {
+      ...toyGame,
+      bot: {
+        ...toyGame.bot,
+        move: (...args: Parameters<typeof toyGame.bot.move>) => {
+          if (++calls === 1) throw new Error('falha de teste')
+          return toyGame.bot.move(...args)
+        },
+      },
+    }
+    const r = RoomCore.create(flaky, RULES, toyNicknames, {
+      code: 'K7P4QX',
+      mode: 'phones',
+      now: 0,
+      seed: 42,
+      tableTokenHash: null,
+    })
+    const a = joinNamed(r, 'hash-a', 'Ana').seat
+    joinNamed(r, 'hash-b', 'Bruno')
+    r.lobby(a, { type: 'add-bot' }, 0)
+    r.lobby(a, { type: 'start' }, 1000)
+    for (let t = 1000; t <= 10_000; t += 500) expect(() => r.tick(t)).not.toThrow()
+    expect(calls).toBeGreaterThan(1)
+    expect(r.data.game?.score.s3).toBe(calls - 1)
+  })
+
+  it('entrar e sair do ar no lobby avisa todos, mas não pede gravação', () => {
+    const r = room()
+    const a = joinNamed(r, 'hash-a', 'Ana')
+    r.drain()
+    r.disconnect(a.seat, 10)
+    let out = r.drain()
+    expect(out.lobbyChanged).toBe(true)
+    expect(out.persistNow).toBe(false)
+    r.connect(a.seat)
+    out = r.drain()
+    expect(out.lobbyChanged).toBe(true)
+    expect(out.persistNow).toBe(false)
+  })
+
   it('prazo vencido é aplicado antes da ação da pessoa', () => {
     const { r, a } = started()
     expect(r.act(a, { type: 'inc' }, 70_000)).toEqual({ ok: false, reason: 'wrong-phase' })
