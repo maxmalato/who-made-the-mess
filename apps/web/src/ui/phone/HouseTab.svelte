@@ -6,6 +6,7 @@
   import HouseBar from '../pieces/HouseBar.svelte'
   import NoticeFeed from '../pieces/NoticeFeed.svelte'
   import Roster from '../pieces/Roster.svelte'
+  import SoundToggle from '../pieces/SoundToggle.svelte'
 
   interface Props {
     view: SeatView
@@ -23,6 +24,7 @@
   <h2 class="label">{tx.tf('ui.rosterCount', { n: inGame, total: view.roster.length })}</h2>
   <Roster {view} {tx} me={view.me.seat} />
   <NoticeFeed {view} {tx} />
+  <p class="sound-row"><SoundToggle {tx} /></p>
 </div>
 
 <style>
@@ -32,6 +34,10 @@
   .left {
     margin: 10px 0 0;
     color: var(--text-2);
+  }
+  .sound-row {
+    margin: 14px 0 0;
+    text-align: center;
   }
   h2 {
     margin: 16px 0 10px;

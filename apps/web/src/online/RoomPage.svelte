@@ -125,13 +125,14 @@
     </div>
   {/if}
 {:else if role === 'table'}
-  <div class="table"><TableScreen {conn} {tx} {code} /></div>
+  <div class="table"><TableScreen {conn} {tx} {code} sound /></div>
 {:else}
   <div class="phone">
     <PhoneScreen
       {conn}
       {tx}
       haptics
+      sound
       endActions={lobby.phase === 'finished' ? endActions : undefined}
     />
   </div>

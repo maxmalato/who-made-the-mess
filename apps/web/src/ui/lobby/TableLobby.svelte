@@ -3,6 +3,7 @@
   // opções da sala. Quem começa é o anfitrião no celular; a mesa só tem o "Como jogar".
   import type { Text } from '../../game/text.ts'
   import HelpButton from '../help/HelpButton.svelte'
+  import SoundToggle from '../pieces/SoundToggle.svelte'
   import Badge from '../pieces/Badge.svelte'
   import Icon from '../pieces/Icon.svelte'
   import Stage from '../pieces/Stage.svelte'
@@ -63,7 +64,10 @@
       </p>
       <OptionsSummary options={lobby.options} {tx} big />
       {#if tip}<p class="tip">{tip}</p>{/if}
-      <div class="help"><HelpButton {tx} text big /></div>
+      <div class="help">
+        <HelpButton {tx} text big />
+        <span class="snd"><SoundToggle {tx} big /></span>
+      </div>
     </section>
   </div>
 </Stage>
@@ -163,6 +167,9 @@
   .help {
     margin-top: 16px;
     font-size: 1.2rem;
+  }
+  .snd {
+    margin-left: 14px;
   }
   .tip {
     margin: 14px 0 0;

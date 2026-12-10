@@ -16,7 +16,7 @@
 <main class="sandbox">
   {#if you && you !== 'table'}
     <h1 class="sr-only">{tx.t('appName')}</h1>
-    <div class="full"><PhoneScreen {conn} {tx} haptics /></div>
+    <div class="full"><PhoneScreen {conn} {tx} haptics sound /></div>
   {:else if conn.lobby}
     <h1>Escolha o seu assento</h1>
     <div class="seats sb-ui">

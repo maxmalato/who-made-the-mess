@@ -55,7 +55,7 @@
     </p>
   {/if}
   {#if conn.lobby?.started}
-    <div class="tv"><TableScreen {conn} {tx} /></div>
+    <div class="tv"><TableScreen {conn} {tx} sound /></div>
   {/if}
 </main>
 

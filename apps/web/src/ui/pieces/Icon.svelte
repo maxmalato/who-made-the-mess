@@ -21,6 +21,8 @@
     star: 'M12 3l2.7 5.6 6.2.9-4.5 4.4 1 6.1L12 17l-5.5 3 1-6.1L3 9.5l6.2-.9L12 3Z',
     person: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z M4 21c1-4 4-6 8-6s7 2 8 6',
     back: 'M15 5 8 12l7 7',
+    sound: 'M4 9h4l5-4v14l-5-4H4Z M16.5 9a4 4 0 0 1 0 6 M19 6.5a7.5 7.5 0 0 1 0 11',
+    soundOff: 'M4 9h4l5-4v14l-5-4H4Z M16 9.5l5 5 M21 9.5l-5 5',
   } as const
   export type IconName = keyof typeof ICONS
 </script>

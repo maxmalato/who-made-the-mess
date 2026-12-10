@@ -7,6 +7,7 @@
   import type { Text } from '../../game/text.ts'
   import { loadLastName } from '../../lib/last-name.ts'
   import HelpButton from '../help/HelpButton.svelte'
+  import SoundToggle from '../pieces/SoundToggle.svelte'
   import Badge from '../pieces/Badge.svelte'
   import Icon from '../pieces/Icon.svelte'
   import symbol from '../../lib/symbol-nobg.svg'
@@ -272,6 +273,7 @@
     </section>
     <p class="wait" aria-live="polite">{tx.t('lobby.waitHost')}</p>
   {/if}
+  <p class="sound-row"><SoundToggle {tx} /></p>
   {#if onleave}
     <button class="btn btn-ghost btn-block leave" onclick={onleave}>{tx.t('lobby.leave')}</button>
   {/if}
@@ -296,6 +298,10 @@
   }
   .help {
     margin-left: 10px;
+  }
+  .sound-row {
+    margin: 14px 0 0;
+    text-align: center;
   }
   .code {
     margin-left: auto;

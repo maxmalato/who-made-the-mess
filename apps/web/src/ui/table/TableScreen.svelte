@@ -10,6 +10,7 @@
   import GameOverCard from '../pieces/GameOverCard.svelte'
   import HouseBar from '../pieces/HouseBar.svelte'
   import NoticeFeed from '../pieces/NoticeFeed.svelte'
+  import SoundCues from '../pieces/SoundCues.svelte'
   import Stage from '../pieces/Stage.svelte'
   import TableAlarms from './TableAlarms.svelte'
   import TableMap from './TableMap.svelte'
@@ -22,14 +23,17 @@
     tx: Text
     /** Código da sala (6 caracteres), quando houver servidor. */
     code?: string | null
+    /** Sons dos eventos públicos (só na mesa de verdade; lib/sound.ts). */
+    sound?: boolean
   }
-  let { conn, tx, code = null }: Props = $props()
+  let { conn, tx, code = null, sound = false }: Props = $props()
 
   const update = $derived(conn.update)
   const view = $derived(update && update.view.kind === 'table' ? (update.view as TableView) : null)
   const now = $derived(conn.now())
 </script>
 
+{#if sound}<SoundCues {conn} />{/if}
 <Stage label={tx.t('table.label')}>
   {#if !view}
     <div class="wait"><p>{tx.t('ui.waiting')}</p></div>

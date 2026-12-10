@@ -35,6 +35,16 @@ test('só celulares: criar, entrar, lobby, jogar até o fim, de novo; nada vaza'
 }) => {
   test.setTimeout(300_000)
   const host = await openDevice(browser, 'phone')
+  // Conta as notas tocadas (som da reunião; só eventos públicos tocam som).
+  await host.context.addInitScript(() => {
+    const w = window as unknown as { __notes: number }
+    w.__notes = 0
+    const make = AudioContext.prototype.createOscillator
+    AudioContext.prototype.createOscillator = function (this: AudioContext) {
+      w.__notes += 1
+      return make.call(this)
+    }
+  })
   await host.page.goto('/')
   await expectNoAxe(host.page)
   // Celular (tela pequena): não há opção de mesa.
@@ -100,7 +110,14 @@ test('só celulares: criar, entrar, lobby, jogar até o fim, de novo; nada vaza'
   expect(trickster).not.toBeNull()
   expect(residents).toHaveLength(4)
 
+  const notesBefore = await host.page.evaluate(
+    () => (window as unknown as { __notes: number }).__notes,
+  )
   await ringBell((residents[0] as Device).page)
+  // Só celulares: o celular toca o sino da reunião (som ligado por padrão).
+  await expect
+    .poll(() => host.page.evaluate(() => (window as unknown as { __notes: number }).__notes))
+    .toBeGreaterThan(notesBefore)
   // Votação (depois da conversa): os Moradores votam no Traquinas; ele pula.
   for (const d of residents) {
     await expect(d.page.getByRole('radiogroup')).toBeVisible({ timeout: 120_000 })

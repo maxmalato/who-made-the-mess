@@ -9,6 +9,7 @@
   import type { Text } from '../../game/text.ts'
   import AlarmBanner from '../pieces/AlarmBanner.svelte'
   import GameOverCard from '../pieces/GameOverCard.svelte'
+  import SoundCues from '../pieces/SoundCues.svelte'
   import PuzzleHost from '../puzzles/PuzzleHost.svelte'
   import ConnectionBanner from './ConnectionBanner.svelte'
   import HouseTab from './HouseTab.svelte'
@@ -27,6 +28,8 @@
     tx: Text
     /** Vibrar em alarmes e sustos (só no aparelho de verdade, onde existir). */
     haptics?: boolean
+    /** Sons dos eventos públicos (só no aparelho de verdade; lib/sound.ts). */
+    sound?: boolean
     /** Pula a revelação do papel (galeria de telas). */
     skipReveal?: boolean
     /** Aba inicial (galeria de telas). */
@@ -40,6 +43,7 @@
     conn,
     tx,
     haptics = false,
+    sound = false,
     skipReveal = false,
     initialTab = 'room',
     initialPeek = false,
@@ -115,6 +119,10 @@
   })
 </script>
 
+{#if sound}
+  <!-- Modo mesa com a mesa ligada: só a mesa toca (os celulares ficam quietos). -->
+  <SoundCues {conn} quiet={conn.room?.mode === 'table' && conn.room.tableOnline === true} />
+{/if}
 <div class="phone" class:trickster={view?.me.side === 'trickster'}>
   {#if !view || !update}
     <div class="center">
