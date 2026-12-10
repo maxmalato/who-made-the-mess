@@ -177,6 +177,43 @@ describe('dica sob medida (regras, 6.4)', () => {
   })
 })
 
+describe('reunião pausa as esperas do puzzle (spec, seção 5)', () => {
+  it('a espera da dica e a da troca continuam depois da reunião, deslocadas', () => {
+    const { s, m, station } = residentAtHall(false)
+    const t0 = R.startProtectionMs + 1000
+    let state = open(s, m, station, t0)
+    const telemetry = { idleMs: 0, mistakes: 0, repeats: 0 }
+    state = act(state, m, { type: 'ask-hint', station, telemetry }, t0).state
+    state = act(state, m, { type: 'ask-hint', station, telemetry }, t0 + 10).state
+    const hintAt = t0 + 10 + R.hints.waitMs
+    expect(puzzleOf(state, m, station)?.hint?.readyAt).toBe(hintAt)
+
+    // Outra pessoa no Hall toca o sino antes da dica chegar.
+    const caller = state.seatOrder.find((x) => x !== m) as SeatId
+    const bellAt = t0 + 20
+    state = act(state, caller, { type: 'ring-bell' }, bellAt).state
+    expect(state.phase).toBe('meeting')
+    while (state.phase === 'meeting') state = advance(state, nextDeadline(state) as number).state
+    const shift = state.now - bellAt
+    expect(shift).toBeGreaterThan(R.hints.waitMs)
+    expect(puzzleOf(state, m, station)?.hint).toMatchObject({
+      ready: false,
+      readyAt: hintAt + shift,
+    })
+
+    // A troca também espera o tempo que faltava.
+    const { s: s2, m: m2, station: st2 } = residentAtHall(false)
+    let other = open(s2, m2, st2, t0)
+    other = act(other, m2, { type: 'swap-puzzle', station: st2 }, t0).state
+    const caller2 = other.seatOrder.find((x) => x !== m2) as SeatId
+    other = act(other, caller2, { type: 'ring-bell' }, bellAt).state
+    while (other.phase === 'meeting') other = advance(other, nextDeadline(other) as number).state
+    expect(puzzleOf(other, m2, st2)?.swapReadyAt).toBe(
+      t0 + R.swapPuzzleWaitMs + (other.now - bellAt),
+    )
+  })
+})
+
 describe('trocar puzzle (regras, 6.3)', () => {
   it('nova instância depois da espera, com as dicas voltando a zero', () => {
     const { s, m, station } = residentAtHall(false)

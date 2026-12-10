@@ -208,6 +208,13 @@ export class Draft {
       c.scare =
         p.side === 'trickster' ? this.s.now + rules.scare.afterMeetingCooldownMs : bump(c.scare)
       if (p.alive) p.room = this.s.map.startRoom
+      // Espera da dica e troca de puzzle também param durante a reunião (spec, seção 5).
+      for (const task of p.tasks) {
+        const rec = task.puzzle
+        if (!rec) continue
+        if (rec.swapReadyAt !== null) rec.swapReadyAt = bump(rec.swapReadyAt)
+        if (rec.hint && !rec.hint.ready) rec.hint.readyAt = bump(rec.hint.readyAt)
+      }
     }
     for (const effect of this.s.effects) {
       if (effect.kind === 'breakdown') effect.deadline += shift
