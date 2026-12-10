@@ -100,3 +100,40 @@ test('mesa: avisos da casa sem aviso cortado', async ({ page }) => {
   }
   expect(cut).toEqual([])
 })
+
+// Alvos de toque do celular (CLAUDE.md, Qualidade e acessibilidade): pelo menos 44 × 44 px.
+// Rádio e caixa de seleção contam pelo rótulo que os envolve (o toque no rótulo marca o campo).
+test('telas do celular: alvos de toque com pelo menos 44 px', async ({ page }) => {
+  test.setTimeout(120_000)
+  const ids = (await screenIds(page)).filter((id) => !id.startsWith('table'))
+  const small: string[] = []
+  for (const id of ids) {
+    await page.goto(`/#/screens/${id}/pt-BR/phone`)
+    const frame = page.locator(`main.view[data-screen="${id}"] .frame`)
+    await expect(frame).toBeVisible()
+    const found = await frame.evaluate((root) => {
+      // O quadro do celular na galeria é escalado: mede no tamanho real.
+      const scale = root.getBoundingClientRect().width / (root as HTMLElement).offsetWidth
+      const out: string[] = []
+      const targets = root.querySelectorAll(
+        'button, a[href], input, select, textarea, [role="radio"], [role="switch"], [tabindex="0"]',
+      )
+      for (const el of Array.prototype.slice.call(targets) as HTMLElement[]) {
+        let box = el.getBoundingClientRect()
+        if (box.width === 0) continue
+        const label = el.closest('label')
+        if (label && el.matches('input[type="radio"], input[type="checkbox"]'))
+          box = label.getBoundingClientRect()
+        const w = box.width / scale
+        const h = box.height / scale
+        if (w < 44 || h < 44) {
+          const name = (el.getAttribute('aria-label') ?? el.textContent ?? '').trim().slice(0, 25)
+          out.push(`${el.tagName.toLowerCase()} "${name}" ${Math.round(w)}x${Math.round(h)}`)
+        }
+      }
+      return out
+    })
+    for (const f of found) small.push(`${id}: ${f}`)
+  }
+  expect(small).toEqual([])
+})

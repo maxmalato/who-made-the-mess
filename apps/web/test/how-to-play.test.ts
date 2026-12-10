@@ -43,6 +43,31 @@ describe('Como jogar', () => {
     })
   })
 
+  it('mostra quando os Traquinas ganham como lista', () => {
+    const win = howToPlay(makeText('pt-BR'), gameData).find((s) => s.id === 'win')
+    expect(win?.lines[1]).toEqual({
+      text: 'Traquinas ganham se:',
+      items: [
+        'ficarem em número igual ou maior que o de Moradores;',
+        'uma Pane ficar sem conserto;',
+        'o relógio da festa acabar (10, 15 ou 20 minutos, o anfitrião escolhe).',
+      ],
+    })
+  })
+
+  it('usa frases curtas, para leitura fácil (no máximo 22 palavras por frase)', () => {
+    for (const locale of ['pt-BR', 'en'] as const) {
+      const pieces = howToPlay(makeText(locale), gameData).flatMap((s) =>
+        s.lines.flatMap((l) => (typeof l === 'string' ? [l] : [l.text, ...l.items])),
+      )
+      for (const piece of pieces) {
+        for (const sentence of piece.split(/(?<=[.!?:])\s+/)) {
+          expect(sentence.split(/\s+/).length, sentence).toBeLessThanOrEqual(22)
+        }
+      }
+    }
+  })
+
   it('muda junto quando um valor muda nos dados', () => {
     const changed: GameData = {
       ...gameData,

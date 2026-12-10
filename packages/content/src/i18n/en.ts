@@ -583,8 +583,10 @@ export const en: Messages = {
     'In the meeting, everyone talks for {chat} s and then votes ({vote} s). Whoever gets the most votes leaves the game. "Skip" counts too: on a tie, nobody leaves.',
   'how.win.title': 'Who wins',
   'how.win.residents': 'Residents: tidy 100% of the house or vote out every Trickster.',
-  'how.win.tricksters':
-    'Tricksters: equal or outnumber the Residents, leave a Breakdown unfixed, or reach the end of the party clock ({list} minutes, the host chooses).',
+  'how.win.tricksters': 'Tricksters win if:',
+  'how.win.tricksters.many': 'they equal or outnumber the Residents;',
+  'how.win.tricksters.breakdown': 'a Breakdown is left unfixed;',
+  'how.win.tricksters.clock': 'the party clock runs out ({list} minutes, the host chooses).',
   'how.specials.title': 'Special roles (if the host turns them on)',
   'how.specials.watcher': 'Watcher (Resident): peeks into a room and sees who is there for {s} s.',
   'how.specials.caretaker':

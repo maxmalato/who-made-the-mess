@@ -596,8 +596,10 @@ export const ptBR = {
     'Na reunião, todos conversam por {chat} s e depois votam ({vote} s). Quem tiver mais votos sai da partida. "Pular" também conta: com empate, ninguém sai.',
   'how.win.title': 'Quem ganha',
   'how.win.residents': 'Moradores: arrumam 100% da casa ou tiram todos os Traquinas.',
-  'how.win.tricksters':
-    'Traquinas: ficam em número igual ou maior que o de Moradores, deixam uma Pane sem conserto ou chegam ao fim do relógio da festa ({list} minutos, o anfitrião escolhe).',
+  'how.win.tricksters': 'Traquinas ganham se:',
+  'how.win.tricksters.many': 'ficarem em número igual ou maior que o de Moradores;',
+  'how.win.tricksters.breakdown': 'uma Pane ficar sem conserto;',
+  'how.win.tricksters.clock': 'o relógio da festa acabar ({list} minutos, o anfitrião escolhe).',
   'how.specials.title': 'Papéis especiais (se o anfitrião ligar)',
   'how.specials.watcher': 'Vigia (Morador): espia uma sala e vê quem está lá por {s} s.',
   'how.specials.caretaker': 'Zeladora (Moradora): conserta o Apagão e a Pane na metade do tempo.',

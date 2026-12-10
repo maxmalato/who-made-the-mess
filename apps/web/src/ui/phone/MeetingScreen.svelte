@@ -370,7 +370,9 @@
   }
   .field input {
     flex: 1;
+    align-self: stretch;
     min-width: 0;
+    min-height: 44px;
     border: 0;
     background: transparent;
     font-size: 1.05rem;

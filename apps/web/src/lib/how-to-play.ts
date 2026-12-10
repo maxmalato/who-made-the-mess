@@ -125,12 +125,19 @@ export function howToPlay(tx: Text, data: GameData): HowSection[] {
       title: tx.t('how.win.title'),
       lines: [
         tx.t('how.win.residents'),
-        tx.tf('how.win.tricksters', {
-          list: orList(
-            tx,
-            r.partyDurationsMs.options.map((ms) => Math.round(ms / 60000)),
-          ),
-        }),
+        {
+          text: tx.t('how.win.tricksters'),
+          items: [
+            tx.t('how.win.tricksters.many'),
+            tx.t('how.win.tricksters.breakdown'),
+            tx.tf('how.win.tricksters.clock', {
+              list: orList(
+                tx,
+                r.partyDurationsMs.options.map((ms) => Math.round(ms / 60000)),
+              ),
+            }),
+          ],
+        },
       ],
     },
     {
