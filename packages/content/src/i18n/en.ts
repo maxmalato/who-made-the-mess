@@ -448,17 +448,16 @@ export const en: Messages = {
   'lobby.reroll': 'Change',
   'lobby.enterCode': 'Room code (6 letters or numbers)',
   'lobby.join': 'Join',
-  'lobby.noAccount': 'No account and no real name: you get a nickname.',
   'full.serverTitle': 'Server full',
   'full.serverText':
     'Lots of games were played today. Try again later (the limit resets at 00:00 UTC).',
   'full.roomTitle': 'Room full',
   'full.roomText': 'This room has already started or has no free seats.',
   // Stage 6: online rooms (create, join, room notices and kit rejections).
-  'home.createTable': 'Create a room on this screen (TV, tablet or computer)',
+  'home.createTable': 'Create a table',
   'home.createTableHint':
-    'The table screen shows public info only: clock, points, notices and meetings.',
-  'home.createPhone': 'Create a room on this phone',
+    'For a TV, tablet or computer. The table shows public info only: clock, points, notices and meetings.',
+  'home.createPhone': 'Create a room',
   'home.createPhoneHint': 'No TV: you are the host and play from this phone.',
   'home.join': 'Join a room',
   'home.creating': 'Creating the room…',

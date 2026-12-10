@@ -41,7 +41,6 @@
   <button class="btn btn-primary btn-block" type="submit" disabled={clean.length !== 6}>
     {tx.t('lobby.join')}
   </button>
-  <p class="muted small">{tx.t('lobby.noAccount')}</p>
 </form>
 
 <style>
@@ -77,9 +76,5 @@
   .err {
     margin: 0 0 12px;
     color: var(--alarm);
-  }
-  .small {
-    margin-top: 16px;
-    text-align: center;
   }
 </style>

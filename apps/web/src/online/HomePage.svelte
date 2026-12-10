@@ -1,6 +1,6 @@
 <script lang="ts">
-  // Início: criar a sala nesta tela (mesa, só em tela grande) ou neste celular, ou entrar com
-  // um código. Sem conta: quem entra ganha um apelido.
+  // Início: criar a mesa (só em tela física grande: TV, tablet ou computador), criar a sala
+  // neste aparelho ou entrar com um código. Celular não vê a opção da mesa.
   import type { Text } from '../game/text.ts'
   import { canShowTable } from '../lib/table.ts'
   import { createRoom } from '../net/net-connection.svelte.ts'
@@ -50,7 +50,6 @@
     <p class="status" aria-live="polite">
       {#if busy}{tx.t('home.creating')}{:else if failed}{tx.t('room.errorText')}{/if}
     </p>
-    <p class="hint">{tx.t('lobby.noAccount')}</p>
   </main>
 {/if}
 
