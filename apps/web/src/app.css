@@ -60,9 +60,14 @@ textarea {
   color: inherit;
 }
 
-:focus-visible {
+/* Foco visível. Navegadores sem :focus-visible (Smart TV antiga, navegada pelo controle
+   remoto) ignoram a segunda regra e mostram o contorno sempre que há foco. */
+:focus {
   outline: 3px solid var(--accent-2);
   outline-offset: 2px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
 }
 
 /* ---------- Peças comuns ---------- */

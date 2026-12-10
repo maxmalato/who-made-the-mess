@@ -1,3 +1,5 @@
+// Primeiro: polyfills para navegadores de Smart TV antigos (precisam rodar antes do Svelte).
+import './lib/legacy.ts'
 import { mount } from 'svelte'
 import App from './App.svelte'
 // Fontes hospedadas junto do app (nada vem de terceiros). Só os pesos usados e só o

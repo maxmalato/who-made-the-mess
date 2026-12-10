@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "vite",
     "dev:lan": "vite --host",
-    "build": "vite build",
+    "build": "vite build && node scripts/check-legacy.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
@@ -27,6 +27,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "acorn": "8.19.0",
     "svelte": "^5.60.2",
     "svelte-check": "^4.7.9",
     "typescript": "catalog:",

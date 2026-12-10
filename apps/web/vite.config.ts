@@ -25,11 +25,25 @@ const workerProxy: ProxyOptions = {
   },
 }
 
+// O Svelte 5 escreve os seletores com escopo como `.a li:where(.svelte-x)`. Navegadores com
+// Chromium anterior ao 88 (Smart TVs antigas) descartam a regra inteira. Aqui o `:where(...)`
+// vira a classe pura (`.a li.svelte-x`), como no Svelte 4: o seletor fica um pouco mais
+// específico e passa a valer em todos os navegadores.
+const unwrapSvelteWhere = {
+  postcssPlugin: 'who-made-the-mess:unwrap-svelte-where',
+  Rule(rule: { selector: string }) {
+    if (rule.selector.includes(':where(.svelte-'))
+      rule.selector = rule.selector.replace(/:where\((\.svelte-[a-z0-9]+)\)/g, '$1')
+  },
+}
+
 export default defineConfig({
   server: { proxy: { '/api': workerProxy } },
+  css: { postcss: { plugins: [unwrapSvelteWhere] } },
   build: {
-    // Alvo conservador por causa dos navegadores de Smart TV (spec, seção 2). A TV mínima
-    // suportada ainda será definida; o teste em TV real acontece na Etapa 7.
+    // Alvo conservador por causa dos navegadores de Smart TV (spec, seção 2): Chromium 69 ou
+    // mais novo, com os polyfills de src/lib/legacy.ts. Conferido depois do build por
+    // scripts/check-legacy.mjs.
     target: 'es2017',
   },
   plugins: [
