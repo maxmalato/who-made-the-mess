@@ -11,7 +11,8 @@
   import QrBlock from './QrBlock.svelte'
   import type { LobbyInfo } from './types.ts'
 
-  let { lobby, tx }: { lobby: LobbyInfo; tx: Text } = $props()
+  /** `tip`: dica no fim (por exemplo, quando a TV não deixa pedir a tela acesa). */
+  let { lobby, tx, tip = null }: { lobby: LobbyInfo; tx: Text; tip?: string | null } = $props()
   const enough = $derived(lobby.seats.length >= lobby.minPlayers)
 </script>
 
@@ -53,6 +54,7 @@
           : tx.tf('lobby.needMore', { n: lobby.minPlayers - lobby.seats.length })}
       </p>
       <OptionsSummary options={lobby.options} {tx} big />
+      {#if tip}<p class="tip">{tip}</p>{/if}
     </section>
   </div>
 </Stage>
@@ -144,6 +146,11 @@
     background: var(--panel-2);
     color: var(--text-3);
     font-size: 1.15rem;
+  }
+  .tip {
+    margin: 14px 0 0;
+    color: var(--text-2);
+    font-size: 1.2rem;
   }
   .status {
     margin: 14px 0;

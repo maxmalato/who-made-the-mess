@@ -20,3 +20,38 @@ test('o manifesto do PWA está publicado', async ({ request }) => {
   const manifest = (await response.json()) as { icons: unknown[] }
   expect(manifest.icons.length).toBeGreaterThan(0)
 })
+
+test('o manifesto tem o que a instalação do PWA pede', async ({ request }) => {
+  const manifest = (await (await request.get('/manifest.webmanifest')).json()) as {
+    id: string
+    start_url: string
+    display: string
+    icons: { sizes: string }[]
+  }
+  expect(manifest.id).toBe('/')
+  expect(manifest.start_url).toBe('/')
+  expect(manifest.display).toBe('standalone')
+  const sizes = manifest.icons.map((i) => i.sizes)
+  expect(sizes).toContain('192x192')
+  expect(sizes).toContain('512x512')
+})
+
+// O service worker guarda o app no aparelho: com a rede do local fraca ou fora, a página
+// abre do mesmo jeito (a sala, claro, precisa do servidor). A API nunca vem do cache.
+test('o app abre sem rede depois da primeira visita', async ({ page, context }) => {
+  await page.goto('/')
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready
+  })
+  await page.reload()
+  await expect
+    .poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null))
+    .toBe(true)
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(appName)
+  // Endereço curto de uma sala também abre o app (a entrada mostra "conectando").
+  await page.goto('/K7P4QX')
+  await expect(page).toHaveURL(/#\/join\/K7P4QX$/)
+  await context.setOffline(false)
+})

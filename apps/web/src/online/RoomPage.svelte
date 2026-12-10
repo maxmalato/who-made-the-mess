@@ -4,6 +4,7 @@
   import { onDestroy } from 'svelte'
   import type { Text } from '../game/text.ts'
   import { joinLink } from '../lib/links.ts'
+  import { keepScreenOn, wakeLockSupported, type WakeLockHost } from '../lib/wake-lock.ts'
   import { NetConnection } from '../net/net-connection.svelte.ts'
   import type { LobbyInfo, LobbyOptions } from '../ui/lobby/types.ts'
   import PhoneLobby from '../ui/lobby/PhoneLobby.svelte'
@@ -48,6 +49,14 @@
       canStart: lobby.canStart,
     }
   })
+  // Tela acesa durante a partida (celular e mesa). Sem a API, a tela do lobby mostra uma dica.
+  const device = { navigator, document } as unknown as WakeLockHost
+  const screenTip = !wakeLockSupported(device)
+  const playing = $derived(lobby?.phase === 'playing')
+  $effect(() => {
+    if (playing) return keepScreenOn(device)
+  })
+
   const isHost = $derived(lobby !== null && lobby.hostSeat !== null && lobby.hostSeat === lobby.you)
 
   function removeBot(index: number): void {
@@ -73,7 +82,7 @@
   <div class="wait" role="status"><p>{tx.t('home.connecting')}</p></div>
 {:else if lobby.phase === 'lobby'}
   {#if role === 'table'}
-    <TableLobby lobby={info} {tx} />
+    <TableLobby lobby={info} {tx} tip={screenTip ? tx.t('room.screenTipTable') : null} />
   {:else}
     <div class="phone-lobby">
       <PhoneLobby
@@ -88,6 +97,7 @@
         onstart={() => conn.lobbyCommand({ type: 'start' })}
         onleave={leave}
       />
+      {#if screenTip}<p class="tip">{tx.t('room.screenTip')}</p>{/if}
     </div>
   {/if}
 {:else if role === 'table'}
@@ -127,5 +137,10 @@
   .phone-lobby {
     max-width: 520px;
     margin: 0 auto;
+  }
+  .tip {
+    margin: 0 16px 24px;
+    color: var(--text-2);
+    text-align: center;
   }
 </style>

@@ -65,8 +65,11 @@ export default defineConfig({
         short_name: appName,
         description: 'Jogo de dedução social em tempo real.',
         lang: 'pt-BR',
+        id: '/',
+        scope: '/',
         start_url: '/',
         display: 'standalone',
+        categories: ['games'],
         background_color: '#161A33',
         theme_color: '#161A33',
         icons: [

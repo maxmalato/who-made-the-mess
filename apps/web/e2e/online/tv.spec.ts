@@ -26,6 +26,22 @@ const REMOVE_MODERN_APIS = `
   delete globalThis.globalThis
 `
 
+interface Fake {
+  __wake: { requests: number }
+}
+const FAKE_WAKE_LOCK = `
+  window.__wake = { requests: 0 }
+  Object.defineProperty(Navigator.prototype, 'wakeLock', {
+    configurable: true,
+    get: () => ({
+      request: async () => {
+        window.__wake.requests += 1
+        return { release: async () => undefined, addEventListener: () => undefined }
+      },
+    }),
+  })
+`
+
 test('mesa em TV antiga (sem APIs depois do Chromium 69): lobby e partida', async ({ browser }) => {
   test.setTimeout(120_000)
   const tv = await openDevice(browser, 'table')
@@ -37,21 +53,31 @@ test('mesa em TV antiga (sem APIs depois do Chromium 69): lobby e partida', asyn
   await expect(tv.page).toHaveURL(/#\/table\/[A-Z0-9]{6}$/)
   const code = codeFromUrl(tv.page)
   await expect(tv.page.locator('.codebox .code')).toHaveText(code)
+  // Sem Wake Lock, a mesa avisa como evitar que a TV apague.
+  await expect(tv.page.getByText(pt('room.screenTipTable'))).toBeVisible()
 
   const phones = []
   for (let i = 0; i < 3; i++) {
     const d = await openDevice(browser, 'phone')
+    // O primeiro celular tem Wake Lock (de mentira, para contar os pedidos).
+    if (i === 0) await d.context.addInitScript(FAKE_WAKE_LOCK)
     await d.page.goto(`/#/join/${code}`)
     await expect(d.page.getByText(pt('lobby.yourNick'))).toBeVisible()
     phones.push(d)
   }
   const host = phones[0] as (typeof phones)[number]
+  await expect(host.page.getByText(pt('room.screenTip'))).toHaveCount(0)
+  expect(await host.page.evaluate(() => (window as unknown as Fake).__wake.requests)).toBe(0)
   await expect(tv.page.locator('.lobby .grid li')).toHaveCount(3)
   await host.page.getByRole('button', { name: pt('lobby.addBot') }).click()
   await host.page.getByRole('button', { name: pt('lobby.addBot') }).click()
   await host.page.getByRole('button', { name: pt('lobby.start') }).click()
   for (const d of phones) await seeRole(d.page)
   await expect(tv.page.locator('.roster')).toBeVisible()
+  // A partida começou: o celular pediu a tela acesa.
+  await expect
+    .poll(() => host.page.evaluate(() => (window as unknown as Fake).__wake.requests))
+    .toBeGreaterThan(0)
   expect(checkFrames(tv)).toBeGreaterThan(0)
   expect(tv.errors).toEqual([])
   await closeAll([tv, ...phones])

@@ -480,6 +480,10 @@ export const en: Messages = {
   'room.playHere': 'Play here',
   'room.tableTooSmall': 'This screen is too small to be the table. You joined as a player.',
   'room.noticeOk': 'OK',
+  'room.screenTip':
+    'Tip: this phone may turn off its screen during the game. If it does, tap it to come back.',
+  'room.screenTipTable':
+    'If the TV turns off its screen during the game, turn off the screen saver in the TV settings.',
   'room.reload': 'Reload',
   'notice.seatAway': '{name} lost connection.',
   'notice.botTookOver': 'A bot is playing for {name} until they return.',

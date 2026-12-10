@@ -492,6 +492,10 @@ export const ptBR = {
   'room.playHere': 'Jogar aqui',
   'room.tableTooSmall': 'Esta tela é pequena para ser a mesa. Você entrou como jogador.',
   'room.noticeOk': 'OK',
+  'room.screenTip':
+    'Dica: este celular pode apagar a tela durante o jogo. Se apagar, toque nela para voltar.',
+  'room.screenTipTable':
+    'Se a TV apagar a tela durante o jogo, desligue a proteção de tela nas configurações da TV.',
   'room.reload': 'Recarregar',
   'notice.seatAway': '{name} perdeu a conexão.',
   'notice.botTookOver': 'Um bot está jogando por {name} até a volta.',
