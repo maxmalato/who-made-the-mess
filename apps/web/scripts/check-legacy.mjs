@@ -4,9 +4,11 @@
 // Roda depois do `vite build` (script `build`). Sai com erro e lista o que achou.
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { parse } from 'acorn'
 
-const dir = new URL('../dist/assets/', import.meta.url).pathname
+// fileURLToPath (e não `.pathname`): funciona no Windows (C:\...) e em pastas com espaço no nome.
+const dir = fileURLToPath(new URL('../dist/assets/', import.meta.url))
 const files = readdirSync(dir)
 const problems = []
 
